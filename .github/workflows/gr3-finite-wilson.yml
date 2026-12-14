@@ -1,0 +1,38 @@
+name: GitRAM 3 /SU2 Wilson exchange parity and strip bounds
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C
+          ref: 0a59081bd34742bd3458e3b7b56ea2d306fa245f
+          persist-credentials: false
+      - name: Exact exchange-sector inertia and cluster bounds
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0a59081bd34742bd3458e3b7b56ea2d306fa245f
+          python3 -E -s -B native/ym/su2_wilson_parity.py | tee tight.hbp
+          python3 -E -s -B -O native/ym/su2_wilson_parity.py > tight-opt.hbp
+          cmp tight.hbp tight-opt.hbp
+          grep -E '^SU2_WILSON_PARITY\|.*\|PASS$' tight.hbp
+          test "$(grep -c '^SU2_STRIP_WEAK|' tight.hbp)" -eq 2
+      - name: Bind receipt to original source
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > SOURCE.hbp
+          sha256sum SOURCE.hbp tight.hbp tight-opt.hbp > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gr3-finite-wilson-receipt
+          path: |
+            SOURCE.hbp
+            SHA256SUMS
+            tight.hbp
+            tight-opt.hbp
+          if-no-files-found: error

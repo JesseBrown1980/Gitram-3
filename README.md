@@ -17,3 +17,6 @@ QNN proposes branch weights and future scheduling guidance; GitRAM partitions an
 Exact circuit branch execution; authenticated model/checkpoint storage; STEER-guided scheduling against fixed and elastic baselines; independent watcher; measured wall time and memory. Rust 1.81, integer-only, no unsafe, no Node/V8. No production scheduler or speedup claim.
 
 [Inherited architecture](docs/GITRAM-V2-FABRIC.md) · [Queue policy](docs/FEDERATED-QUEUE-20261214.md) · [Import provenance](docs/IMPORT-20261214.md).
+
+## Checkpoint-first migration
+[Queue inventory, protected checkpoints and migration adapters](migration/README.md). The [native DAG planner](v3/migration/src/lib.rs) admits only ready missing work under the 20-slot budget. Manual adapters preserve original exact gates; no automatic dispatch or cancellation is enabled.
