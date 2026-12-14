@@ -40,10 +40,22 @@ jobs:
           /tmp/cipc180 replay/FIELD-BALLS.hbp | tee replay/GR3-CIPC180.hbp
           grep -Fx 'GR3_CIPC180|links=5184|plaquettes=7776|classes=486|pairs=58320|separated=58320|least_gap_2p56=317246|min_trace_2p56=72017621025954686|scope=wilson_scalar_translation_nonidentity|PASS|json=0' replay/GR3-CIPC180.hbp
           sha256sum replay/GR3-CIPC180.hbp > replay/SHA256SUMS
+      - name: Native parameterized operator bank residue verification
+        run: |
+          set -euo pipefail
+          rustc +1.81.0 --edition 2021 --test -D warnings v3/brown/cipc181_operator_bank.rs -o /tmp/cipc181-tests
+          /tmp/cipc181-tests
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -O v3/brown/cipc181_operator_bank.rs -o /tmp/cipc181
+          /tmp/cipc181 replay/FIELD-BALLS.hbp | tee replay/GR3-CIPC181.hbp
+          for p in 2147483647 2147483629 2147483587; do
+            grep -Fx "GR3_CIPC181_RESIDUE|prime=$p|plaquettes=7776|gradients=93312|hessians=606528|same_link_zeros=93312|scope=ambient_center_residues|PASS|json=0" replay/GR3-CIPC181.hbp
+          done
+          sha256sum replay/GR3-CIPC181.hbp >> replay/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: gr3-cipc180-field-classes
           path: |
             replay/GR3-CIPC180.hbp
+            replay/GR3-CIPC181.hbp
             replay/SHA256SUMS
           if-no-files-found: error
