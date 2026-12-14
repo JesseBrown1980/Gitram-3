@@ -1,0 +1,3 @@
+CIPC184_ADJOINT|faces=64|coordinates=192|exact_rational_system_checks=192|nonzero=192|numerator_bits=4414|denominator_bits=4414|PASS
+CIPC184_CRT|coordinates=192|integer_payloads=384|primes=143|product_bits=4433|bound_bits=4414|reprojection_checks=69784|heldout_prime=2147480527|heldout_checks=488|mismatches=0|nineteen_lens_null_control=PASS|PASS
+CIPC184_SCOPE|rational_centers=YES|real_interval=NOT_RUN|native=NOT_RUN|continuum=OPEN|json=0
