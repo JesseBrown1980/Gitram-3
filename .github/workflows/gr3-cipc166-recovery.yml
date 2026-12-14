@@ -1,0 +1,71 @@
+name: GitRAM 3 recover CIPC166 without matrix replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receipt-fanin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/yang-mills-4-dimensional-continum-proof
+          ref: 751afb0a7e56fc534ee0a5c5d98a02f7b2eb2056
+          path: original
+          persist-credentials: false
+      - name: Download only pinned checkpoint archives
+        env:
+          GH_TOKEN: ${{ secrets.GITRAM_SOURCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          test "$(git -C original rev-parse HEAD)" = 751afb0a7e56fc534ee0a5c5d98a02f7b2eb2056
+          mkdir -p recovery
+          for i in $(seq 0 15); do
+            row="$(grep -E "^GR3_CHECKPOINT\|run=49323174354\|cell=$i\|" receipts/CIPC166-CHECKPOINTS-20261214.hbp)"
+            artifact="$(printf '%s\n' "$row" | cut -d'|' -f4 | cut -d= -f2)"
+            digest="$(printf '%s\n' "$row" | cut -d'|' -f5 | cut -d= -f2)"
+            [[ "$artifact" =~ ^[0-9]+$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+            curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/artifacts/$artifact/zip" -o "recovery/$i.zip"
+            echo "$digest  recovery/$i.zip" | sha256sum -c
+            mkdir "recovery/cell-$i"
+            unzip -q "recovery/$i.zip" -d "recovery/cell-$i"
+            d="$PWD/recovery/cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git -C original rev-parse HEAD)"
+            (cd original && sha256sum -c "$d/SOURCES.sha256")
+            cmp "$d/INPUT.sha256" recovery/cell-0/INPUT.sha256
+            cmp "$d/SOURCES.sha256" recovery/cell-0/SOURCES.sha256
+            grep -E '^CIPC166_(PIECE|SQUARE|CELL)\|' "$d/RUN.log" | cmp - "$d/ROWS.hbp"
+            test "$(wc -l < "$d/ROWS.hbp")" -eq 37
+            test "$(grep -Ec "^CIPC166_(PIECE|SQUARE|CELL)\|base=$i\|" "$d/ROWS.hbp")" -eq 37
+            cat "$d/ROWS.hbp" >> recovery/ROWS.hbp
+          done
+          LC_ALL=C sort -o recovery/ROWS.hbp recovery/ROWS.hbp
+          echo '850692ab26981144508a59daffe6d6c265c2a6d532628f4820410f3486f7a9d0  recovery/ROWS.hbp' | sha256sum -c
+      - name: Independent Rust census and original owning fan-in
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test v3/recovery/cipc166.rs -o /tmp/recover-tests
+          /tmp/recover-tests
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings v3/recovery/cipc166.rs -o /tmp/recover
+          /tmp/recover recovery/ROWS.hbp | tee recovery/GR3.hbp
+          grep -Fx 'GR3_CIPC166_RECOVERY|cells=16|squares=96|pieces=480|pilot=5|least_slack=4609115560470356134|scope=receipt_census|json=0' recovery/GR3.hbp
+          (cd original && python3 -E -s -B tests/cipc166_recentered_full_floor.py fan-in ../recovery/ROWS.hbp) | tee recovery/VERDICT.hbp
+          grep -Fx 'CIPC166_FAN_IN|cells=16/16|squares=96/96|pieces=480/480|pilot_digests=5/5|least_slack=4609115560470356134|PASS' recovery/VERDICT.hbp
+          (cd original && python3 -I -B scripts/no_float_gate.py .)
+          (cd recovery && sha256sum ROWS.hbp GR3.hbp VERDICT.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gr3-cipc166-recovered
+          path: |
+            recovery/ROWS.hbp
+            recovery/GR3.hbp
+            recovery/VERDICT.hbp
+            recovery/SHA256SUMS
+          if-no-files-found: error
