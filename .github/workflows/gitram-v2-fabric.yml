@@ -51,7 +51,8 @@ jobs:
         run: |
           set -euo pipefail
           cargo +1.81.0 build --offline --locked --release --lib --manifest-path hebc/Cargo.toml
-          cargo +1.81.0 build --offline --release --lib --manifest-path wire/Cargo.toml
+          # The original wire release profile enables LTO; the bridge links a standalone rlib.
+          CARGO_PROFILE_RELEASE_LTO=false cargo +1.81.0 build --offline --release --lib --manifest-path wire/Cargo.toml
       - name: Source-pinned combined native test
         run: |
           set -euo pipefail
@@ -68,4 +69,36 @@ jobs:
         with:
           name: gitram-v2-source-bridge
           path: gitram-source-bridge.hbp
+          if-no-files-found: error
+
+      - name: Check out exact CIPC177 atlas
+        if: ${{ hashFiles('gitram/v3/migration/examples/cipc178_collective.rs') != '' }}
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/yang-mills-4-dimensional-continum-proof
+          ref: 61f652ad97bd72b4169839c34fc957092866e7af
+          path: original
+          persist-credentials: false
+      - name: CIPC178 independent native support reconstruction
+        if: ${{ hashFiles('gitram/v3/migration/examples/cipc178_collective.rs') != '' }}
+        run: |
+          set -euo pipefail
+          test "$(git -C original rev-parse HEAD)" = 61f652ad97bd72b4169839c34fc957092866e7af
+          src="$PWD/original/docs/certificate-atlas/checkpoints/2026-12-14"
+          echo "9dc2dc0e844e7980e34c96415413e6a4d7902353afcaafe2a8c555d5b3971c1a  $src/cipc177_atlas.py" | sha256sum -c
+          echo "50d43eacab2366713c4d1d097752b587fdafdc010c561ccb0f47eacf108460c8  $src/CIPC177-ROWS.hbp" | sha256sum -c
+          mkdir replay
+          python3 -E -s -B "$src/cipc177_atlas.py" replay > replay/ATLAS.hbp
+          cmp "$src/CIPC177-ROWS.hbp" replay/ATLAS.hbp
+          (cd replay && printf '%s\n' '33c43894dee5174e8114ca113aead9352e3cbe74a4da6a30647e1d78a44084a7  GROUPS.hbp' 'a4561f0c49c5d309bc34c2fa06ecf6c77705b0f6789616aa049a8f9a3589f4d1  SUPPORTS.hbp' 'a4fd73b9e2f69dab250a9e9e632d3442cba723eaffe7292d7239c41c77c3cb68  ADJACENCY.hbp' | sha256sum -c)
+          rustc +1.81.0 --edition 2021 --test -D warnings gitram/v3/migration/examples/cipc178_collective.rs -o /tmp/cipc178-tests
+          /tmp/cipc178-tests
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -O gitram/v3/migration/examples/cipc178_collective.rs -o /tmp/cipc178
+          /tmp/cipc178 replay/SUPPORTS.hbp replay/ADJACENCY.hbp | tee replay/GR3-CIPC178.hbp
+          (cd replay && sha256sum ATLAS.hbp GROUPS.hbp SUPPORTS.hbp ADJACENCY.hbp GR3-CIPC178.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('gitram/v3/migration/examples/cipc178_collective.rs') != '' }}
+        with:
+          name: gr3-cipc178-collective
+          path: replay/
           if-no-files-found: error
