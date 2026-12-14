@@ -1,0 +1,51 @@
+# Append this text to the original CIPC182 replay after the following two substitutions:
+# corr={};paths=checks=cramer=nonzero=0 -> corr={};face_data=[];paths=checks=cramer=nonzero=0
+# Immediately before " for i in cl:corr[i]=(x,y,z,C)" insert:
+#  face_data.append((frame,A[0],x,y,z))
+# This is the executed local diagnostic extension, not a native Rust gate.
+# Ambient gradient, independently via single generator insertions.
+grad=[[0]*3 for _ in U]
+E=((0,1,0,0),(0,0,1,0),(0,0,0,1))
+for s in it.product(range(6),repeat=4):
+ for i,j in it.combinations(range(4),2):
+  ids=(idx(s,i),idx(st(s,i),j),idx(st(s,j),i),idx(s,j));q=[U[ids[0]],U[ids[1]],qc(U[ids[2]]),qc(U[ids[3]])]
+  for k,l in enumerate(ids):
+   for h,e in enumerate(E):
+    a=q[:];a[k]=qm(U[l],e);a[k]=qc(a[k]) if k>=2 else a[k]
+    grad[l][h]=(grad[l][h]-qm(qm(qm(a[0],a[1]),a[2]),a[3])[0])%p
+# Independently evaluate constraint jets on effective *linear* coordinates and on
+# the cross-acceleration alone. Reuse the original path recurrence, not the solve.
+lin=[jm(c(q),stereo(a,b)) for q,(a,b,d) in zip(U,eff)]
+kick=[add(cross(v[i],corr[i][1]),cross(w[i],corr[i][0])) if i in corr else V for i in range(len(U))]
+kjet=[jm(c(q),stereo(k,V)) for q,k in zip(U,kick)]
+def face_mean(root,mu,links):
+ rev=[jc(x) for x in links]
+ @lru_cache(None)
+ def ps(s,steps):
+  if not steps:return J1
+  a=J0
+  for i,(m,k) in enumerate(steps):
+   dst=st(s,m,k);li=idx(s if k>0 else dst,m)
+   a=ja(a,jm(links[li] if k>0 else rev[li],ps(dst,steps[:i]+steps[i+1:])))
+  return a
+ terms=[]
+ for z in loc:
+  steps=tuple((i,k) for i,k in enumerate(z) if k);start=tuple(x+y for x,y in zip(root,z));end=st(start,mu,3);n=pow(__import__('math').factorial(len(steps)),-1,p)
+  a=js(ps(root,steps),n);b=js(ps(end,tuple((i,-k) for i,k in steps)),n)
+  for k in range(3):a=jm(a,links[idx(st(start,mu,k),mu)])
+  terms.append(jm(a,b))
+ return avg(terms)
+normal=kickg=lagcurv=kickf=0; nonzero_lam=0; mismatch=0
+for (root,mu,cl),(frame,A,x,y,z) in zip(faces,face_data):
+ g=tuple(sum(grad[l][k] for l in cl)%p for k in range(3));lam=solve(list(zip(*A)),g)
+ assert mv(list(zip(*A)),lam)==g
+ nonzero_lam+=sum(a!=0 for a in lam)
+ h=qm(frame,face_mean(root,mu,lin)[3])[1:];k=qm(frame,face_mean(root,mu,kjet)[1])[1:]
+ assert add(add(h,k),mv(A,z))==V
+ n=dot(g,z);m=(-dot(lam,h)-dot(lam,k))%p;assert n==m
+ normal=(normal+n)%p;lagcurv=(lagcurv-dot(lam,h))%p;kickf=(kickf-dot(lam,k))%p
+ mismatch+=n!=0
+kickg=sum(dot(g,k) for g,k in zip(grad,kick))%p
+assert (normal+kickg)%p==gs
+assert (hs+lagcurv+kickf+kickg)%p==ts
+print(f'CIPC183_ADJOINT|prime={p}|faces=64|adjoint_components={nonzero_lam}|constraint_acceleration_checks=64|normal_nonzero_faces={mismatch}|normal={normal}|cross_gradient={kickg}|lagrangian_constraint={lagcurv}|cross_constraint={kickf}|ambient={hs}|full={ts}|PASS',flush=True)
