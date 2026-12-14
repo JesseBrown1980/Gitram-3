@@ -20,3 +20,6 @@ Exact circuit branch execution; authenticated model/checkpoint storage; STEER-gu
 
 ## Checkpoint-first migration
 [Queue inventory, protected checkpoints and migration adapters](migration/README.md). The [native DAG planner](v3/migration/src/lib.rs) admits only ready missing work under the 20-slot budget. Manual adapters preserve original exact gates; no automatic dispatch or cancellation is enabled.
+
+## External formal mathematics
+[LEAN-FABRIC](v3/lean-fabric/README.md) — source-pinned challenge registry, independent proof admission contract and bounded exact arithmetic controls. This staged research branch adds no automatic CI and makes no external theorem acceptance claim.

@@ -1,0 +1,2 @@
+FINITE_ABC|epsilon=1/2|c_max=243|ordered=18055|optimum_power=2048/3375|winners=3,125,128;125,3,128|scope=bounded_integer_enumeration|local_js=PASS|rust=NOT_RUN|json=0
+WORD_COUNT|weight=27|words=816|scope=finite_recurrence|local_js=PASS|rust=NOT_RUN|json=0
