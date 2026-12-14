@@ -1,0 +1,31 @@
+name: GitRAM 3 QNN source bridge
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-qnn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fabric
+      - uses: actions/checkout@v4
+        with:
+          repository: JesseBrown1980/GGUF-files-operating-as-trained-quantum-neural-network-models
+          ref: 2d720c8e3ca7c31420e5eac670db122747e5026e
+          path: qnn
+      - name: Verify pinned source and build
+        run: |
+          set -euo pipefail
+          test "$(git -C qnn rev-parse HEAD)" = 2d720c8e3ca7c31420e5eac670db122747e5026e
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          cargo +1.81.0 clippy --offline --manifest-path fabric/v2/Cargo.toml --all-targets -- -D warnings
+          cargo +1.81.0 test --offline --manifest-path fabric/v2/Cargo.toml
+          cargo +1.81.0 build --offline --release --manifest-path fabric/v2/Cargo.toml
+          cargo +1.81.0 build --offline --locked --release --lib --manifest-path qnn/Cargo.toml
+          rustc +1.81.0 --edition 2021 --test -D warnings fabric/v3/qnn_bridge.rs --extern gitram_fabric=fabric/v2/target/release/libgitram_fabric.rlib --extern gguf_qnn=qnn/target/release/libgguf_qnn.rlib -L dependency=fabric/v2/target/release/deps -L dependency=qnn/target/release/deps -o /tmp/qnn-bridge
+          /tmp/qnn-bridge
