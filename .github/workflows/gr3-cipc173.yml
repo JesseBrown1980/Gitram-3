@@ -1,0 +1,37 @@
+name: GitRAM 3 /CIPC173 conditional local existence budget
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/yang-mills-4-dimensional-continum-proof
+          ref: d4424bb0db7973661eeb2e56f0a6b93a861ffc75
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = d4424bb0db7973661eeb2e56f0a6b93a861ffc75
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc173_local_budget.rs -o /tmp/c173-test
+          /tmp/c173-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc173_local_budget.rs -o /tmp/c173-debug
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc173_local_budget.rs -o /tmp/c173
+          /tmp/c173 | tee c173.hbp
+          grep -Fx 'CIPC173_TARGET|radius=1/12000|L_le=19|strict_radial=YES|conditional=YES|stationarity=OPEN|PASS' c173.hbp
+      - name: Bind receipt to original source
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > SOURCE.hbp
+          sha256sum SOURCE.hbp c173.hbp > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gr3-cipc173-receipt
+          path: |
+            SOURCE.hbp
+            SHA256SUMS
+            c173.hbp
+          if-no-files-found: error

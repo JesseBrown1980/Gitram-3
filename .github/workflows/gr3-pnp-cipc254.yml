@@ -1,0 +1,46 @@
+name: GitRAM 3 P-NP CIPC254 scoped source gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/P-NP
+          ref: 4c649a0cf2642c88553857dbd9e6b4819ea9ff0e
+          persist-credentials: false
+      - name: Pin original source and toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 4c649a0cf2642c88553857dbd9e6b4819ea9ff0e
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/GR3_CIPC254_SOURCE.hbp
+          cargo +1.81.0 clippy --manifest-path native/Cargo.toml --all-targets --offline --locked -- -D warnings
+      - name: CIPC254 exact dependency-keyed contraction reuse
+        env:
+          CIPC254_RUN: "1"
+        run: |
+          set -euo pipefail
+          cargo +1.81.0 test --manifest-path native/Cargo.toml --release --offline --locked cipc254_ -- --nocapture | tee evidence/CIPC254_REUSE.hbp
+          grep -Eq '^CIPC254_CONTROL\|comparisons=256\|hits=[1-9][0-9]*\|status=PASS$' evidence/CIPC254_REUSE.hbp
+          test "$(grep -c '^CIPC254_STEP|' evidence/CIPC254_REUSE.hbp)" -eq 33
+          digest=$(grep '^CIPC254_STEP|' evidence/CIPC254_REUSE.hbp | sha256sum | cut -d' ' -f1)
+          grep -Fq "sha256=$digest|status=PASS" evidence/CIPC254_REUSE.hbp
+      - name: Seal scoped source result
+        run: |
+          set -euo pipefail
+          cd evidence
+          sha256sum GR3_CIPC254_SOURCE.hbp CIPC254_REUSE.hbp > GR3_CIPC254.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gr3-cipc254-scoped
+          path: |
+            evidence/GR3_CIPC254_SOURCE.hbp
+            evidence/CIPC254_REUSE.hbp
+            evidence/GR3_CIPC254.sha256
+          if-no-files-found: error

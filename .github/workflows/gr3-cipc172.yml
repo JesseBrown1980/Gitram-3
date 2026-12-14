@@ -1,0 +1,106 @@
+name: GitRAM 3 /CIPC172 recentered full signed floor
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cell:
+    name: Recentered signed block ${{ matrix.cell }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        cell: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/yang-mills-4-dimensional-continum-proof
+          ref: 6b0fcf4cb262ab00478c7d4b0124ad1e3a88f094
+          persist-credentials: false
+      - name: Authenticate exact recentered field enclosure
+        env:
+          GH_TOKEN: ${{ secrets.GITRAM_SOURCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 6b0fcf4cb262ab00478c7d4b0124ad1e3a88f094
+          test -n "$GH_TOKEN"
+          mkdir -p c172 input170
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/JesseBrown1980/yang-mills-4-dimensional-continum-proof/actions/artifacts/16772602096/zip" -o input170.zip
+          echo 'bb9af6c67220f3758377e43d4d6d3a9f215ab69e096e06cb07959d5a83d99e7f  input170.zip' | sha256sum -c
+          unzip -q input170.zip -d input170
+          (cd input170 && sha256sum -c SHA256SUMS)
+          grep -Fx 'fa47bd51b383ce263e3d9b10ce950a242c590b01' input170/COMMIT.hbp
+          grep -Fx 'CIPC170_SELECTED|fraction=1/1|lower_2p40=152301|upper_2p40=152302|linear_full_upper_2p40=152301|sha256=47505e47ae3391469f406e5cdc2f612478c92df28668d402dec14c7a598a90c1|PASS' input170/ROWS.hbp
+          grep -Fx 'CIPC170|strict_nonlinear_improvement=YES|stationarity=OPEN|uniform=OPEN|continuum=OPEN|PASS' input170/ROWS.hbp
+          echo '47505e47ae3391469f406e5cdc2f612478c92df28668d402dec14c7a598a90c1  input170/FIELD-BALLS.hbp' | sha256sum -c
+          sha256sum input170.zip input170/FIELD-BALLS.hbp > c172/INPUT.sha256
+      - name: Native independent exact residual checker
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          rustc +1.81.0 --edition 2021 --test -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c172-test
+          /tmp/c172-test
+          rustup run 1.81.0 clippy-driver --edition 2021 -D warnings -D clippy::all -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c172-debug
+          rustc +1.81.0 --edition 2021 -O -C overflow-checks=on tests/cipc141_chq_independent.rs -o /tmp/c172
+      - name: Six signed squares with unchanged correction rule
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > c172/COMMIT.hbp
+          sha256sum tests/cipc141_chq_independent.rs tests/cipc15[3679]*.py tests/cipc16[2346789]*.py tests/cipc17[02]*.py tests/ym4_vol14d3p_*.py tests/ym4_vol14d2s_signed_square_floor.py tests/ym4_vol14d3l_covariant_locality.py docs/certificate-atlas/DATA-YM4-VOL14D3P-RULE-T21-20-20261208.txt.gz > c172/SOURCES.sha256
+          python3 -m py_compile tests/cipc172_latest_full_floor.py
+          python3 -E -s -B tests/cipc172_latest_full_floor.py cell input170/FIELD-BALLS.hbp /tmp/c172 "$CELL" | tee c172/RUN.log
+          grep -E '^CIPC172_(PIECE|SQUARE|CELL)\|' c172/RUN.log > c172/ROWS.hbp
+          test "$(grep -c '^CIPC172_PIECE|' c172/ROWS.hbp)" -eq 30
+          test "$(grep -c '^CIPC172_SQUARE|' c172/ROWS.hbp)" -eq 6
+          test "$(grep -c '^CIPC172_CELL|' c172/ROWS.hbp)" -eq 1
+          (cd c172 && sha256sum COMMIT.hbp SOURCES.sha256 INPUT.sha256 RUN.log ROWS.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c172-cell-${{ matrix.cell }}
+          path: c172/
+          if-no-files-found: error
+  fan-in:
+    needs: cell
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CELL_RESULT: ${{ needs.cell.result }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/yang-mills-4-dimensional-continum-proof
+          ref: 6b0fcf4cb262ab00478c7d4b0124ad1e3a88f094
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c172-cell-*
+          path: c172-in
+      - name: Complete signed census and authenticated field binding
+        run: |
+          set -euo pipefail
+          test "$CELL_RESULT" = success
+          mkdir -p c172-sealed
+          for i in $(seq 0 15); do
+            d="c172-in/c172-cell-$i"
+            (cd "$d" && sha256sum -c SHA256SUMS)
+            test "$(cat "$d/COMMIT.hbp")" = "$(git rev-parse HEAD)"
+            sha256sum -c "$d/SOURCES.sha256"
+            cmp "$d/INPUT.sha256" c172-in/c172-cell-0/INPUT.sha256
+            cat "$d/ROWS.hbp" >> c172-sealed/ROWS.hbp
+          done
+          LC_ALL=C sort -o c172-sealed/ROWS.hbp c172-sealed/ROWS.hbp
+          python3 -E -s -B tests/cipc172_latest_full_floor.py fan-in c172-sealed/ROWS.hbp | tee c172-sealed/VERDICT.hbp
+          python3 -I -B scripts/no_float_gate.py .
+          (cd c172-sealed && sha256sum ROWS.hbp VERDICT.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c172-sealed
+          path: c172-sealed/
+          if-no-files-found: error
