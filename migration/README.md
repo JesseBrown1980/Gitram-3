@@ -6,7 +6,7 @@ No cancellation has been executed through the connector: it has no cancel/dispat
 
 ## Checkpoints and migration
 
-- CIPC166 run 49323174354: 15 successful cells with 15 unexpired artifacts, one running at inspection. Preserve that execution and its fan-in. A field, input receipt, cell identity, source and contract must match before reuse; a CIPC166 cell is not a CIPC172 cell.
+- CIPC166 run 49323174354: all 16 cell ZIPs downloaded and independently matched to GitHub SHA-256; 80 internal manifest entries verified, 480 piece rows and 96 square rows counted. Archived together in operator library; see receipts/CIPC166-CHECKPOINTS-20261214.hbp. Mathematical fan-in is separate. Preserve that execution and its fan-in. A field, input receipt, cell identity, source and contract must match before reuse; a CIPC166 cell is not a CIPC172 cell.
 - CIPC170 source artifact 16772602096 is an authenticated input of CIPC172, not a CIPC172 output. Existing source archives and prior sealed results are preserved in the original repositories/archives. Artifact presence does not prove independent download or seal.
 - P-NP runs 49327775419 and 49327320051 were active with no uploaded artifacts at inspection. Preserve until they finish; do not assume internal progress is checkpointed.
 - All original required acceptance checks remain in their repositories. A migrated result is a new scoped execution, not a substitute GitHub required check until the owning repository adopts and verifies it.
