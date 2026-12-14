@@ -102,3 +102,44 @@ jobs:
           name: gr3-cipc178-collective
           path: replay/
           if-no-files-found: error
+
+  brown-signed-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/P-NP
+          ref: df8c8040d0fb9bd3ddfc5bd629861c371fad8622
+          path: brown
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JesseBrown1980/yang-mills-4-dimensional-continum-proof
+          ref: 61f652ad97bd72b4169839c34fc957092866e7af
+          path: original
+          persist-credentials: false
+      - name: Replay unchanged Brown functions and transport original signed intervals
+        run: |
+          set -euo pipefail
+          test "$(git -C brown rev-parse HEAD)" = df8c8040d0fb9bd3ddfc5bd629861c371fad8622
+          test "$(git -C original rev-parse HEAD)" = 61f652ad97bd72b4169839c34fc957092866e7af
+          test "$(git hash-object brown/native/src/cipc147_pascal.rs)" = b0a7b038e9960fa1167e98f435b42b5b431f9c6f
+          export CIPC177_COUPLED="$PWD/original/docs/certificate-atlas/checkpoints/2026-12-14/CIPC177-COUPLED-ROWS.hbp"
+          echo "a566c80fd9ae956798df6ddcc75ecee199015b9e35f89863045322d8e68cd4a6  $CIPC177_COUPLED" | sha256sum -c
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          mkdir -p replay-brown
+          cat brown/native/src/cipc147_pascal.rs v3/brown/cipc179_transport.rs > replay-brown/combined.rs
+          rustc +1.81.0 --edition 2021 --test -D warnings replay-brown/combined.rs -o /tmp/brown-tests
+          /tmp/brown-tests --nocapture | tee replay-brown/GR3-CIPC179.hbp
+          rustup run 1.81.0 clippy-driver --edition 2021 --test -D warnings replay-brown/combined.rs -o /tmp/brown-clippy
+          grep -F 'GR3_CIPC179|groups=338,339|view_pairs=2304|interval_checks=48384|unregistered_mismatches=40320|unique_views=1152|floor_2p40=6214490015238|cross_square=6770605246740812805769|scope=coordinate_transport_of_frozen_intervals|PASS|json=0' replay-brown/GR3-CIPC179.hbp
+          (cd replay-brown && sha256sum combined.rs GR3-CIPC179.hbp > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gr3-cipc179-brown-transport
+          path: replay-brown/
+          if-no-files-found: error
