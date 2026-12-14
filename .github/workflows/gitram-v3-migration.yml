@@ -1,0 +1,21 @@
+name: GitRAM 3 checkpoint-first planner acceptance
+on:
+  pull_request:
+    paths:
+      - 'v3/migration/**'
+      - 'migration/**'
+      - '.github/workflows/gitram-v3-migration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          rustup toolchain install 1.81.0 --profile minimal --component clippy
+          cargo +1.81.0 clippy --offline --manifest-path v3/migration/Cargo.toml --all-targets -- -D warnings
+          cargo +1.81.0 test --offline --manifest-path v3/migration/Cargo.toml --all-targets
+          bash -n migration/drain-unstarted.sh
