@@ -68,7 +68,11 @@ where
     let mut client = TcpStream::connect(address).unwrap();
     client.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
     client.set_write_timeout(Some(Duration::from_secs(10))).unwrap();
-    write!(client, "GET {path} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").unwrap();
+    // Send the whole short request in one buffer, not fragmented format writes.
+    // Preserve strict response/body assertions and do not swallow reset errors.
+    let request = format!("GET {path} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n");
+    client.write_all(request.as_bytes()).unwrap();
+    client.shutdown(std::net::Shutdown::Write).unwrap();
     let mut response = String::new();
     client.read_to_string(&mut response).unwrap();
     worker.join().unwrap();
