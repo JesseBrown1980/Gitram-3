@@ -1,0 +1,76 @@
+name: GitRAM 3 /plane-locality wall on 8^4 momenta (untrusted float search, review 60)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/plane_locality_g8/*.py'
+      - 'search/plane_locality_g8/fine4.i64.gz'
+      - '.github/workflows/gr3-plane-locality-g8.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: plane-locality-g8-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+jobs:
+  ascent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ["4 700 0.02", "4 700 0.05", "2 900 0.05"]
+    name: Ascent cell r,iters,oddw=${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Stencils and ascent
+        working-directory: search/plane_locality_g8
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          python3 stencils_planes.py stencils_planes.npz
+          set -- ${{ matrix.cfg }}
+          tag="r$1_odd$3"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          timeout 19800 python3 ascent_w.py 8 "$1" "$2" "g8_$tag.npz" fine4 "$3" | tee "g8_$tag.log" || true
+          test -f "g8_$tag.npz"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g8-${{ env.TAG }}
+          path: |
+            search/plane_locality_g8/g8_*.npz
+            search/plane_locality_g8/g8_*.log
+          if-no-files-found: warn
+          retention-days: 7
+  collect:
+    needs: ascent
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: g8-*
+          path: search/plane_locality_g8/in
+      - name: Commit results to this branch
+        working-directory: search/plane_locality_g8
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          find in -name '*.npz' -exec cp {} results/ \; ; find in -name '*.log' -exec cp {} results/ \;
+          for f in results/*.log; do tail -n 3 "$f"; done | tee results/SUMMARY.txt
+          git config user.name "gitram-collect"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "8^4 plane-locality ascent results (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
