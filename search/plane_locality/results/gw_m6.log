@@ -1,0 +1,26 @@
+/home/runner/work/Gitram-3/Gitram-3/search/plane_locality/gridwall.py:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  t0 = time.time(); prob = cp.Problem(cp.Maximize(obj), cons); prob.solve(solver='CLARABEL')
+G=2 m=6: plane-local wall 10.428465 (optimal_inaccurate); closed-form re-evaluation of lifted Z 10.428475; pointwise lower bounds max 10.360220 [140s]
+	Command being timed: "python3 gridwall.py 2 6 gw_m6.npz pw/pw_0.npz pw/pw_1.npz pw/pw_10.npz pw/pw_11.npz pw/pw_12.npz pw/pw_13.npz pw/pw_14.npz pw/pw_15.npz pw/pw_2.npz pw/pw_3.npz pw/pw_4.npz pw/pw_5.npz pw/pw_6.npz pw/pw_7.npz pw/pw_8.npz pw/pw_9.npz"
+	User time (seconds): 267.49
+	System time (seconds): 44.28
+	Percent of CPU this job got: 219%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:22.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6371280
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 2678929
+	Voluntary context switches: 1295396
+	Involuntary context switches: 2838127
+	Swaps: 0
+	File system inputs: 1200
+	File system outputs: 736
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

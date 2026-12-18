@@ -1,0 +1,6 @@
+T=2 sweep 100: primal t 9.88952 [13s]
+T=2 sweep 200: primal t 9.99989 [26s]
+T=2 sweep 300: primal t 10.00885 [38s]
+T=2 sweep 400: primal t 10.00350 [51s]
+T=2 sweep 500: primal t 10.00173 [64s]
+T=2 k/pi=[ 0.60678 -0.68478  0.64569  0.21524]: DR primal 10.00173, compressed lower bound 9.993502 [79s]
