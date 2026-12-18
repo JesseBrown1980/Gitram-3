@@ -1,0 +1,135 @@
+name: GitRAM 3 /plane-locality wall (untrusted float search, review 59)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/plane_locality/**'
+      - '.github/workflows/gr3-plane-locality-wall.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: plane-locality-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy cvxpy>=1.5 clarabel"
+jobs:
+  stencils:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact stencils from VOL14-C
+        working-directory: search/plane_locality
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          python3 stencils.py stencils.npz
+          sha256sum stencils.npz vol14c.py stencils.py | tee STENCILS.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stencils
+          path: |
+            search/plane_locality/stencils.npz
+            search/plane_locality/STENCILS.sha256
+          retention-days: 7
+  pointwise:
+    needs: stencils
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        T: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    name: Pointwise cell ${{ matrix.T }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: stencils
+          path: search/plane_locality
+      - name: Per-momentum relaxation and dual directions
+        working-directory: search/plane_locality
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          python3 pointwise.py 2 ${{ matrix.T }} 500 pw_${{ matrix.T }}.npz | tee pw_${{ matrix.T }}.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pw-${{ matrix.T }}
+          path: |
+            search/plane_locality/pw_${{ matrix.T }}.npz
+            search/plane_locality/pw_${{ matrix.T }}.log
+          retention-days: 7
+  gridwall:
+    needs: pointwise
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [3, 4, 6, 8, 10]
+    name: Grid wall cell m=${{ matrix.m }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: stencils
+          path: search/plane_locality
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pw-*
+          path: search/plane_locality/pw
+          merge-multiple: true
+      - name: Compressed plane-local dual
+        working-directory: search/plane_locality
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          /usr/bin/time -v python3 gridwall.py 2 ${{ matrix.m }} gw_m${{ matrix.m }}.npz pw/pw_*.npz 2>&1 | tee gw_m${{ matrix.m }}.log
+          test -f gw_m${{ matrix.m }}.npz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gw-${{ matrix.m }}
+          path: search/plane_locality/gw_m${{ matrix.m }}.*
+          if-no-files-found: warn
+          retention-days: 7
+  collect:
+    needs: [pointwise, gridwall]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pw-*
+          path: search/plane_locality/in
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gw-*
+          path: search/plane_locality/in
+      - name: Summarize and commit results to this branch
+        working-directory: search/plane_locality
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          python3 collect.py
+          cp in/*/*.log results/ 2>/dev/null || true
+          git config user.name "gitram-collect"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "Plane-locality wall results (run ${{ github.run_id }})" || echo "nothing to commit"
+          git push origin HEAD:${{ github.ref_name }}
