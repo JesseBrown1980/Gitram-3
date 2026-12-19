@@ -1,0 +1,44 @@
+== results/g_cA_11_111011.log
+it 1400: |f| 7.371e-04  affine-point min eigs [-1.65e-04,-1.56e-04,-1.53e-04,-1.14e-04,-1.11e-04,-1.07e-04,-1.60e-04]  rejects 1 [8504s]
+it 1410: |f| 7.357e-04  affine-point min eigs [-1.65e-04,-1.55e-04,-1.53e-04,-1.14e-04,-1.11e-04,-1.07e-04,-1.59e-04]  rejects 1 [8565s]
+it 1420: |f| 7.341e-04  affine-point min eigs [-1.64e-04,-1.55e-04,-1.52e-04,-1.13e-04,-1.10e-04,-1.06e-04,-1.59e-04]  rejects 1 [8626s]
+it 1430: |f| 7.323e-04  affine-point min eigs [-1.64e-04,-1.54e-04,-1.52e-04,-1.13e-04,-1.10e-04,-1.06e-04,-1.58e-04]  rejects 1 [8686s]
+it 1440: |f| 7.304e-04  affine-point min eigs [-1.63e-04,-1.54e-04,-1.51e-04,-1.12e-04,-1.09e-04,-1.05e-04,-1.58e-04]  rejects 1 [8747s]
+it 1450: |f| 7.287e-04  affine-point min eigs [-1.63e-04,-1.53e-04,-1.51e-04,-1.12e-04,-1.09e-04,-1.05e-04,-1.58e-04]  rejects 1 [8808s]
+it 1460: |f| 7.273e-04  affine-point min eigs [-1.62e-04,-1.53e-04,-1.50e-04,-1.12e-04,-1.09e-04,-1.05e-04,-1.57e-04]  rejects 1 [8869s]
+it 1470: |f| 7.259e-04  affine-point min eigs [-1.62e-04,-1.52e-04,-1.50e-04,-1.11e-04,-1.09e-04,-1.04e-04,-1.57e-04]  rejects 1 [8930s]
+it 1480: |f| 7.246e-04  affine-point min eigs [-1.62e-04,-1.52e-04,-1.49e-04,-1.11e-04,-1.08e-04,-1.04e-04,-1.57e-04]  rejects 1 [8992s]
+time limit at it 1483
+== results/g_cB_11_101111.log
+it 380: |f| 9.626e-04  affine-point min eigs [-1.30e-04,-1.25e-04,-1.35e-04,-1.03e-04,-9.29e-05,-9.38e-05,-1.13e-04]  rejects 1 [7451s]
+it 390: |f| 9.494e-04  affine-point min eigs [-1.27e-04,-1.22e-04,-1.32e-04,-1.01e-04,-9.08e-05,-9.18e-05,-1.10e-04]  rejects 1 [7648s]
+it 400: |f| 9.364e-04  affine-point min eigs [-1.25e-04,-1.19e-04,-1.29e-04,-9.85e-05,-8.89e-05,-8.99e-05,-1.08e-04]  rejects 1 [7843s]
+it 410: |f| 9.240e-04  affine-point min eigs [-1.23e-04,-1.17e-04,-1.27e-04,-9.64e-05,-8.70e-05,-8.81e-05,-1.05e-04]  rejects 1 [8038s]
+it 420: |f| 9.119e-04  affine-point min eigs [-1.20e-04,-1.14e-04,-1.24e-04,-9.43e-05,-8.52e-05,-8.63e-05,-1.03e-04]  rejects 1 [8233s]
+it 430: |f| 9.001e-04  affine-point min eigs [-1.18e-04,-1.12e-04,-1.22e-04,-9.23e-05,-8.34e-05,-8.46e-05,-1.01e-04]  rejects 1 [8429s]
+it 440: |f| 8.886e-04  affine-point min eigs [-1.16e-04,-1.10e-04,-1.20e-04,-9.04e-05,-8.16e-05,-8.29e-05,-9.82e-05]  rejects 1 [8623s]
+it 450: |f| 8.773e-04  affine-point min eigs [-1.14e-04,-1.07e-04,-1.17e-04,-8.85e-05,-8.00e-05,-8.12e-05,-9.60e-05]  rejects 1 [8819s]
+it 460: |f| 8.661e-04  affine-point min eigs [-1.12e-04,-1.05e-04,-1.15e-04,-8.66e-05,-7.83e-05,-7.96e-05,-9.39e-05]  rejects 1 [9015s]
+time limit at it 461
+== results/g_cB_11_111011.log
+it 290: |f| 1.133e-03  affine-point min eigs [-1.53e-04,-1.47e-04,-1.54e-04,-1.38e-04,-1.15e-04,-1.19e-04,-1.43e-04]  rejects 1 [6962s]
+it 300: |f| 1.106e-03  affine-point min eigs [-1.49e-04,-1.42e-04,-1.49e-04,-1.33e-04,-1.11e-04,-1.16e-04,-1.38e-04]  rejects 1 [7200s]
+it 310: |f| 1.083e-03  affine-point min eigs [-1.46e-04,-1.39e-04,-1.44e-04,-1.28e-04,-1.07e-04,-1.12e-04,-1.34e-04]  rejects 1 [7441s]
+it 320: |f| 1.062e-03  affine-point min eigs [-1.43e-04,-1.35e-04,-1.41e-04,-1.24e-04,-1.04e-04,-1.09e-04,-1.31e-04]  rejects 1 [7679s]
+it 330: |f| 1.042e-03  affine-point min eigs [-1.39e-04,-1.32e-04,-1.37e-04,-1.21e-04,-1.01e-04,-1.06e-04,-1.27e-04]  rejects 1 [7917s]
+it 340: |f| 1.023e-03  affine-point min eigs [-1.36e-04,-1.29e-04,-1.34e-04,-1.17e-04,-9.81e-05,-1.04e-04,-1.24e-04]  rejects 1 [8153s]
+it 350: |f| 1.004e-03  affine-point min eigs [-1.34e-04,-1.26e-04,-1.30e-04,-1.14e-04,-9.53e-05,-1.01e-04,-1.21e-04]  rejects 1 [8390s]
+it 360: |f| 9.867e-04  affine-point min eigs [-1.31e-04,-1.23e-04,-1.27e-04,-1.11e-04,-9.27e-05,-9.83e-05,-1.18e-04]  rejects 1 [8626s]
+it 370: |f| 9.692e-04  affine-point min eigs [-1.28e-04,-1.20e-04,-1.24e-04,-1.07e-04,-9.02e-05,-9.58e-05,-1.14e-04]  rejects 1 [8862s]
+time limit at it 378
+== results/g_cB_11_111111.log
+it 370: |f| 9.676e-04  affine-point min eigs [-1.36e-04,-1.26e-04,-1.27e-04,-9.94e-05,-9.22e-05,-1.02e-04,-1.11e-04]  rejects 1 [7283s]
+it 380: |f| 9.531e-04  affine-point min eigs [-1.33e-04,-1.23e-04,-1.24e-04,-9.69e-05,-9.02e-05,-9.96e-05,-1.08e-04]  rejects 1 [7479s]
+it 390: |f| 9.393e-04  affine-point min eigs [-1.31e-04,-1.21e-04,-1.21e-04,-9.46e-05,-8.82e-05,-9.75e-05,-1.06e-04]  rejects 1 [7676s]
+it 400: |f| 9.262e-04  affine-point min eigs [-1.28e-04,-1.18e-04,-1.19e-04,-9.24e-05,-8.64e-05,-9.55e-05,-1.03e-04]  rejects 1 [7874s]
+it 410: |f| 9.134e-04  affine-point min eigs [-1.26e-04,-1.16e-04,-1.16e-04,-9.03e-05,-8.46e-05,-9.36e-05,-1.01e-04]  rejects 1 [8073s]
+it 420: |f| 9.015e-04  affine-point min eigs [-1.24e-04,-1.13e-04,-1.13e-04,-8.84e-05,-8.29e-05,-9.18e-05,-9.89e-05]  rejects 1 [8270s]
+it 430: |f| 8.899e-04  affine-point min eigs [-1.22e-04,-1.11e-04,-1.11e-04,-8.65e-05,-8.13e-05,-9.00e-05,-9.68e-05]  rejects 1 [8466s]
+it 440: |f| 8.785e-04  affine-point min eigs [-1.20e-04,-1.09e-04,-1.09e-04,-8.46e-05,-7.97e-05,-8.83e-05,-9.48e-05]  rejects 1 [8663s]
+it 450: |f| 8.676e-04  affine-point min eigs [-1.17e-04,-1.06e-04,-1.07e-04,-8.29e-05,-7.82e-05,-8.67e-05,-9.29e-05]  rejects 1 [8861s]
+time limit at it 459
