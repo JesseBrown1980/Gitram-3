@@ -1,0 +1,66 @@
+name: GitRAM 3 /atlas replay of every workflow in the Yang-Mills repositories (review 64; reports only)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/atlas_replay/*.py'
+      - '.github/workflows/gr3-atlas-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: atlas-replay-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cfg: ["yang-mills-4-dimensional-continum-proof 0 4", "yang-mills-4-dimensional-continum-proof 1 4", "yang-mills-4-dimensional-continum-proof 2 4", "yang-mills-4-dimensional-continum-proof 3 4",
+              "Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C 0 5", "Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C 1 5", "Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C 2 5",
+              "Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C 3 5", "Finite-universe-Yang-mills-existence-and-mass-gap-using-HEB-C 4 5", "Brown-Schr-dinger-matrix-quantum-tests 0 1"]
+    name: Replay ${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Clone the target repository and replay its workflows
+        run: |
+          set -euo pipefail
+          set -- ${{ matrix.cfg }}
+          git clone -q "https://github.com/JesseBrown1980/$1.git" /tmp/target
+          echo "TARGET_SHA=$(git -C /tmp/target rev-parse HEAD)"
+          python3 -m pip install -q --break-system-packages pyyaml || true
+          mkdir -p search/atlas_replay/results
+          out="search/atlas_replay/results/replay_$1_$2of$3.jsonl"; echo "OUT=$out" >> "$GITHUB_ENV"; echo "TAG=$1_$2" >> "$GITHUB_ENV"
+          echo "{\"repo\": \"$1\", \"sha\": \"$(git -C /tmp/target rev-parse HEAD)\", \"shard\": $2, \"nshards\": $3}" > "$out"
+          BUDGET=19500 STEPCAP=2700 python3 search/atlas_replay/replay_all.py /tmp/target "$2" "$3" "$out" | tee "${out%.jsonl}.log" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-${{ env.TAG }}
+          path: search/atlas_replay/results
+          retention-days: 7
+  collect:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: replay-*
+          path: search/atlas_replay/in
+      - name: Commit replay results
+        working-directory: search/atlas_replay
+        run: |
+          set -euo pipefail
+          mkdir -p results && find in -type f -exec cp {} results/ \;
+          grep -h '"status"' results/*.jsonl | python3 -c "import sys,json,collections; c=collections.Counter(json.loads(l)['status'] for l in sys.stdin); print(dict(c))" | tee results/SUMMARY.txt
+          git config user.name "gitram-replay"; git config user.email "actions@users.noreply.github.com"
+          git add results; git commit -qm "Review 64 atlas replay results (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 7; done
