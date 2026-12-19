@@ -1,0 +1,2 @@
+grid 4^4 = 256 momenta, plane dim 1920, offsets 57, C'=10.7; start budget max 11.9966
+it 10: |f| 1.227e+00  min plane eig -1.57e-02  min grid residual eig -1.81e-04  budget max 10.7005 [336s]
