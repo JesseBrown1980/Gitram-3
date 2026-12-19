@@ -19,7 +19,8 @@ W = np.load(WARM)
 if 'Su' in W.files:
     PMw = W['PM']; ns = PMw.shape[1] * n; WS = np.zeros((6, ns, ns), complex); iu = np.triu_indices(ns)
     for p in range(6): WS[p][iu] = W['Su'][p]; WS[p] = WS[p] + np.triu(WS[p], 1).conj().T
-else: WS, PMw = W['S'], W['PM']
+    nr = len(W['RM']) * n; WR = np.zeros((nr, nr)); WR[np.triu_indices(nr)] = W['Ru']; WR = WR + np.triu(WR, 1).T
+else: WS, PMw, WR = W['S'], W['PM'], W['R']
 if os.environ.get('EXTRA'):
     DIG = os.environ['EXTRA']; EXT = [[j for j in range(4) if j not in PLANES[p]][int(DIG[p])] for p in range(6)]
     PM = np.array([[sum((b * unit(a) for a, b in zip((m, q, EXT[p]), bits)), np.zeros(4, int)) for bits in itertools.product((0, 1), repeat=3)] for p, (m, q) in enumerate(PLANES)])
@@ -103,6 +104,6 @@ for it in range(1, IT + 1):
         eS, eQ = proj(xS, xQ)
         ms = min(sla.eigh(eS[p], eigvals_only=True, subset_by_index=[0, 0])[0] for p in range(6)); mq = np.linalg.eigvalsh(eQ)[:, 0].min()
         print(f'it {it}: |f| {fn:.3e}  min plane eig {ms:.2e}  min grid residual eig {mq:.2e}  budget max {budget(eS):.4f} [{time.time()-t0:.0f}s]', flush=True)
-        np.savez(OUT, S=eS, PM=PM, RM=W['RM'], R=W['R'])
+        np.savez(OUT, S=eS, PM=PM, RM=W['RM'], R=WR)
         if ms >= EPS / 2 and mq >= 0: print('GRID-FEASIBLE (floating point)', flush=True); break
 print('done', flush=True)
