@@ -1,0 +1,70 @@
+name: GitRAM 3 /Gram certificate marathon (review 63; self-continuing via cache, capped links; float search, integer export)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "A or B", required: true, default: "B"}
+      c: {description: "coefficient (float)", required: true, default: "11"}
+      frac: {description: "coefficient as a/b for the integer export", required: true, default: "11"}
+      extra: {description: "extra-axis digits", required: true, default: "111011"}
+      link: {description: "link number", required: true, default: "1"}
+      maxlink: {description: "last link allowed", required: true, default: "6"}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gram-marathon-${{ inputs.mode }}-${{ inputs.c }}-${{ inputs.extra }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+  KEY: gram-mar-${{ inputs.mode }}-${{ inputs.c }}-${{ inputs.extra }}
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    name: Marathon ${{ inputs.mode }} C=${{ inputs.c }} extra=${{ inputs.extra }} link ${{ inputs.link }}/${{ inputs.maxlink }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore the previous link's state
+        uses: actions/cache/restore@v4
+        with:
+          path: search/gram_marathon/state.npz
+          key: ${{ env.KEY }}-${{ github.run_id }}
+          restore-keys: ${{ env.KEY }}-
+      - name: Search (whitened Anderson-accelerated Douglas-Rachford); integer export on success
+        id: run
+        working-directory: search/gram_marathon
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          if [ -f state.npz ]; then W=state.npz; else cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256) && W=warm/warmA12_compact.npz; fi
+          tag="m${{ inputs.mode }}_${{ inputs.c }}_${{ inputs.extra }}_L${{ inputs.link }}"; echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 EXTRA="${{ inputs.extra }}" OUT="g_$tag" TLIM=17400 FINALSAVE=next.npz \
+            python3 gram_pc.py "${{ inputs.mode }}" "${{ inputs.c }}" 100000 "$W" | tee "g_$tag.log" || true
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            echo "feasible=1" >> "$GITHUB_OUTPUT"
+            timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "${{ inputs.frac }}" "${{ inputs.mode }}" | tee -a "g_$tag.log" || true
+          else echo "feasible=0" >> "$GITHUB_OUTPUT"; fi
+          [ -f next.npz ] && mv next.npz state.npz || true
+          mkdir -p results && cp "g_$tag.log" results/
+      - name: Save this link's state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: search/gram_marathon/state.npz
+          key: ${{ env.KEY }}-${{ github.run_id }}
+      - name: Commit the log
+        if: always()
+        working-directory: search/gram_marathon
+        run: |
+          git config user.name "gitram-marathon"; git config user.email "actions@users.noreply.github.com"
+          git add results/*.log || true
+          git commit -m "Review 63 marathon log ${{ steps.run.outputs.tag }} (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
+      - name: Start the next link (capped)
+        if: steps.run.outputs.feasible == '0' && fromJSON(inputs.link) < fromJSON(inputs.maxlink)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run gr3-gram-marathon.yml --ref "${{ github.ref_name }}" -f mode="${{ inputs.mode }}" -f c="${{ inputs.c }}" -f frac="${{ inputs.frac }}" \
+            -f extra="${{ inputs.extra }}" -f link="$(( ${{ inputs.link }} + 1 ))" -f maxlink="${{ inputs.maxlink }}"
