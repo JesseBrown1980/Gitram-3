@@ -1,70 +1,241 @@
-name: GitRAM 3 /Gram certificate marathon (review 63; self-continuing via cache, capped links; float search, integer export)
+name: GitRAM 3 /Gram certificate marathon (review 63; chained links in one run, capped; float search, integer export)
 on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/gram_marathon/*.py'
+      - '.github/workflows/gr3-gram-marathon.yml'
   workflow_dispatch:
-    inputs:
-      mode: {description: "A or B", required: true, default: "B"}
-      c: {description: "coefficient (float)", required: true, default: "11"}
-      frac: {description: "coefficient as a/b for the integer export", required: true, default: "11"}
-      extra: {description: "extra-axis digits", required: true, default: "111011"}
-      link: {description: "link number", required: true, default: "1"}
-      maxlink: {description: "last link allowed", required: true, default: "6"}
 permissions:
   contents: write
-  actions: write
 concurrency:
-  group: gram-marathon-${{ inputs.mode }}-${{ inputs.c }}-${{ inputs.extra }}
+  group: gram-marathon-${{ github.ref }}
   cancel-in-progress: false
 env:
   PIPS: "numpy>=2 scipy"
-  KEY: gram-mar-${{ inputs.mode }}-${{ inputs.c }}-${{ inputs.extra }}
 jobs:
-  link:
+  link1:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
-    name: Marathon ${{ inputs.mode }} C=${{ inputs.c }} extra=${{ inputs.extra }} link ${{ inputs.link }}/${{ inputs.maxlink }}
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ['B 11 11 111011', 'B 11.25 45/4 111011', 'B 11 11 111111']
+    name: Link 1/4 mode,C,frac,extra=${{ matrix.cfg }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Restore the previous link's state
-        uses: actions/cache/restore@v4
-        with:
-          path: search/gram_marathon/state.npz
-          key: ${{ env.KEY }}-${{ github.run_id }}
-          restore-keys: ${{ env.KEY }}-
-      - name: Search (whitened Anderson-accelerated Douglas-Rachford); integer export on success
-        id: run
+      - name: Tag
+        run: |
+          set -- ${{ matrix.cfg }}
+          echo "T=$1_$2_$4" | tr '/' 'o' >> "$GITHUB_ENV"
+      - name: Search link 1 (whitened Anderson-accelerated Douglas-Rachford); integer export on success
         working-directory: search/gram_marathon
         run: |
           set -euo pipefail
+          set -- ${{ matrix.cfg }}
+          mkdir -p out results
+          if [ -f prev/done ]; then cp prev/* out/; echo "already feasible in an earlier link"; exit 0; fi
           python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
           gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
-          if [ -f state.npz ]; then W=state.npz; else cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256) && W=warm/warmA12_compact.npz; fi
-          tag="m${{ inputs.mode }}_${{ inputs.c }}_${{ inputs.extra }}_L${{ inputs.link }}"; echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 EXTRA="${{ inputs.extra }}" OUT="g_$tag" TLIM=17400 FINALSAVE=next.npz \
-            python3 gram_pc.py "${{ inputs.mode }}" "${{ inputs.c }}" 100000 "$W" | tee "g_$tag.log" || true
+          if [ -f prev/state.npz ]; then W=prev/state.npz; else cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256) && W=warm/warmA12_compact.npz; fi
+          tag="m${T}_L1"
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 EXTRA="$4" OUT="g_$tag" TLIM=17400 FINALSAVE=out/state.npz \
+            python3 gram_pc.py "$1" "$2" 100000 "$W" | tee "results/g_$tag.log" || true
           if [ -f "g_${tag}_feasible.npz" ]; then
-            echo "feasible=1" >> "$GITHUB_OUTPUT"
-            timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "${{ inputs.frac }}" "${{ inputs.mode }}" | tee -a "g_$tag.log" || true
-          else echo "feasible=0" >> "$GITHUB_OUTPUT"; fi
-          [ -f next.npz ] && mv next.npz state.npz || true
-          mkdir -p results && cp "g_$tag.log" results/
-      - name: Save this link's state
+            touch out/done
+            timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
+            python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
+import sys, numpy as np
+W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+PY
+          fi
+          cp results/*.log out/ || true
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/cache/save@v4
         with:
-          path: search/gram_marathon/state.npz
-          key: ${{ env.KEY }}-${{ github.run_id }}
+          name: mstate-${{ env.T }}-L1
+          path: search/gram_marathon/out
+          retention-days: 5
       - name: Commit the log
         if: always()
         working-directory: search/gram_marathon
         run: |
           git config user.name "gitram-marathon"; git config user.email "actions@users.noreply.github.com"
-          git add results/*.log || true
-          git commit -m "Review 63 marathon log ${{ steps.run.outputs.tag }} (run ${{ github.run_id }})" || echo "nothing to commit"
-          for i in 1 2 3; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
-      - name: Start the next link (capped)
-        if: steps.run.outputs.feasible == '0' && fromJSON(inputs.link) < fromJSON(inputs.maxlink)
-        env:
-          GH_TOKEN: ${{ github.token }}
+          git add results/*.log 2>/dev/null || true
+          git commit -m "Review 63 marathon link 1 log ${{ env.T }} (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
+  link2:
+    needs: link1
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ['B 11 11 111011', 'B 11.25 45/4 111011', 'B 11 11 111111']
+    name: Link 2/4 mode,C,frac,extra=${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Tag
         run: |
-          gh workflow run gr3-gram-marathon.yml --ref "${{ github.ref_name }}" -f mode="${{ inputs.mode }}" -f c="${{ inputs.c }}" -f frac="${{ inputs.frac }}" \
-            -f extra="${{ inputs.extra }}" -f link="$(( ${{ inputs.link }} + 1 ))" -f maxlink="${{ inputs.maxlink }}"
+          set -- ${{ matrix.cfg }}
+          echo "T=$1_$2_$4" | tr '/' 'o' >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mstate-${{ env.T }}-L1
+          path: search/gram_marathon/prev
+      - name: Search link 2 (whitened Anderson-accelerated Douglas-Rachford); integer export on success
+        working-directory: search/gram_marathon
+        run: |
+          set -euo pipefail
+          set -- ${{ matrix.cfg }}
+          mkdir -p out results
+          if [ -f prev/done ]; then cp prev/* out/; echo "already feasible in an earlier link"; exit 0; fi
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          if [ -f prev/state.npz ]; then W=prev/state.npz; else cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256) && W=warm/warmA12_compact.npz; fi
+          tag="m${T}_L2"
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 EXTRA="$4" OUT="g_$tag" TLIM=17400 FINALSAVE=out/state.npz \
+            python3 gram_pc.py "$1" "$2" 100000 "$W" | tee "results/g_$tag.log" || true
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            touch out/done
+            timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
+            python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
+import sys, numpy as np
+W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+PY
+          fi
+          cp results/*.log out/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mstate-${{ env.T }}-L2
+          path: search/gram_marathon/out
+          retention-days: 5
+      - name: Commit the log
+        if: always()
+        working-directory: search/gram_marathon
+        run: |
+          git config user.name "gitram-marathon"; git config user.email "actions@users.noreply.github.com"
+          git add results/*.log 2>/dev/null || true
+          git commit -m "Review 63 marathon link 2 log ${{ env.T }} (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
+  link3:
+    needs: link2
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ['B 11 11 111011', 'B 11.25 45/4 111011', 'B 11 11 111111']
+    name: Link 3/4 mode,C,frac,extra=${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Tag
+        run: |
+          set -- ${{ matrix.cfg }}
+          echo "T=$1_$2_$4" | tr '/' 'o' >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mstate-${{ env.T }}-L2
+          path: search/gram_marathon/prev
+      - name: Search link 3 (whitened Anderson-accelerated Douglas-Rachford); integer export on success
+        working-directory: search/gram_marathon
+        run: |
+          set -euo pipefail
+          set -- ${{ matrix.cfg }}
+          mkdir -p out results
+          if [ -f prev/done ]; then cp prev/* out/; echo "already feasible in an earlier link"; exit 0; fi
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          if [ -f prev/state.npz ]; then W=prev/state.npz; else cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256) && W=warm/warmA12_compact.npz; fi
+          tag="m${T}_L3"
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 EXTRA="$4" OUT="g_$tag" TLIM=17400 FINALSAVE=out/state.npz \
+            python3 gram_pc.py "$1" "$2" 100000 "$W" | tee "results/g_$tag.log" || true
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            touch out/done
+            timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
+            python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
+import sys, numpy as np
+W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+PY
+          fi
+          cp results/*.log out/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mstate-${{ env.T }}-L3
+          path: search/gram_marathon/out
+          retention-days: 5
+      - name: Commit the log
+        if: always()
+        working-directory: search/gram_marathon
+        run: |
+          git config user.name "gitram-marathon"; git config user.email "actions@users.noreply.github.com"
+          git add results/*.log 2>/dev/null || true
+          git commit -m "Review 63 marathon link 3 log ${{ env.T }} (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
+  link4:
+    needs: link3
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ['B 11 11 111011', 'B 11.25 45/4 111011', 'B 11 11 111111']
+    name: Link 4/4 mode,C,frac,extra=${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Tag
+        run: |
+          set -- ${{ matrix.cfg }}
+          echo "T=$1_$2_$4" | tr '/' 'o' >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mstate-${{ env.T }}-L3
+          path: search/gram_marathon/prev
+      - name: Search link 4 (whitened Anderson-accelerated Douglas-Rachford); integer export on success
+        working-directory: search/gram_marathon
+        run: |
+          set -euo pipefail
+          set -- ${{ matrix.cfg }}
+          mkdir -p out results
+          if [ -f prev/done ]; then cp prev/* out/; echo "already feasible in an earlier link"; exit 0; fi
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          if [ -f prev/state.npz ]; then W=prev/state.npz; else cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256) && W=warm/warmA12_compact.npz; fi
+          tag="m${T}_L4"
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 EXTRA="$4" OUT="g_$tag" TLIM=17400 FINALSAVE=out/state.npz \
+            python3 gram_pc.py "$1" "$2" 100000 "$W" | tee "results/g_$tag.log" || true
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            touch out/done
+            timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
+            python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
+import sys, numpy as np
+W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+PY
+          fi
+          cp results/*.log out/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mstate-${{ env.T }}-L4
+          path: search/gram_marathon/out
+          retention-days: 5
+      - name: Commit the log
+        if: always()
+        working-directory: search/gram_marathon
+        run: |
+          git config user.name "gitram-marathon"; git config user.email "actions@users.noreply.github.com"
+          git add results/*.log 2>/dev/null || true
+          git commit -m "Review 63 marathon link 4 log ${{ env.T }} (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
