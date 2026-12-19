@@ -45,10 +45,10 @@ jobs:
             touch out/done
             timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
             python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
-import sys, numpy as np
-W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
-np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
-PY
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
           fi
           cp results/*.log out/ || true
       - uses: actions/upload-artifact@v4
@@ -103,10 +103,10 @@ PY
             touch out/done
             timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
             python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
-import sys, numpy as np
-W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
-np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
-PY
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
           fi
           cp results/*.log out/ || true
       - uses: actions/upload-artifact@v4
@@ -161,10 +161,10 @@ PY
             touch out/done
             timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
             python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
-import sys, numpy as np
-W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
-np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
-PY
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
           fi
           cp results/*.log out/ || true
       - uses: actions/upload-artifact@v4
@@ -219,10 +219,10 @@ PY
             touch out/done
             timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "results/g_$tag.log" || true
             python3 - "g_${tag}_feasible.npz" "out/feasible_compact.npz" <<'PY'
-import sys, numpy as np
-W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
-np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
-PY
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
           fi
           cp results/*.log out/ || true
       - uses: actions/upload-artifact@v4
