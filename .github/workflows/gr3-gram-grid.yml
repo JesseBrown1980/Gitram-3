@@ -1,0 +1,53 @@
+name: GitRAM 3 /grid budget lowering then joint Gram search (review 63; float search, integer export)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/gram_grid/*.py'
+      - '.github/workflows/gr3-gram-grid.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gram-grid-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+jobs:
+  cell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ["A 11.0 11.5 23/2 -", "B 10.7 11 11 111011", "B 10.9 11 11 111011", "B 10.7 11 11 111111"]
+    name: Grid cell mode,Cgrid,C,frac,extra=${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Grid budget lowering (60 min), then joint search, integer export on success
+        working-directory: search/gram_grid
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256)
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          set -- ${{ matrix.cfg }}
+          tag="gr$1_$2_$3_$5"; echo "T=$tag" | tr '/' 'o' >> "$GITHUB_ENV"
+          EX=""; [ "$1" = "B" ] && EX="$5"
+          mkdir -p results
+          EXTRA="$EX" AAM=4 EPS=2e-6 TLIM=3600 python3 grid_dr.py warm/warmA12_compact.npz "$2" 4 100000 "grid_$tag.npz" | tee "results/g_$tag.log" || true
+          git config user.name "gitram-grid"; git config user.email "actions@users.noreply.github.com"
+          git add results/*.log; git commit -qm "Review 63 grid stage log $tag (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 EXTRA="$5" OUT="g_$tag" TLIM=12600 python3 gram_pc.py "$1" "$3" 100000 "grid_$tag.npz" | tee -a "results/g_$tag.log" || true
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            timeout 2400 python3 export63.py "g_${tag}_feasible.npz" "$4" "$1" | tee -a "results/g_$tag.log" || true
+            python3 - "g_${tag}_feasible.npz" "results/feasible_${tag}.npz" <<'PY'
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
+            sha256sum "results/feasible_${tag}.npz" > "results/feasible_${tag}.npz.sha256"; split -b 15M -d "results/feasible_${tag}.npz" "results/feasible_${tag}.npz.part"; rm "results/feasible_${tag}.npz"
+          fi
+          git add results; git commit -qm "Review 63 grid+joint results $tag (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
