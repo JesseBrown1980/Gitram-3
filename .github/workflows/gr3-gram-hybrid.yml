@@ -1,0 +1,82 @@
+name: GitRAM 3 /Gram budget lowering then joint certificate search (review 63; float search, integer export)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/gram_hybrid/*.py'
+      - '.github/workflows/gr3-gram-hybrid.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gram-hybrid-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ["A 12 12 -", "A 11.5 23/2 -", "B 11 11 111011", "B 11.25 45/4 111011"]
+    name: Hybrid cell mode,C,frac,extra=${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Lower the plane budget, search the joint certificate, export in integers on success
+        working-directory: search/gram_hybrid
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          cat warm/warmA13_compact.npz.part* > warm/warmA13_compact.npz && (cd warm && sha256sum -c warmA13_compact.npz.sha256)
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          set -- ${{ matrix.cfg }}
+          tag="h$1_$2_$4"; echo "TAG=$tag" >> "$GITHUB_ENV"
+          EX=""; if [ "$1" = "B" ]; then EX="$4"; fi
+          EXTRA="$EX" TLIM=6000 NK=32 BETA0=30 BETA1=300 MAXCOR=6 python3 hybrid_bm.py warm/warmA13_compact.npz "hyb_$tag.npz" 12 40 | tee "g_$tag.log" || true
+          if [ -f "hyb_$tag.npz" ]; then
+            OUT="g_$tag" EXTRA="$4" COMPACT=1 TLIM=9000 EPS=2e-6 LAM=1.0 AAM=5 python3 gram_aa.py "$1" "$2" 100000 "hyb_$tag.npz" | tee -a "g_$tag.log" || true
+          fi
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            timeout 3000 python3 export63.py "g_${tag}_feasible.npz" "$3" "$1" | tee -a "g_$tag.log" || true
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hyb-${{ env.TAG }}
+          path: |
+            search/gram_hybrid/g_*.log
+            search/gram_hybrid/g_*_compact.npz
+          if-no-files-found: warn
+          retention-days: 7
+  collect:
+    needs: search
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hyb-*
+          path: search/gram_hybrid/in
+      - name: Commit results to this branch (states split under 15 MB)
+        working-directory: search/gram_hybrid
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          find in -name '*.log' -exec cp {} results/ \;
+          for f in $(find in -name '*_compact.npz'); do b=$(basename "$f"); sha256sum "$f" | tee "results/$b.sha256"; split -b 15M -d "$f" "results/$b.part"; done
+          for f in results/*.log; do echo "== $f"; grep -E "^start|^outer|^it |FEASIBLE|CERTIFICATE|PASS|FAIL|time limit" "$f" | tail -n 8; done | tee results/SUMMARY.txt
+          git config user.name "gitram-collect"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "Review 63 hybrid Gram search results (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
