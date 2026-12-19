@@ -1,2 +1,13 @@
 grid 4^4 = 256 momenta, plane dim 1920, offsets 65, C'=10.9; start budget max 11.9966
-it 10: |f| 1.036e+00  min plane eig -1.35e-02  min grid residual eig -2.37e-04  budget max 10.9004 [278s]
+it 10: |f| 1.036e+00  min plane eig -1.35e-02  min grid residual eig -2.37e-04  budget max 10.9004 [339s]
+it 20: |f| 1.667e-01  min plane eig -3.12e-03  min grid residual eig -1.22e-04  budget max 10.9007 [685s]
+it 30: |f| 4.469e-02  min plane eig -1.82e-03  min grid residual eig -5.80e-05  budget max 10.9008 [1032s]
+it 40: |f| 1.953e-02  min plane eig -1.32e-03  min grid residual eig -3.39e-05  budget max 10.9005 [1379s]
+it 50: |f| 1.200e-02  min plane eig -9.51e-04  min grid residual eig -1.81e-05  budget max 10.9006 [1726s]
+it 60: |f| 8.323e-03  min plane eig -8.00e-04  min grid residual eig -1.15e-05  budget max 10.9006 [2072s]
+it 70: |f| 6.472e-03  min plane eig -6.92e-04  min grid residual eig -1.32e-05  budget max 10.9007 [2418s]
+it 80: |f| 5.364e-03  min plane eig -6.13e-04  min grid residual eig -1.25e-05  budget max 10.9008 [2765s]
+it 90: |f| 4.595e-03  min plane eig -5.57e-04  min grid residual eig -1.68e-05  budget max 10.9009 [3112s]
+it 100: |f| 4.013e-03  min plane eig -5.14e-04  min grid residual eig -1.93e-05  budget max 10.9016 [3457s]
+time limit
+done
