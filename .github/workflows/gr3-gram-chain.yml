@@ -1,0 +1,81 @@
+name: GitRAM 3 /Gram certificate continuation from the C=12 certificate point (review 63; float search, integer export)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/gram_chain/*.py'
+      - '.github/workflows/gr3-gram-chain.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gram-chain-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ["B 11.5 11 11 111011", "B 11.5 11 11 111111", "B 11.5 11 11 101111", "A 11.25 11 11 111011"]
+    name: Chain cell mode,C1,C2,frac2,extra=${{ matrix.cfg }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Two-stage continuation, integer export on success
+        working-directory: search/gram_chain
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          cat warm/warmA12_compact.npz.part* > warm/warmA12_compact.npz && (cd warm && sha256sum -c warmA12_compact.npz.sha256)
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          set -- ${{ matrix.cfg }}
+          tag="c$1_$3_$5"; echo "TAG=$tag" >> "$GITHUB_ENV"
+          OUT="s1_$tag" EXTRA="$5" TLIM=8000 EPS=2e-6 LAM=1.0 AAM=5 python3 gram_aa.py "$1" "$2" 100000 warm/warmA12_compact.npz | tee "g_$tag.log" || true
+          W1="s1_${tag}_feasible.npz"; [ -f "$W1" ] || W1="s1_${tag}_state.npz"
+          echo "stage 2 warm file: $W1" | tee -a "g_$tag.log"
+          OUT="g_$tag" EXTRA="$5" COMPACT=1 TLIM=9000 EPS=2e-6 LAM=1.0 AAM=5 python3 gram_aa.py "$1" "$3" 100000 "$W1" | tee -a "g_$tag.log" || true
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            timeout 3000 python3 export63.py "g_${tag}_feasible.npz" "$4" "$1" | tee -a "g_$tag.log" || true
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chain-${{ env.TAG }}
+          path: |
+            search/gram_chain/g_*.log
+            search/gram_chain/g_*_compact.npz
+          if-no-files-found: warn
+          retention-days: 7
+  collect:
+    needs: search
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chain-*
+          path: search/gram_chain/in
+      - name: Commit results to this branch (states split under 15 MB)
+        working-directory: search/gram_chain
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          find in -name '*.log' -exec cp {} results/ \;
+          for f in $(find in -name '*_compact.npz'); do b=$(basename "$f"); sha256sum "$f" | tee "results/$b.sha256"; split -b 15M -d "$f" "results/$b.part"; done
+          for f in results/*.log; do echo "== $f"; grep -E "^MODE|^it |FEASIBLE|CERTIFICATE|PASS|FAIL|time limit|stage 2" "$f" | tail -n 10; done | tee results/SUMMARY.txt
+          git config user.name "gitram-collect"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "Review 63 continuation Gram search results (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
