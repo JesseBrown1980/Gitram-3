@@ -1,0 +1,43 @@
+name: GitRAM 3 /route 1 continuation at C=11.5 (review 63; whitened search, integer export)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - 'search/gram_r1/*.py'
+      - '.github/workflows/gr3-gram-r1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gram-r1-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+jobs:
+  cell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    name: Route 1 C=11.5 from the local iteration-260 state
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Continue, export in integers on success, commit results
+        working-directory: search/gram_r1
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          cat warm/warmP115_compact.npz.part* > warm/warmP115_compact.npz && (cd warm && sha256sum -c warmP115_compact.npz.sha256)
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          mkdir -p results; tag="r1_A_11.5"
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 OUT="g_$tag" TLIM=18000 python3 gram_pc.py A 11.5 100000 warm/warmP115_compact.npz | tee "results/g_$tag.log" || true
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            timeout 1800 python3 export63.py "g_${tag}_feasible.npz" 23/2 A | tee -a "results/g_$tag.log" || true
+            python3 - "g_${tag}_feasible.npz" "results/feasible_${tag}.npz" <<'PY'
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
+            sha256sum "results/feasible_${tag}.npz" > "results/feasible_${tag}.npz.sha256"; split -b 15M -d "results/feasible_${tag}.npz" "results/feasible_${tag}.npz.part"; rm "results/feasible_${tag}.npz"
+          fi
+          git config user.name "gitram-r1"; git config user.email "actions@users.noreply.github.com"
+          git add results; git commit -qm "Review 63 route 1 C=11.5 results (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
