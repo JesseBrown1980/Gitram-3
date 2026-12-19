@@ -1,0 +1,52 @@
+name: GitRAM 3 /route 1 below 11.5 (C=45/4 then 11; review 63; whitened search, integer export)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - '.github/workflows/gr3-gram-r1b.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gram-r1b-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+jobs:
+  cell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    name: Route 1 C=11.25 then 11 from the C=23/2 certificate point
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Continue, export in integers on success, commit results
+        working-directory: search/gram_r1
+        run: |
+          set -uo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          cat results/feasible_r1_A_11.5.npz.part* > results/feasible_r1_A_11.5.npz && sha256sum -c results/feasible_r1_A_11.5.npz.sha256
+          gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c
+          mkdir -p results_b
+          compact () {
+            python3 - "$1" "$2" <<'PY'
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
+            (cd "$(dirname "$2")" && sha256sum "$(basename "$2")" > "$(basename "$2").sha256" && split -b 15M -d "$(basename "$2")" "$(basename "$2").part" && rm "$(basename "$2")")
+          }
+          stage () {   # tag C Cstr warm tlim
+            PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 OUT="g_$1" TLIM=$5 FINALSAVE="g_$1_final.npz" python3 gram_pc.py A $2 100000 "$4" | tee "results_b/g_$1.log"
+            if [ -f "g_$1_feasible.npz" ]; then
+              timeout 1800 python3 export63.py "g_$1_feasible.npz" "$3" A | tee -a "results_b/g_$1.log"
+              compact "g_$1_feasible.npz" "results_b/feasible_$1.npz"; return 0
+            fi
+            compact "g_$1_final.npz" "results_b/state_$1.npz"; return 1
+          }
+          if stage r1_A_11.25 11.25 45/4 results/feasible_r1_A_11.5.npz 11000; then
+            stage r1_A_11 11 11/1 g_r1_A_11.25_feasible.npz 8000 || true
+          fi
+          rm -f results/feasible_r1_A_11.5.npz
+          git config user.name "gitram-r1b"; git config user.email "actions@users.noreply.github.com"
+          git add results_b; git commit -qm "Review 63 route 1 below 11.5 results (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 20 + 5)); done
