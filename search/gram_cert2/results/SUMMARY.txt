@@ -1,0 +1,21 @@
+== results/g_A_11.5_111011.log
+S2: PASS|n=960|complex=1|k=24|shift=2^72|max_row_residual/threshold=0.000016 (certified lambda_min > 2^24 in these integer units, up to the residual)
+S3: PASS|n=960|complex=1|k=24|shift=2^72|max_row_residual/threshold=0.000013 (certified lambda_min > 2^24 in these integer units, up to the residual)
+S4: PASS|n=960|complex=1|k=24|shift=2^72|max_row_residual/threshold=0.000014 (certified lambda_min > 2^24 in these integer units, up to the residual)
+S5: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000027 (certified lambda_min > 2^23 in these integer units, up to the residual)
+R: PASS|n=2640|complex=0|k=24|shift=2^71|max_row_residual/threshold=0.000002 (certified lambda_min > 2^23 in these integer units, up to the residual)
+CERTIFICATE VALID for C = 23/2
+== results/g_B_11.5_111011.log
+it 830: |f| 2.780e-04  affine-point min eigs [1.06e-06,9.81e-07,7.90e-07,9.93e-07,6.19e-07,6.77e-07,-8.77e-07]  rejects 2 [14920s]
+it 840: |f| 2.762e-04  affine-point min eigs [4.51e-07,6.87e-07,5.76e-07,3.84e-07,2.67e-07,2.77e-07,-8.53e-07]  rejects 2 [15096s]
+it 850: |f| 2.746e-04  affine-point min eigs [1.04e-06,1.18e-06,1.24e-06,1.09e-06,7.48e-07,7.28e-07,-7.22e-07]  rejects 2 [15268s]
+it 860: |f| 2.729e-04  affine-point min eigs [8.36e-07,9.48e-07,1.05e-06,9.63e-07,6.41e-07,6.57e-07,-6.51e-07]  rejects 2 [15442s]
+it 870: |f| 2.713e-04  affine-point min eigs [6.21e-07,7.31e-07,8.18e-07,6.36e-07,4.00e-07,5.78e-07,-6.06e-07]  rejects 2 [15616s]
+time limit at it 871
+== results/g_B_11_111011.log
+it 740: |f| 5.948e-04  affine-point min eigs [-5.71e-05,-4.37e-05,-4.44e-05,-4.03e-05,-3.43e-05,-3.63e-05,-4.49e-05]  rejects 1 [14638s]
+it 750: |f| 5.889e-04  affine-point min eigs [-5.59e-05,-4.24e-05,-4.30e-05,-3.94e-05,-3.35e-05,-3.55e-05,-4.40e-05]  rejects 1 [14837s]
+it 760: |f| 5.831e-04  affine-point min eigs [-5.47e-05,-4.11e-05,-4.17e-05,-3.84e-05,-3.23e-05,-3.46e-05,-4.31e-05]  rejects 1 [15035s]
+it 770: |f| 5.774e-04  affine-point min eigs [-5.35e-05,-3.98e-05,-4.07e-05,-3.75e-05,-3.18e-05,-3.38e-05,-4.21e-05]  rejects 1 [15233s]
+it 780: |f| 5.717e-04  affine-point min eigs [-5.22e-05,-3.86e-05,-3.90e-05,-3.65e-05,-3.09e-05,-3.29e-05,-4.12e-05]  rejects 1 [15431s]
+time limit at it 790
