@@ -1,0 +1,18 @@
+== results/g_hA_11.5_-.log
+it 1370: |f| 3.589e-04  affine-point min eigs [-5.12e-06,-4.63e-06,-4.11e-06,-1.17e-05,-9.84e-06,-8.54e-06,-3.94e-05]  rejects 1 [8575s]
+it 1380: |f| 3.567e-04  affine-point min eigs [-4.79e-06,-4.31e-06,-3.83e-06,-1.12e-05,-9.65e-06,-8.40e-06,-3.88e-05]  rejects 1 [8639s]
+it 1390: |f| 3.547e-04  affine-point min eigs [-4.49e-06,-4.02e-06,-3.58e-06,-1.08e-05,-9.13e-06,-7.93e-06,-3.81e-05]  rejects 1 [8701s]
+it 1400: |f| 3.527e-04  affine-point min eigs [-4.22e-06,-3.78e-06,-3.36e-06,-1.04e-05,-9.00e-06,-7.77e-06,-3.75e-05]  rejects 1 [8764s]
+it 1410: |f| 3.508e-04  affine-point min eigs [-3.93e-06,-3.53e-06,-3.14e-06,-1.01e-05,-8.50e-06,-7.37e-06,-3.69e-05]  rejects 1 [8827s]
+it 1420: |f| 3.490e-04  affine-point min eigs [-3.70e-06,-3.29e-06,-2.92e-06,-9.72e-06,-8.28e-06,-7.19e-06,-3.64e-05]  rejects 1 [8890s]
+it 1430: |f| 3.471e-04  affine-point min eigs [-3.46e-06,-3.06e-06,-2.73e-06,-9.37e-06,-7.92e-06,-6.87e-06,-3.58e-05]  rejects 1 [8954s]
+time limit at it 1439
+== results/g_hA_12_-.log
+S0: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000018 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S1: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000018 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S2: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000024 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S3: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000019 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S4: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000022 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S5: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000020 (certified lambda_min > 2^23 in these integer units, up to the residual)
+R: PASS|n=2640|complex=0|k=24|shift=2^71|max_row_residual/threshold=0.000002 (certified lambda_min > 2^23 in these integer units, up to the residual)
+CERTIFICATE VALID for C = 12/1

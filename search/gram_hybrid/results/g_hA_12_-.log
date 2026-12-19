@@ -1,0 +1,71 @@
+start: max sampled lambda 12.9196 (soft 13.0613), imag-fold violation 3.06e-07, momenta 289
+outer 0: max sampled lambda 12.7705, imag-fold violation 2.90e-03, beta 30, rho 1e+03 [345s]
+outer 1: max sampled lambda 12.7512, imag-fold violation 1.81e-03, beta 48, rho 2e+03 [672s]
+outer 2: max sampled lambda 12.7223, imag-fold violation 1.32e-03, beta 77, rho 4e+03 [1001s]
+outer 3: max sampled lambda 12.7176, imag-fold violation 8.95e-04, beta 123, rho 8e+03 [1313s]
+outer 4: max sampled lambda 12.7064, imag-fold violation 6.10e-04, beta 197, rho 2e+04 [1639s]
+outer 5: max sampled lambda 12.7036, imag-fold violation 4.12e-04, beta 300, rho 3e+04 [1965s]
+outer 6: max sampled lambda 12.7023, imag-fold violation 2.97e-04, beta 300, rho 6e+04 [2285s]
+outer 7: max sampled lambda 12.7032, imag-fold violation 2.43e-04, beta 300, rho 1e+05 [2622s]
+outer 8: max sampled lambda 12.7031, imag-fold violation 1.73e-04, beta 300, rho 3e+05 [2954s]
+outer 9: max sampled lambda 12.7039, imag-fold violation 1.52e-04, beta 300, rho 5e+05 [3268s]
+outer 10: max sampled lambda 12.7037, imag-fold violation 1.19e-04, beta 300, rho 1e+06 [3598s]
+outer 11: max sampled lambda 12.7040, imag-fold violation 9.63e-05, beta 300, rho 2e+06 [3922s]
+saved hyb_hA_12_-.npz
+warm start hyb_hA_12_-.npz
+MODE A (extra -) C=12.0: plane dim 960, residual dim 2640, real offsets 63, EPS=2e-06, LAM=1.0, AA m=5
+it 10: |f| 2.416e-02  affine-point min eigs [-1.27e-03,-1.12e-03,-1.09e-03,-1.16e-03,-1.16e-03,-1.19e-03,-1.25e-03]  rejects 0 [35s]
+it 20: |f| 6.115e-03  affine-point min eigs [-3.75e-04,-3.68e-04,-3.77e-04,-2.58e-04,-2.72e-04,-3.01e-04,-3.55e-04]  rejects 0 [71s]
+it 30: |f| 2.578e-03  affine-point min eigs [-2.23e-04,-2.43e-04,-2.54e-04,-1.33e-04,-1.36e-04,-1.41e-04,-2.16e-04]  rejects 0 [107s]
+it 40: |f| 1.522e-03  affine-point min eigs [-1.49e-04,-1.65e-04,-1.78e-04,-8.13e-05,-8.46e-05,-8.76e-05,-1.74e-04]  rejects 0 [143s]
+it 50: |f| 1.090e-03  affine-point min eigs [-1.13e-04,-1.16e-04,-1.23e-04,-5.41e-05,-5.84e-05,-6.12e-05,-1.51e-04]  rejects 0 [178s]
+it 60: |f| 8.589e-04  affine-point min eigs [-8.08e-05,-8.31e-05,-8.66e-05,-4.58e-05,-4.51e-05,-4.63e-05,-1.29e-04]  rejects 0 [214s]
+it 70: |f| 7.079e-04  affine-point min eigs [-5.93e-05,-6.01e-05,-6.35e-05,-3.57e-05,-3.59e-05,-3.65e-05,-1.09e-04]  rejects 0 [250s]
+it 80: |f| 5.843e-04  affine-point min eigs [-4.02e-05,-4.25e-05,-4.65e-05,-2.68e-05,-2.88e-05,-2.79e-05,-8.81e-05]  rejects 0 [286s]
+it 90: |f| 4.891e-04  affine-point min eigs [-2.75e-05,-3.18e-05,-3.74e-05,-2.16e-05,-2.20e-05,-2.14e-05,-7.49e-05]  rejects 0 [322s]
+it 100: |f| 4.220e-04  affine-point min eigs [-2.70e-05,-2.94e-05,-3.23e-05,-1.35e-05,-1.49e-05,-1.42e-05,-7.16e-05]  rejects 0 [358s]
+it 110: |f| 3.727e-04  affine-point min eigs [-1.99e-05,-2.05e-05,-2.10e-05,-1.01e-05,-9.53e-06,-8.88e-06,-6.65e-05]  rejects 0 [394s]
+it 120: |f| 3.318e-04  affine-point min eigs [-1.20e-05,-1.04e-05,-1.14e-05,-5.87e-06,-6.16e-06,-5.57e-06,-6.04e-05]  rejects 0 [430s]
+it 130: |f| 2.972e-04  affine-point min eigs [-7.06e-06,-5.77e-06,-6.89e-06,-5.44e-06,-4.70e-06,-4.21e-06,-5.34e-05]  rejects 0 [466s]
+it 140: |f| 2.671e-04  affine-point min eigs [-4.62e-06,-4.34e-06,-4.07e-06,-5.34e-06,-4.12e-06,-3.88e-06,-4.43e-05]  rejects 0 [501s]
+it 150: |f| 2.429e-04  affine-point min eigs [-2.97e-06,-2.11e-06,-1.18e-06,-4.36e-06,-3.87e-06,-3.99e-06,-3.50e-05]  rejects 0 [536s]
+it 160: |f| 2.266e-04  affine-point min eigs [-1.11e-06,-2.91e-07,-1.02e-06,-2.53e-06,-2.78e-06,-2.68e-06,-2.71e-05]  rejects 0 [572s]
+it 170: |f| 2.149e-04  affine-point min eigs [-5.17e-07,-5.65e-07,-1.51e-06,-1.87e-06,-2.27e-06,-2.56e-06,-2.02e-05]  rejects 0 [608s]
+it 180: |f| 2.059e-04  affine-point min eigs [-1.85e-07,-5.91e-07,-5.58e-07,-2.07e-06,-1.83e-06,-2.02e-06,-1.60e-05]  rejects 0 [644s]
+it 190: |f| 1.985e-04  affine-point min eigs [-8.91e-07,-4.90e-07,-6.77e-07,-1.09e-06,-9.88e-07,-9.01e-07,-1.38e-05]  rejects 0 [679s]
+it 200: |f| 1.921e-04  affine-point min eigs [-1.50e-07,-9.32e-08,-1.10e-07,-5.73e-07,-5.20e-07,-5.64e-07,-1.23e-05]  rejects 0 [715s]
+it 210: |f| 1.865e-04  affine-point min eigs [-2.23e-07,4.55e-07,3.74e-07,-1.36e-07,-1.50e-07,3.25e-07,-1.08e-05]  rejects 0 [751s]
+it 220: |f| 1.817e-04  affine-point min eigs [5.06e-07,6.70e-07,5.85e-07,1.73e-07,-6.54e-07,-1.46e-07,-9.64e-06]  rejects 0 [787s]
+it 230: |f| 1.776e-04  affine-point min eigs [2.78e-07,1.13e-06,1.02e-06,4.52e-07,-8.81e-08,5.34e-07,-8.92e-06]  rejects 0 [823s]
+it 240: |f| 1.740e-04  affine-point min eigs [6.99e-07,1.11e-06,1.09e-06,7.27e-07,4.96e-07,5.26e-07,-8.57e-06]  rejects 0 [861s]
+it 250: |f| 1.707e-04  affine-point min eigs [8.13e-07,1.23e-06,1.16e-06,8.97e-07,7.20e-07,7.94e-07,-8.66e-06]  rejects 0 [897s]
+it 260: |f| 1.677e-04  affine-point min eigs [1.04e-06,1.34e-06,1.06e-06,8.52e-07,2.65e-08,7.05e-07,-9.09e-06]  rejects 0 [933s]
+it 270: |f| 1.647e-04  affine-point min eigs [1.21e-06,1.40e-06,1.31e-06,8.37e-07,-5.76e-07,6.96e-07,-9.68e-06]  rejects 0 [969s]
+it 280: |f| 1.615e-04  affine-point min eigs [1.28e-06,1.40e-06,1.19e-06,7.38e-07,-1.12e-07,7.27e-07,-1.04e-05]  rejects 0 [1005s]
+it 290: |f| 1.575e-04  affine-point min eigs [1.10e-06,1.31e-06,1.32e-06,4.30e-07,2.70e-07,4.23e-07,-1.11e-05]  rejects 0 [1041s]
+it 300: |f| 1.522e-04  affine-point min eigs [7.21e-07,1.23e-06,1.11e-06,8.22e-08,2.92e-07,5.24e-07,-1.12e-05]  rejects 0 [1077s]
+it 310: |f| 1.449e-04  affine-point min eigs [1.23e-06,1.29e-06,1.16e-06,-1.08e-07,9.28e-07,7.72e-07,-6.81e-06]  rejects 0 [1114s]
+it 320: |f| 1.365e-04  affine-point min eigs [1.07e-06,1.26e-06,5.62e-07,7.39e-07,4.74e-07,6.23e-07,-2.50e-06]  rejects 0 [1150s]
+it 330: |f| 1.259e-04  affine-point min eigs [9.58e-07,1.14e-06,9.06e-07,1.10e-06,8.74e-07,9.39e-07,-1.42e-06]  rejects 0 [1186s]
+it 340: |f| 1.195e-04  affine-point min eigs [1.20e-06,1.13e-06,1.32e-06,1.32e-06,1.35e-06,1.27e-06,-1.15e-06]  rejects 0 [1221s]
+it 350: |f| 1.164e-04  affine-point min eigs [1.19e-06,1.19e-06,1.27e-06,1.37e-06,1.19e-06,1.25e-06,-2.72e-07]  rejects 0 [1256s]
+it 360: |f| 1.142e-04  affine-point min eigs [1.02e-06,7.98e-07,3.85e-07,9.86e-07,3.32e-07,3.13e-07,-8.06e-07]  rejects 0 [1292s]
+it 370: |f| 1.128e-04  affine-point min eigs [4.43e-07,5.83e-07,4.66e-07,-7.44e-07,-4.99e-07,-2.02e-07,-1.48e-06]  rejects 0 [1328s]
+it 380: |f| 1.117e-04  affine-point min eigs [5.06e-07,6.63e-07,4.33e-07,-1.14e-06,-8.00e-07,-7.95e-07,-1.94e-06]  rejects 0 [1364s]
+it 390: |f| 1.106e-04  affine-point min eigs [5.17e-07,4.98e-07,3.51e-07,-5.64e-07,-2.86e-07,-5.00e-07,-1.23e-06]  rejects 0 [1400s]
+it 400: |f| 1.096e-04  affine-point min eigs [1.14e-06,1.04e-06,1.13e-06,5.84e-07,7.58e-07,6.20e-07,-1.81e-07]  rejects 0 [1437s]
+it 410: |f| 1.088e-04  affine-point min eigs [1.66e-06,1.70e-06,1.56e-06,1.50e-06,1.28e-06,1.62e-06,6.53e-07]  rejects 0 [1474s]
+it 420: |f| 1.082e-04  affine-point min eigs [1.81e-06,1.82e-06,1.76e-06,1.66e-06,1.50e-06,1.60e-06,1.41e-06]  rejects 0 [1510s]
+FEASIBLE CANDIDATE (floating point) at it 420: worst block eig 1.414e-06
+compact state saved
+done
+exact affine correction applied; largest entry change 7 (entries up to 113869004048267)
+EXACT FOLDS: 63 real offsets = 12*H0 (block scale 1, zero off support); 54 plane-imaginary offsets = -1*Om_p/2
+S0: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000018 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S1: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000018 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S2: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000024 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S3: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000019 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S4: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000022 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S5: PASS|n=960|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000020 (certified lambda_min > 2^23 in these integer units, up to the residual)
+R: PASS|n=2640|complex=0|k=24|shift=2^71|max_row_residual/threshold=0.000002 (certified lambda_min > 2^23 in these integer units, up to the residual)
+CERTIFICATE VALID for C = 12/1
