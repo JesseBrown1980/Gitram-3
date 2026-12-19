@@ -1,0 +1,11 @@
+flat check: |h0inv(H_aug(1) z) - c z| / |z| with c = 1.0  residual 3.4775223072671526e-14 [16s]
+round 0: theta_max=0.0332206 resid=6.95e-08 iters=25 [317s]
+round 1: theta_max=0.0333337 resid=6.18e-10 iters=30 [630s]
+round 2: theta_max=0.0333166 resid=2.49e-08 iters=24 [860s]
+block FP lambda_min at this background: 0.08526707465273763 (flat 0.085218) [861s]
+Coulomb condition |M_X a_C| (must be ~0): 1.8318679906315083e-15 [874s]
+Ward identity: q_aug(a) = 9.5211382998e+04, q_aug(a_C) = 9.5211382998e+04, relative difference 5.88e-14 [876s]
+H_ref: tree 9.522492e+04, Coulomb 9.523493e+04 [877s]
+tree-slice covariant floor (review 16 quantity): ([0.8499219139078223, 0.8568833384879238, 0.8632109060230673], 3.82907433491139e-08) [931s]
+Coulomb-slice covariant floor: ([0.9024988775966721, 0.9174595964299733, 0.9232483055046675], 8.290656025707565e-08) [976s]
+{"start": "two", "theta_max": 0.0333166111557777, "resid": 2.4948524748731906e-08, "tree_floor": [[0.8499219139078223, 0.8568833384879238, 0.8632109060230673], 3.82907433491139e-08], "coulomb_floor": [[0.9024988775966721, 0.9174595964299733, 0.9232483055046675], 8.290656025707565e-08], "ward_rel": 5.884262140184528e-14, "seconds": 976}
