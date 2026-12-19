@@ -11,3 +11,62 @@ it 90: |f| 4.595e-03  min plane eig -5.57e-04  min grid residual eig -1.68e-05  
 it 100: |f| 4.013e-03  min plane eig -5.14e-04  min grid residual eig -1.93e-05  budget max 10.9016 [3457s]
 time limit
 done
+warm start grid_grB_10.9_11_111011.npz (mapped to full coordinates)
+MODE B [full] (extra 111011) C=11.0: plane dim 1920, residual dim 3600, real offsets 79, EPS=0.0002, LAM=1.0, AA m=5
+it 10: |f| 1.702e-02  affine-point min eigs [-5.27e-04,-5.45e-04,-5.81e-04,-4.92e-04,-5.63e-04,-5.56e-04,-5.66e-04]  rejects 0 [212s]
+it 20: |f| 1.141e-02  affine-point min eigs [-4.41e-04,-4.40e-04,-4.73e-04,-4.25e-04,-4.65e-04,-4.55e-04,-4.54e-04]  rejects 0 [426s]
+it 30: |f| 1.024e-02  affine-point min eigs [-3.88e-04,-3.90e-04,-4.31e-04,-3.64e-04,-4.17e-04,-4.07e-04,-4.11e-04]  rejects 0 [644s]
+it 40: |f| 9.507e-03  affine-point min eigs [-3.42e-04,-3.50e-04,-4.01e-04,-3.20e-04,-3.60e-04,-3.53e-04,-3.67e-04]  rejects 0 [862s]
+it 50: |f| 8.923e-03  affine-point min eigs [-3.05e-04,-3.07e-04,-3.58e-04,-2.85e-04,-3.12e-04,-3.10e-04,-3.19e-04]  rejects 0 [1081s]
+it 60: |f| 8.427e-03  affine-point min eigs [-2.78e-04,-2.74e-04,-3.18e-04,-2.52e-04,-2.72e-04,-2.71e-04,-2.83e-04]  rejects 0 [1302s]
+it 70: |f| 7.994e-03  affine-point min eigs [-2.51e-04,-2.46e-04,-2.88e-04,-2.27e-04,-2.39e-04,-2.41e-04,-2.53e-04]  rejects 0 [1523s]
+it 80: |f| 7.604e-03  affine-point min eigs [-2.29e-04,-2.23e-04,-2.60e-04,-2.05e-04,-2.12e-04,-2.13e-04,-2.29e-04]  rejects 0 [1746s]
+it 90: |f| 7.247e-03  affine-point min eigs [-2.10e-04,-2.01e-04,-2.37e-04,-1.87e-04,-1.87e-04,-1.89e-04,-2.07e-04]  rejects 0 [1968s]
+it 100: |f| 6.922e-03  affine-point min eigs [-1.94e-04,-1.85e-04,-2.16e-04,-1.70e-04,-1.67e-04,-1.72e-04,-1.89e-04]  rejects 0 [2190s]
+it 110: |f| 6.622e-03  affine-point min eigs [-1.78e-04,-1.67e-04,-1.97e-04,-1.55e-04,-1.49e-04,-1.52e-04,-1.73e-04]  rejects 0 [2415s]
+it 120: |f| 6.345e-03  affine-point min eigs [-1.66e-04,-1.54e-04,-1.80e-04,-1.42e-04,-1.33e-04,-1.38e-04,-1.59e-04]  rejects 0 [2638s]
+it 130: |f| 6.089e-03  affine-point min eigs [-1.53e-04,-1.40e-04,-1.65e-04,-1.29e-04,-1.20e-04,-1.25e-04,-1.45e-04]  rejects 0 [2861s]
+it 140: |f| 5.853e-03  affine-point min eigs [-1.42e-04,-1.28e-04,-1.51e-04,-1.19e-04,-1.07e-04,-1.12e-04,-1.34e-04]  rejects 0 [3084s]
+it 150: |f| 5.634e-03  affine-point min eigs [-1.32e-04,-1.18e-04,-1.38e-04,-1.08e-04,-9.57e-05,-1.02e-04,-1.23e-04]  rejects 0 [3307s]
+it 160: |f| 5.430e-03  affine-point min eigs [-1.23e-04,-1.07e-04,-1.26e-04,-9.96e-05,-8.66e-05,-9.18e-05,-1.13e-04]  rejects 0 [3533s]
+it 170: |f| 5.241e-03  affine-point min eigs [-1.14e-04,-9.88e-05,-1.15e-04,-9.13e-05,-7.73e-05,-8.23e-05,-1.04e-04]  rejects 0 [3757s]
+it 180: |f| 5.063e-03  affine-point min eigs [-1.06e-04,-8.99e-05,-1.05e-04,-8.33e-05,-6.94e-05,-7.55e-05,-9.51e-05]  rejects 0 [3980s]
+it 190: |f| 4.898e-03  affine-point min eigs [-9.85e-05,-8.17e-05,-9.60e-05,-7.63e-05,-6.20e-05,-6.76e-05,-8.72e-05]  rejects 0 [4202s]
+it 200: |f| 4.743e-03  affine-point min eigs [-9.13e-05,-7.49e-05,-8.75e-05,-6.97e-05,-5.57e-05,-6.08e-05,-8.00e-05]  rejects 0 [4424s]
+it 210: |f| 4.598e-03  affine-point min eigs [-8.46e-05,-6.77e-05,-7.91e-05,-6.33e-05,-4.95e-05,-5.49e-05,-7.29e-05]  rejects 0 [4648s]
+it 220: |f| 4.461e-03  affine-point min eigs [-7.86e-05,-6.11e-05,-7.18e-05,-5.78e-05,-4.39e-05,-4.91e-05,-6.65e-05]  rejects 0 [4870s]
+it 230: |f| 4.332e-03  affine-point min eigs [-7.26e-05,-5.53e-05,-6.49e-05,-5.23e-05,-3.90e-05,-4.41e-05,-6.06e-05]  rejects 0 [5092s]
+it 240: |f| 4.210e-03  affine-point min eigs [-6.70e-05,-4.96e-05,-5.83e-05,-4.72e-05,-3.44e-05,-3.93e-05,-5.48e-05]  rejects 0 [5314s]
+it 250: |f| 4.094e-03  affine-point min eigs [-6.19e-05,-4.41e-05,-5.21e-05,-4.26e-05,-3.01e-05,-3.47e-05,-4.93e-05]  rejects 0 [5536s]
+it 260: |f| 3.985e-03  affine-point min eigs [-5.68e-05,-3.91e-05,-4.64e-05,-3.81e-05,-2.62e-05,-3.08e-05,-4.44e-05]  rejects 0 [5758s]
+it 270: |f| 3.881e-03  affine-point min eigs [-5.20e-05,-3.43e-05,-4.11e-05,-3.40e-05,-2.26e-05,-2.72e-05,-3.96e-05]  rejects 0 [5980s]
+it 280: |f| 3.782e-03  affine-point min eigs [-4.76e-05,-2.99e-05,-3.60e-05,-3.00e-05,-1.93e-05,-2.35e-05,-3.51e-05]  rejects 0 [6202s]
+it 290: |f| 3.688e-03  affine-point min eigs [-4.35e-05,-2.58e-05,-3.12e-05,-2.64e-05,-1.64e-05,-2.03e-05,-3.09e-05]  rejects 0 [6423s]
+it 300: |f| 3.598e-03  affine-point min eigs [-3.92e-05,-2.19e-05,-2.68e-05,-2.30e-05,-1.35e-05,-1.74e-05,-2.69e-05]  rejects 0 [6644s]
+it 310: |f| 3.513e-03  affine-point min eigs [-3.54e-05,-1.81e-05,-2.26e-05,-1.97e-05,-1.09e-05,-1.46e-05,-2.31e-05]  rejects 0 [6868s]
+it 320: |f| 3.431e-03  affine-point min eigs [-3.18e-05,-1.47e-05,-1.87e-05,-1.66e-05,-8.72e-06,-1.21e-05,-2.02e-05]  rejects 0 [7090s]
+it 330: |f| 3.353e-03  affine-point min eigs [-2.82e-05,-1.16e-05,-1.51e-05,-1.38e-05,-6.54e-06,-9.69e-06,-1.75e-05]  rejects 0 [7310s]
+it 340: |f| 3.279e-03  affine-point min eigs [-2.49e-05,-8.54e-06,-1.17e-05,-1.11e-05,-4.48e-06,-7.57e-06,-1.50e-05]  rejects 0 [7532s]
+it 350: |f| 3.208e-03  affine-point min eigs [-2.18e-05,-5.75e-06,-8.49e-06,-8.60e-06,-2.79e-06,-5.54e-06,-1.25e-05]  rejects 0 [7753s]
+it 360: |f| 3.139e-03  affine-point min eigs [-1.88e-05,-3.23e-06,-5.64e-06,-6.28e-06,-1.13e-06,-3.64e-06,-1.03e-05]  rejects 0 [7976s]
+it 370: |f| 3.074e-03  affine-point min eigs [-1.60e-05,-8.93e-07,-2.90e-06,-4.09e-06,5.00e-07,-1.96e-06,-8.15e-06]  rejects 0 [8197s]
+it 380: |f| 3.011e-03  affine-point min eigs [-1.34e-05,1.28e-06,-3.72e-07,-2.05e-06,1.85e-06,-3.74e-07,-6.13e-06]  rejects 0 [8418s]
+it 390: |f| 2.951e-03  affine-point min eigs [-1.09e-05,3.24e-06,1.90e-06,-1.20e-07,3.09e-06,1.14e-06,-4.25e-06]  rejects 0 [8639s]
+it 400: |f| 2.894e-03  affine-point min eigs [-8.51e-06,4.99e-06,3.89e-06,1.57e-06,4.35e-06,2.47e-06,-2.50e-06]  rejects 0 [8861s]
+it 410: |f| 2.838e-03  affine-point min eigs [-6.31e-06,6.51e-06,5.74e-06,3.23e-06,5.40e-06,3.69e-06,-8.25e-07]  rejects 0 [9084s]
+it 420: |f| 2.785e-03  affine-point min eigs [-4.17e-06,7.98e-06,7.51e-06,4.75e-06,6.36e-06,4.89e-06,7.12e-07]  rejects 0 [9306s]
+it 430: |f| 2.733e-03  affine-point min eigs [-2.25e-06,9.22e-06,8.83e-06,6.08e-06,7.32e-06,5.95e-06,2.15e-06]  rejects 0 [9525s]
+it 440: |f| 2.684e-03  affine-point min eigs [-4.07e-07,1.03e-05,9.99e-06,7.36e-06,8.18e-06,6.90e-06,3.50e-06]  rejects 0 [9746s]
+it 450: |f| 2.636e-03  affine-point min eigs [1.31e-06,1.12e-05,1.10e-05,8.56e-06,8.92e-06,7.84e-06,4.74e-06]  rejects 0 [9966s]
+FEASIBLE CANDIDATE (floating point) at it 450: worst block eig 1.309e-06
+done
+exact affine correction applied; largest entry change 9 (entries up to 105381106855177)
+EXACT FOLDS: 79 real offsets = 11*H0 (block scale 1, zero off support); 162 plane-imaginary offsets = -1*Om_p/2
+S0: PASS|n=1920|complex=1|k=24|shift=2^71|max_row_residual/threshold=0.000035 (certified lambda_min > 2^23 in these integer units, up to the residual)
+S1: PASS|n=1920|complex=1|k=24|shift=2^74|max_row_residual/threshold=0.000004 (certified lambda_min > 2^26 in these integer units, up to the residual)
+S2: PASS|n=1920|complex=1|k=24|shift=2^74|max_row_residual/threshold=0.000005 (certified lambda_min > 2^26 in these integer units, up to the residual)
+S3: PASS|n=1920|complex=1|k=24|shift=2^74|max_row_residual/threshold=0.000004 (certified lambda_min > 2^26 in these integer units, up to the residual)
+S4: PASS|n=1920|complex=1|k=24|shift=2^74|max_row_residual/threshold=0.000005 (certified lambda_min > 2^26 in these integer units, up to the residual)
+S5: PASS|n=1920|complex=1|k=24|shift=2^73|max_row_residual/threshold=0.000009 (certified lambda_min > 2^25 in these integer units, up to the residual)
+R: PASS|n=3600|complex=0|k=24|shift=2^73|max_row_residual/threshold=0.000000 (certified lambda_min > 2^25 in these integer units, up to the residual)
+CERTIFICATE VALID for C = 11/1
