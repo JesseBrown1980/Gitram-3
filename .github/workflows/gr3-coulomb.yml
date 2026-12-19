@@ -35,7 +35,7 @@ jobs:
           sha256sum -c symbol_exact.npz.sha256
           gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c && gcc -O2 -o pd63 pd63.c
           tag="coul_A_${{ matrix.c }}"; mkdir -p results
-          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 SCALE=257000 OUT="g_$tag" TLIM=19500 FINALSAVE="g_${tag}_final.npz" \
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 SCALE=257000 OUT="g_$tag" TLIM=18000 FINALSAVE="g_${tag}_final.npz" \
             python3 gram_pc.py A ${{ matrix.c }} 100000 | tee "results/g_$tag.log"
           f="g_${tag}_feasible.npz"; [ -f "$f" ] || f="g_${tag}_final.npz"
           if [ -f "g_${tag}_feasible.npz" ]; then
@@ -47,7 +47,7 @@ jobs:
           W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
           np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
           PY
-          (cd results && for z in *_compact.npz; do sha256sum "$z" > "$z.sha256"; split -b 15M -d "$z" "$z.part"; rm "$z"; done)
+          (cd results && for z in *_compact.npz; do [ -f "$z" ] || continue; sha256sum "$z" > "$z.sha256"; split -b 15M -d "$z" "$z.part"; rm "$z"; done)
           for c in cert_C*_A.npz; do [ -f "$c" ] && sha256sum "$c" > "results/$c.sha256" && split -b 15M -d "$c" "results/$c.part"; done
           git config user.name "gitram-coulomb"; git config user.email "actions@users.noreply.github.com"
           git add results; git commit -qm "Review 65 Coulomb slice C=${{ matrix.c }} results (run ${{ github.run_id }})" || true
