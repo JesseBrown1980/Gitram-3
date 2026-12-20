@@ -1,0 +1,48 @@
+MODE A [full] (extra -) C=4.4: plane dim 960, residual dim 2640, real offsets 63, EPS=0.0002, LAM=1.0, AA m=5
+it 10: |f| 7.993e-01  affine-point min eigs [-3.72e-03,-4.16e-03,-5.85e-03,-4.46e-03,-5.83e-03,-6.72e-03,-5.97e-03]  rejects 0 [51s]
+it 20: |f| 2.646e-01  affine-point min eigs [-1.84e-03,-1.70e-03,-1.31e-03,-1.67e-03,-1.21e-03,-1.52e-03,-4.06e-03]  rejects 0 [101s]
+it 30: |f| 1.423e-01  affine-point min eigs [-1.17e-03,-1.33e-03,-1.04e-03,-1.20e-03,-1.00e-03,-1.00e-03,-2.86e-03]  rejects 0 [151s]
+it 40: |f| 8.566e-02  affine-point min eigs [-5.60e-04,-6.12e-04,-9.06e-04,-6.63e-04,-8.23e-04,-9.53e-04,-1.91e-03]  rejects 0 [201s]
+it 50: |f| 6.027e-02  affine-point min eigs [-2.76e-04,-4.84e-04,-6.50e-04,-4.85e-04,-6.91e-04,-8.40e-04,-1.76e-03]  rejects 0 [251s]
+it 60: |f| 4.601e-02  affine-point min eigs [-3.60e-04,-3.55e-04,-4.18e-04,-4.39e-04,-5.27e-04,-7.01e-04,-1.40e-03]  rejects 0 [302s]
+it 70: |f| 3.470e-02  affine-point min eigs [-4.40e-04,-4.85e-04,-4.57e-04,-4.43e-04,-4.37e-04,-6.12e-04,-9.83e-04]  rejects 0 [352s]
+it 80: |f| 2.799e-02  affine-point min eigs [-2.52e-04,-2.25e-04,-3.67e-04,-4.22e-04,-4.00e-04,-4.60e-04,-1.02e-03]  rejects 0 [403s]
+it 90: |f| 2.330e-02  affine-point min eigs [-2.13e-04,-2.26e-04,-1.37e-04,-2.95e-04,-2.42e-04,-2.79e-04,-7.50e-04]  rejects 0 [453s]
+it 100: |f| 1.956e-02  affine-point min eigs [-1.03e-04,-1.75e-04,-1.22e-04,-2.44e-04,-1.79e-04,-1.71e-04,-5.72e-04]  rejects 0 [503s]
+it 110: |f| 1.606e-02  affine-point min eigs [-1.09e-04,-6.68e-05,-7.03e-05,-2.16e-04,-1.53e-04,-1.28e-04,-5.70e-04]  rejects 0 [553s]
+it 120: |f| 1.400e-02  affine-point min eigs [-9.09e-05,-5.22e-05,-5.23e-05,-1.94e-04,-1.42e-04,-8.66e-05,-5.49e-04]  rejects 0 [604s]
+it 130: |f| 1.186e-02  affine-point min eigs [-9.57e-05,-4.69e-05,-4.82e-05,-1.56e-04,-1.40e-04,-6.22e-05,-5.26e-04]  rejects 0 [654s]
+it 140: |f| 9.658e-03  affine-point min eigs [-1.16e-04,-5.08e-05,-5.28e-05,-1.45e-04,-1.48e-04,-3.97e-05,-4.63e-04]  rejects 0 [705s]
+it 150: |f| 7.653e-03  affine-point min eigs [-7.89e-05,2.09e-05,1.88e-05,-2.13e-04,-9.52e-05,2.38e-05,-3.69e-04]  rejects 0 [755s]
+it 160: |f| 5.611e-03  affine-point min eigs [1.94e-05,1.85e-05,1.86e-05,-1.69e-04,-1.19e-04,1.80e-05,-3.45e-05]  rejects 0 [806s]
+it 170: |f| 4.956e-03  affine-point min eigs [2.26e-05,2.11e-05,2.19e-05,1.20e-05,2.11e-05,2.04e-05,3.18e-06]  rejects 0 [857s]
+FEASIBLE CANDIDATE (floating point) at it 170: worst block eig 3.178e-06
+final state saved
+done
+exact affine correction applied; largest entry change 8 (entries up to 120526533)
+EXACT FOLDS: 63 real offsets = 22*H0 (block scale 5, zero off support); 54 plane-imaginary offsets = -5*Om_p/2
+S0: PASS|n=960|complex=1|k=24|shift=2^58|max_row_residual/threshold=0.000145 (certified lambda_min > 2^10 in these integer units, up to the residual)
+S1: PASS|n=960|complex=1|k=24|shift=2^58|max_row_residual/threshold=0.000148 (certified lambda_min > 2^10 in these integer units, up to the residual)
+S2: PASS|n=960|complex=1|k=24|shift=2^58|max_row_residual/threshold=0.000160 (certified lambda_min > 2^10 in these integer units, up to the residual)
+S3: PASS|n=960|complex=1|k=24|shift=2^57|max_row_residual/threshold=0.000288 (certified lambda_min > 2^9 in these integer units, up to the residual)
+S4: PASS|n=960|complex=1|k=24|shift=2^58|max_row_residual/threshold=0.000157 (certified lambda_min > 2^10 in these integer units, up to the residual)
+S5: PASS|n=960|complex=1|k=24|shift=2^58|max_row_residual/threshold=0.000157 (certified lambda_min > 2^10 in these integer units, up to the residual)
+R: PASS|n=2640|complex=0|k=24|shift=2^56|max_row_residual/threshold=0.000820 (certified lambda_min > 2^8 in these integer units, up to the residual)
+CERTIFICATE VALID for C = 22/5
+scaled export/cert_C22_5_A.npz -> indep/cert_C22_5_A_s22.npz
+FOLDS: 63 real offsets, 54 imaginary plane offsets, mismatches 0
+Traceback (most recent call last):
+  File "/home/runner/work/Gitram-3/Gitram-3/search/coulomb_avg/indep/indep63.py", line 42, in <module>
+    r = pd(cert['Sr'][p], cert['Si'][p]); print(f'S{p}: {r}', flush=True); ok &= r.startswith('PD')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Gitram-3/Gitram-3/search/coulomb_avg/indep/indep63.py", line 39, in pd
+    return subprocess.run(['/home/claude/r63/pd63'], input=buf, capture_output=True).stdout.decode().strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/r63/pd63'
