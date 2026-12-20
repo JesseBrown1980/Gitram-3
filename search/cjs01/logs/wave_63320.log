@@ -1,0 +1,19 @@
+flat tangent map on Mc=3 [8s]
+Coulomb tangent rows ready [12s]
+links 1296, offsets 11 (max |d| 1), classes 486 [16s]
+q = 2pi*[3, 3, 2, 0]/6: screen best 2.0145 [138s]
+      it 0: k [3.1416 3.1416 3.1416 3.1416] slope 2.01450 -> vertex 2.28863
+      it 1: k [3.1416 3.1416 3.1416 3.1416] slope 2.28863 -> vertex 2.28863
+   seed (1,2) screen 2.0145 -> 2.28863 [147s]
+      it 0: k [3.1417 6.2832 0.     0.    ] slope 1.99952 -> vertex 2.14093
+      it 1: k [3.1416 0.     0.     6.2832] slope 2.14093 -> vertex 2.14093
+   seed (3,3) screen 1.9671 -> 2.14093 [181s]
+      it 0: k [0.     3.1416 2.0943 6.2832] slope 1.99952 -> vertex 2.14093
+Traceback (most recent call last):
+  File "/home/runner/work/Gitram-3/Gitram-3/search/cjs01/cjs_q.py", line 20, in <module>
+    best, k, x = W.optimise(kseeds[ki], xseeds[xi], log=log)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 255, in optimise
+  File "<string>", line 215, in solve
+  File "<string>", line 210, in D
+TypeError: 'NoneType' object is not subscriptable
