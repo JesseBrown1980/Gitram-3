@@ -1,0 +1,17 @@
+flat tangent map on Mc=3 [6s]
+Coulomb tangent rows ready [8s]
+links 1296, offsets 11 (max |d| 1), classes 486 [11s]
+q = 2pi*[3, 2, 2, 2]/6: screen best 2.0271 [85s]
+      it 0: k [0.     0.     3.1416 0.    ] slope 2.02711 -> vertex 2.02711
+   seed (2,0) screen 2.0271 -> 2.02711 [87s]
+      it 0: k [3.1416 3.1416 3.1416 3.1416] slope 2.00181 -> vertex 2.00181
+   seed (1,0) screen 2.0018 -> 2.00181 [90s]
+      it 0: k [0. 0. 0. 0.] slope 1.98867 -> vertex 1.98867
+   seed (0,0) screen 1.9887 -> 1.98867 [93s]
+      it 0: k [3.1416 1.0471 1.0471 1.0471] slope 2.00181 -> vertex 2.00181
+   seed (3,0) screen 1.9244 -> 2.00181 [107s]
+      it 0: k [0.     4.1888 4.1888 1.0472] slope 2.02711 -> vertex 2.02711
+   seed (9,0) screen 1.8997 -> 2.02711 [117s]
+      it 0: k [6.2832 4.1888 4.1888 1.0472] slope 2.02711 -> vertex 2.02711
+   seed (12,0) screen 1.8834 -> 2.02711 [130s]
+RESULT N=6 m=[3, 2, 2, 2] slope 2.02711 k [0.0, 0.0, 3.14159, 0.0] x [0.88733, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
