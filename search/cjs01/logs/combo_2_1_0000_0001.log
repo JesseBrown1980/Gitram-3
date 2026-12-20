@@ -1,0 +1,12 @@
+flat tangent map on Mc=3 [6s]
+Coulomb tangent rows ready [8s]
+links 1296, offsets 11 (max |d| 1), classes 486 [11s]
+waves [(0, 0, 0, 0), (0, 0, 0, 1)] N=2 colour=True: nodes 2, dim 1440, parameters 30 [12s]
+screen best 3.3101 [82s]
+Traceback (most recent call last):
+  File "/home/runner/work/Gitram-3/Gitram-3/search/cjs01/cjs_f.py", line 26, in <module>
+    best, k, x = W.optimise(kseeds[ki], xseeds[xi], iters=(25 if colour else 12), log=log); res.append((best, k, x))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 148, in optimise
+  File "<string>", line 130, in x_step
+ModuleNotFoundError: No module named 'cvxpy'
