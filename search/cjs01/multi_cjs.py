@@ -36,7 +36,14 @@ class MultiWave:
                 if h not in nodes: nodes.add(h); frontier.append(h)
         self.nodes = sorted(nodes); self.nidx = {g: i for i, g in enumerate(self.nodes)}
         self.basis = []          # (wave i, colour a, f-basis, lam-basis, D)
+        plane_of = np.array([c[0] for c in CLS])
         for i, (m, q) in enumerate(zip(self.ms, self.qs)):
+            if not np.any(m):        # constant (harmonic) field: six plane amplitudes per colour, multiplier zero
+                for a in cols:
+                    for p in range(6):
+                        f = (plane_of == p).astype(complex); lam = np.zeros(4, complex)
+                        self.basis.append((i, a, f, lam, Dop(f, lam, wts, mult)))
+                continue
             real_only = not np.any((2 * m) % N)
             fl = []
             for j in range(4):
@@ -119,6 +126,15 @@ class MultiWave:
             out[ax] = dA - lam * dB
         return out
     def x_step(self, g):
+        if self.colour:
+            import cvxpy as cp
+            xv = cp.Variable(self.nx)
+            V = [self.Pang[a] for a in range(3)]          # each (rows, nx)
+            keep = np.nonzero(np.sqrt(sum(np.abs(Va).sum(1) ** 2 for Va in V)) > 1e-12)[0]
+            M = np.stack([Va[keep] for Va in V], 1)       # (rows, 3, nx)
+            cons = [cp.norm(cp.vstack([M[:, a, :] @ xv for a in range(3)]), 2, axis=0) <= 1]
+            cp.Problem(cp.Maximize(g @ xv), cons).solve(solver='CLARABEL')
+            return np.asarray(xv.value)
         r = linprog(-g, A_ub=np.vstack([self.Plp, -self.Plp]), b_ub=np.ones(2 * len(self.Plp)), bounds=[(None, None)] * self.nx, method='highs')
         return r.x
     def optimise(self, k, x, iters=10, kiters=20, log=None):

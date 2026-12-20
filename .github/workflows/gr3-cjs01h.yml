@@ -1,0 +1,35 @@
+name: GitRAM 3 /CJS-01H constant (harmonic) field plus waves (floating point, exploratory, untrusted)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - '.github/workflows/gr3-cjs01h.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cjs01h-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  combo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        combo: ['2 0 0000 1000', '2 0 0000 0010', '2 0 0000 1100', '2 0 0000 0011', '2 0 0000 1110', '2 0 0000 1111', '3 0 0000 1000', '3 0 0000 1100', '2 0 0000 1000 0100', '2 1 0000 1000', '2 1 0000 0001', '2 1 0000 1100', '2 1 0000 1111', '6 0 0000 1000', '6 0 0000 3300']
+    name: CJS-01H N colour waves = ${{ matrix.combo }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Multi-wave Bloch chain, averaged magnetic + multiplier, Coulomb slice
+        working-directory: search/cjs01
+        run: |
+          set +e -uo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q "numpy>=2" "scipy>=1.13"
+          export OMP_NUM_THREADS=4
+          mkdir -p results logs
+          tag=$(echo "${{ matrix.combo }}" | tr ' ' '_')
+          python3 cjs_f.py ${{ matrix.combo }} 2>&1 | tee "logs/combo_$tag.log" | tail -30
+          git config user.name "gitram-cjs01"; git config user.email "actions@users.noreply.github.com"
+          git add results logs; git commit -qm "CJS-01H combo $tag (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 40 + 5)); done

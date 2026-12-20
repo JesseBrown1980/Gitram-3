@@ -13,11 +13,17 @@ log(f'waves {ms} N={N} colour={colour}: nodes {len(W.nodes)}, dim {len(W.nodes) 
 rng = np.random.default_rng(11)
 kseeds = [np.zeros(4), np.array([0, 0, np.pi, 0.]), np.full(4, np.pi)] + [rng.uniform(0, 2 * np.pi, 4) for _ in range(5)]
 xseeds = [rng.normal(size=W.nx) for _ in range(6)]
+if not any(ms[0]):            # constant field first: seed at the harmonic optimum (all six planes, one colour) plus a small wave
+    kseeds.append(np.array([0, 0, 0, np.pi]))
+    for sc in (0.0, 0.2, 0.5):
+        x = sc * rng.normal(size=W.nx); x[:6] = 0; x[(2 if colour else 0) * 6:(2 if colour else 0) * 6 + 6] = 1
+        if colour: x[:18] += 0.05 * rng.normal(size=18)
+        xseeds.append(x)
 scr = sorted(((W.solve(k, x / W.angle(x))[0], ki, xi) for ki, k in enumerate(kseeds) for xi, x in enumerate(xseeds)), reverse=True)
 log(f'screen best {scr[0][0]:.4f} [{time.time()-t0:.0f}s]')
 res = []
-for lam, ki, xi in scr[:4]:
-    best, k, x = W.optimise(kseeds[ki], xseeds[xi], log=log); res.append((best, k, x))
+for lam, ki, xi in scr[:5]:
+    best, k, x = W.optimise(kseeds[ki], xseeds[xi], iters=(25 if colour else 12), log=log); res.append((best, k, x))
     log(f'   seed ({ki},{xi}) {lam:.4f} -> {best:.5f} [{time.time()-t0:.0f}s]')
 b_ = max(res, key=lambda r: r[0])
 tag = f'{N}_{int(colour)}_' + '_'.join(''.join(map(str, m)) for m in ms)
