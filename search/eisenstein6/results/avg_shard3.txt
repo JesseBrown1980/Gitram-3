@@ -1,0 +1,6 @@
+SHARD6|form=OMXSUM/4|shard=3/16|momenta=81|pairs_searched=5184|c=63134/10000|pd_pairs=2592|pd_failures=0
+TOP m=(0, 0, 0, 3) sigma=1 estimate_micro=3642927
+TOP m=(0, 0, 0, 3) sigma=10 estimate_micro=3642927
+TOP m=(0, 0, 0, 3) sigma=15 estimate_micro=3642927
+TOP m=(0, 0, 0, 3) sigma=17 estimate_micro=3642927
+TOP m=(0, 0, 0, 3) sigma=20 estimate_micro=3642927
