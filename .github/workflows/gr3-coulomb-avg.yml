@@ -1,0 +1,59 @@
+name: GitRAM 3 /Coulomb slice, four-corner averaged form (review 65e; float search, integer export and check)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - '.github/workflows/gr3-coulomb-avg.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: coulomb-avg-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PIPS: "numpy>=2 scipy"
+jobs:
+  cell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {c: "4.4", frac: "22/5"}
+          - {c: "4.2", frac: "21/5"}
+          - {c: "4",   frac: "4/1"}
+          - {c: "3.8", frac: "19/5"}
+    name: Averaged form C=${{ matrix.c }} (plane-local, cold start)
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Search, integer export and independent check on success, commit results
+        working-directory: search/coulomb_avg
+        run: |
+          set +e -uo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
+          sha256sum -c symbol_exact.npz.sha256 && (cd export && sha256sum -c symbol_exact.npz.sha256) && (cd indep && sha256sum -c symbol_exact.npz.sha256)
+          (cd export && gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c); (cd indep && gcc -O2 -o pd63 pd63.c)
+          tag="avg_A_${{ matrix.c }}"; mkdir -p results
+          PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 SCALE=1028000 OUT="g_$tag" TLIM=18500 FINALSAVE="g_${tag}_final.npz" \
+            python3 gram_pc.py A ${{ matrix.c }} 100000 | tee "results/g_$tag.log" || true
+          f="g_${tag}_feasible.npz"; [ -f "$f" ] || f="g_${tag}_final.npz"
+          if [ -f "g_${tag}_feasible.npz" ]; then
+            (cd export && SCALE=2056000 timeout 1800 python3 export63_scale.py "../g_${tag}_feasible.npz" "${{ matrix.frac }}" A 2>&1 | tee -a "../results/g_$tag.log") || true
+            for c in export/cert_C*_A.npz; do
+              [ -f "$c" ] || continue
+              b=$(basename "$c" .npz)
+              python3 scale_cert.py "$c" "indep/${b}_s22.npz" 2>&1 | tee -a "results/g_$tag.log"
+              (cd indep && timeout 1800 python3 indep63.py "${b}_s22.npz" 2>&1 | tee -a "../results/g_$tag.log") || true
+              sha256sum "$c" > "results/${b}.npz.sha256"; split -b 15M -d "$c" "results/${b}.npz.part"
+            done
+          fi
+          python3 - "$f" "results/${f%.npz}_compact.npz" <<'PY'
+          import sys, numpy as np
+          W = np.load(sys.argv[1]); S, R = W['S'], W['R']; iu = np.triu_indices(S.shape[1]); ir = np.triu_indices(R.shape[0])
+          np.savez_compressed(sys.argv[2], Su=np.array([S[p][iu] for p in range(6)]), Ru=R[ir], PM=W['PM'], RM=W['RM'])
+          PY
+          (cd results && for z in *_compact.npz; do [ -f "$z" ] || continue; sha256sum "$z" > "$z.sha256"; split -b 15M -d "$z" "$z.part"; rm "$z"; done)
+          git config user.name "gitram-coulomb-avg"; git config user.email "actions@users.noreply.github.com"
+          git add results; git commit -qm "Review 65e averaged form C=${{ matrix.c }} results (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 30 + 5)); done
