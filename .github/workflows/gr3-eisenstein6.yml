@@ -1,0 +1,35 @@
+name: GitRAM 3 /Eisenstein sixfold grid, averaged form (review 65f; integer search and integer PD checks)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - '.github/workflows/gr3-eisenstein6.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eisenstein6-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    name: Averaged form, sixfold grid shard ${{ matrix.shard }}/16 (c/sqrt3 = 3.64504)
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Integer search and integer positive-definiteness checks
+        working-directory: search/eisenstein6
+        run: |
+          set +e -uo pipefail
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q "numpy>=2"
+          sha256sum -c symbol_coulomb_anchors.npz.sha256
+          gcc -O3 -march=native -DHS=2 -o pwr65t pwr65t.c && gcc -O2 -o pd63 pd63.c
+          mkdir -p results
+          python3 shard6.py OMXSUM 4 ${{ matrix.shard }} 16 63134 10000 "results/avg_shard${{ matrix.shard }}.txt" 2>&1 | tail -20
+          git config user.name "gitram-eisenstein6"; git config user.email "actions@users.noreply.github.com"
+          git add results; git commit -qm "Review 65f sixfold grid, averaged form, shard ${{ matrix.shard }} (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 30 + 5)); done
