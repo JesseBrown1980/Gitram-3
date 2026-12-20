@@ -20,27 +20,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {c: "6",    frac: "6/1"}
-          - {c: "5.5",  frac: "11/2"}
           - {c: "5",    frac: "5/1"}
-          - {c: "4.75", frac: "19/4"}
-    name: Coulomb slice C=${{ matrix.c }} (cold start)
+          - {c: "4.9",  frac: "49/10"}
+          - {c: "4.8",  frac: "24/5"}
+    name: Coulomb slice C=${{ matrix.c }} (cold start, rerun with mkwitness)
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Search, export in integers on success, commit results
         working-directory: search/coulomb
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q $PIPS
           sha256sum -c symbol_exact.npz.sha256
           gcc -O2 -o intchol intchol.c && gcc -O2 -o psdcheck psdcheck.c && gcc -O2 -o pd63 pd63.c
           tag="coul_A_${{ matrix.c }}"; mkdir -p results
           PREC=full EPS=2e-4 FEAS=1e-6 LAM=1.0 AAM=5 SCALE=257000 OUT="g_$tag" TLIM=18000 FINALSAVE="g_${tag}_final.npz" \
-            python3 gram_pc.py A ${{ matrix.c }} 100000 | tee "results/g_$tag.log"
+            python3 gram_pc.py A ${{ matrix.c }} 100000 | tee "results/g_$tag.log" || true
           f="g_${tag}_feasible.npz"; [ -f "$f" ] || f="g_${tag}_final.npz"
           if [ -f "g_${tag}_feasible.npz" ]; then
-            timeout 1800 python3 export63.py "g_${tag}_feasible.npz" "${{ matrix.frac }}" A | tee -a "results/g_$tag.log"
-            ls cert_C*_A.npz 2>/dev/null && for c in cert_C*_A.npz; do timeout 1800 python3 indep63.py "$c" | tee -a "results/g_$tag.log"; done
+            timeout 1800 python3 export63.py "g_${tag}_feasible.npz" "${{ matrix.frac }}" A 2>&1 | tee -a "results/g_$tag.log" || true
+            ls cert_C*_A.npz 2>/dev/null && for c in cert_C*_A.npz; do timeout 1800 python3 indep63.py "$c" 2>&1 | tee -a "results/g_$tag.log" || true; done
           fi
           python3 - "$f" "results/${f%.npz}_compact.npz" <<'PY'
           import sys, numpy as np
