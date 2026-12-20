@@ -1,11 +1,11 @@
 """Independent recheck of an 8^4-grid certificate (Claude, review 60): symbols from review 53's symbol_exact.npz (bgH
 construction, 729 x repository scale), exact per-axis Gaussian-rational phases, numpy object arrays of Python integers.
 Usage: indep8.py CERT.i64.gz"""
-import sys, gzip, itertools, numpy as np
-sys.path.insert(0, '/home/claude/r60'); from verify8 import AXES
-D53 = np.load('/home/claude/r53/symbol_exact.npz'); OFFS = [tuple(int(x) for x in o) for o in D53['offs']]
+import os, sys, gzip, itertools, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); from verify8 import AXES
+D53 = np.load(os.path.join(HERE, '..', 'review63', 'symbol_exact.npz')); OFFS = [tuple(int(x) for x in o) for o in D53['offs']]
 H0X = D53['H0X']; OMX = D53['OMX']; PL = [(a, b) for a in range(4) for b in range(a + 1, 4)]
-sp = np.load('/home/claude/r60/stencils_planes.npz'); HPm = sp['HP'] * 729          # per-plane curl, review-53 scale (only used for Q)
+sp = np.load(os.path.join(HERE, 'stencils_planes.npz')); HPm = sp['HP'] * 729          # per-plane curl, review-53 scale (only used for Q)
 spo = [tuple(int(x) for x in o) for o in sp['OFFS']]; HP = np.zeros((6, len(OFFS), 240, 240), dtype=np.int64)
 for i, d in enumerate(spo): HP[:, OFFS.index(d)] = HPm[:, i]
 assert np.array_equal(HP.sum(0), H0X)          # per-plane split sums exactly to review 53's H

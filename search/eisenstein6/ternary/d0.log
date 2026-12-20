@@ -1,0 +1,18 @@
+search: best momentum m = (0, 0, 0, 1), sigma mask 2, estimate 3806464 x 1e-6
+LOWER: lambda_max(M_sigma, H0) at m=(0, 0, 0, 1), sigma=2 >= num/(den*sqrt3) = 380646510 x 1e-8 (exact witness)
+UPPER candidate: c = 65965/10000, c/sqrt3 <= 380849106 x 1e-8
+  checked 0/2592, failures 0
+  checked 200/2592, failures 0
+  checked 400/2592, failures 0
+  checked 600/2592, failures 0
+  checked 800/2592, failures 0
+  checked 1000/2592, failures 0
+  checked 1200/2592, failures 0
+  checked 1400/2592, failures 0
+  checked 1600/2592, failures 0
+  checked 1800/2592, failures 0
+  checked 2000/2592, failures 0
+  checked 2200/2592, failures 0
+  checked 2400/2592, failures 0
+UPPER: pairs checked 2592 (of 5184, conjugation symmetry), failures 0
+RESULT|form=OMX0/1|grid=ternary_81|aligned_sigma=64|lower_1e8=380646510|upper_1e8=380849106|c=65965/10000|PASS
