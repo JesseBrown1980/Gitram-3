@@ -1,0 +1,18 @@
+flat tangent map on Mc=3 [6s]
+Coulomb tangent rows ready [9s]
+links 1296, offsets 11 (max |d| 1), classes 486 [12s]
+waves [(0, 0, 0, 0), (1, 1, 0, 0)] N=2 colour=False: nodes 2, dim 480, parameters 10 [13s]
+screen best 3.6429 [37s]
+      it 0: k [0.     0.     0.     3.1416] slope 3.64293 -> vertex 3.64293
+   seed (8,6) 3.6429 -> 3.64293 [37s]
+      it 0: k [0.     0.     3.1416 0.    ] slope 3.64293 -> vertex 3.64293
+   seed (1,6) 3.6429 -> 3.64293 [38s]
+      it 0: k [3.1416 3.1416 6.2832 3.1416] slope 3.64293 -> vertex 3.64293
+   seed (7,6) 3.0106 -> 3.64293 [40s]
+      it 0: k [4.0000e-03 6.2794e+00 3.1418e+00 6.2830e+00] slope 2.85880 -> vertex 3.64292
+      it 1: k [6.2832 6.2832 3.1416 6.2832] slope 3.64293 -> vertex 3.64293
+   seed (1,7) 2.8588 -> 3.64293 [45s]
+      it 0: k [4.0000e-04 6.2830e+00 1.0000e-04 3.1416e+00] slope 2.85826 -> vertex 3.64293
+      it 1: k [0.     6.2832 6.2832 3.1416] slope 3.64293 -> vertex 3.64293
+   seed (8,7) 2.8583 -> 3.64293 [48s]
+RESULT-F 2_0_0000_1100 slope 3.64293 k [0.0, 0.0, 0.0, 3.14159]
