@@ -1,0 +1,36 @@
+name: GitRAM 3 /nonlinear floors at larger plaquette angles (step 3, 21 Dec; floating point, untrusted)
+on:
+  push:
+    branches: [gr3-plane-locality-wall-20261218]
+    paths:
+      - '.github/workflows/gr3-nonlinear-delta.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nonlinear-delta-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  cell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [three, two, rand1]
+        delta: ['1/10', '1/5', '3/10', '3/5']
+    name: Nonlinear floors, ${{ matrix.start }}, delta ${{ matrix.delta }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Stationary background at the target angle, three floors, commit
+        working-directory: search/nonlinear
+        run: |
+          python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -q "numpy>=2" scipy "jax[cpu]"
+          sha256sum -c symbol_exact.npz.sha256
+          mkdir -p results
+          TAG="${{ matrix.start }}_d$(echo '${{ matrix.delta }}' | tr '/' '_')"
+          YM_MC=2 python3 nlcoul65.py ${{ matrix.start }} '${{ matrix.delta }}' 2>&1 | tee "results/nlc_${TAG}.log" || true
+          cp nlc_${TAG}.json results/ 2>/dev/null || true
+          git config user.name "gitram-nonlinear"; git config user.email "actions@users.noreply.github.com"
+          git add results; git commit -qm "Step 3 nonlinear floors ${TAG} (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep $((RANDOM % 40 + 5)); done

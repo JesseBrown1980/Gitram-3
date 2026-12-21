@@ -2,14 +2,16 @@
 tree slice (review 16's H_ref) against the background-covariant block Coulomb slice.
 By the Ward identity H_aug is the same quadratic form in both slices; only H_ref changes:
   H_ref^C(z) = |d_U^curl a_C|^2,  a_C = a + d_U omega,  omega_X = -(D_X^T D_X)^{-1} D_X^T a|inner(X)  (Dirichlet at centre).
-usage: YM_MC=2 python3 nlcoul65.py <start: three|rand<seed>> [delta_den=30]"""
+usage: YM_MC=2 python3 nlcoul65.py <start: three|two|rand<seed>> [delta: den or num/den, default 30 (delta = 1/30)]"""
 import os, sys, json, time
 os.environ['YM_MC'] = '2'
 import numpy as np, scipy.sparse.linalg as spla
 from common import b, restrict, embed, h0inv, NZ, grad_S, shift
 import jax, jax.numpy as jnp, jaug
 t0 = time.time(); log = lambda *a: print(*a, f'[{time.time()-t0:.0f}s]', flush=True)
-start = sys.argv[1]; target = 1 / (int(sys.argv[2]) if len(sys.argv) > 2 else 30)
+start = sys.argv[1]; dspec = sys.argv[2] if len(sys.argv) > 2 else '30'
+dnum, dden = (int(t) for t in dspec.split('/')) if '/' in dspec else (1, int(dspec))
+target = dnum / dden; tag = start + ('' if dspec == '30' else '_d%d_%d' % (dnum, dden))
 NS, NLK, NB = b.NS, b.NLK, b.NB
 # ---------------- validation at the flat field
 U1 = b.identity_bg(); A1 = jaug.AugJ(U1)
@@ -57,7 +59,7 @@ for rnd in range(4):
     log(f'round {rnd}: theta_max={th:.7f} resid={res:.2e} iters={nit}')
     if th <= target and (target - th) / target < 0.002: break
     scale *= (target / th) * (0.9995 if th > target else 1.0)
-np.save(f'nlc_{start}_U.npy', U)
+np.save(f'nlc_{tag}_U.npy', U)
 # ---------------- operators at U
 AJ = jaug.AugJ(U); Ul = AJ.U; C, mu, LR = AJ.C, AJ.mu, AJ.LR
 tails = np.arange(NLK) // 4; heads = np.array([int(b.sidx(b.SITES[l // 4] + b.unit(l % 4))) for l in range(NLK)])
@@ -116,5 +118,6 @@ def floor(Bmv, k=3, tol=1e-7, maxiter=400):
     return [float(x) for x in w[:k]], res
 ft = floor(Hrt); log('tree-slice covariant floor (review 16 quantity):', ft)
 fc = floor(Hrc); log('Coulomb-slice covariant floor:', fc)
-out = dict(start=start, theta_max=th, resid=res, tree_floor=ft, coulomb_floor=fc, ward_rel=abs(qa - qc) / abs(qa), seconds=round(time.time() - t0))
-print(json.dumps(out)); json.dump(out, open(f'nlc_{start}.json', 'w'))
+f0 = floor(lambda zz: A1.H(np.asarray(zz))); log('floor against the flat H0:', f0)
+out = dict(start=start, delta=dspec, theta_max=th, resid=res, tree_floor=ft, coulomb_floor=fc, flat_floor=f0, ward_rel=abs(qa - qc) / abs(qa), seconds=round(time.time() - t0))
+print(json.dumps(out)); json.dump(out, open(f'nlc_{tag}.json', 'w'))
