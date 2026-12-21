@@ -1,0 +1,24 @@
+flat check: |h0inv(H_aug(1) z) - c z| / |z| with c = 1.0  residual 3.4775223072671526e-14 [20s]
+round 0: theta_max=0.1012764 resid=3.57e-04 iters=59 [597s]
+round 1: theta_max=0.0999066 resid=6.62e-05 iters=59 [1145s]
+block FP lambda_min at this background: 0.0860654913368238 (flat 0.085218) [1146s]
+Coulomb condition |M_X a_C| (must be ~0): 1.3461454173580023e-15 [1160s]
+Ward identity: q_aug(a) = 9.5203442623e+04, q_aug(a_C) = 9.5203442315e+04, relative difference 3.24e-09 [1163s]
+H_ref: tree 9.535927e+04, Coulomb 9.538007e+04 [1164s]
+/home/runner/work/Gitram-3/Gitram-3/search/nonlinear/nlcoul65.py:115: UserWarning: Exited at iteration 400 with accuracies 
+[8.71525350e-09 6.53456001e-08 4.00346801e-08 3.42750628e-08
+ 1.43106254e-07]
+not reaching the requested tolerance 1e-07.
+Use iteration 393 instead with accuracy 
+5.271515122869427e-08.
+
+  w, Y = spla.lobpcg(A, X0, B=B, M=M, largest=False, tol=tol, maxiter=maxiter)
+/home/runner/work/Gitram-3/Gitram-3/search/nonlinear/nlcoul65.py:115: UserWarning: Exited postprocessing with accuracies 
+[8.71539784e-09 6.24836599e-08 3.86743432e-08 3.38932767e-08
+ 1.19809419e-07]
+not reaching the requested tolerance 1e-07.
+  w, Y = spla.lobpcg(A, X0, B=B, M=M, largest=False, tol=tol, maxiter=maxiter)
+tree-slice covariant floor (review 16 quantity): ([0.5902944295611647, 0.5932618486707107, 0.5989127367142252], 8.71539792686435e-09) [1370s]
+Coulomb-slice covariant floor: ([0.6827409979926656, 0.6980340720910531, 0.7112533151551963], 4.9834678152463944e-08) [1459s]
+floor against the flat H0: ([0.21286607187666443, 0.21728924368352803, 0.2200712256510745], 4.391699336796187e-08) [1808s]
+{"start": "three", "delta": "1/10", "theta_max": 0.09990661142185817, "resid": 6.615676929543859e-05, "tree_floor": [[0.5902944295611647, 0.5932618486707107, 0.5989127367142252], 8.71539792686435e-09], "coulomb_floor": [[0.6827409979926656, 0.6980340720910531, 0.7112533151551963], 4.9834678152463944e-08], "flat_floor": [[0.21286607187666443, 0.21728924368352803, 0.2200712256510745], 4.391699336796187e-08], "ward_rel": 3.237573546077416e-09, "seconds": 1808}
