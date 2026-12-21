@@ -1,0 +1,39 @@
+flat check: |h0inv(H_aug(1) z) - c z| / |z| with c = 0.9999999999999997  residual 3.3859968181747185e-14 [18s]
+round 0: theta_max=0.3454771 resid=1.33e-01 iters=59 [1150s]
+round 1: theta_max=0.2910910 resid=1.43e-01 iters=59 [2270s]
+round 2: theta_max=0.3018985 resid=1.57e-01 iters=59 [3401s]
+round 3: theta_max=0.2993555 resid=1.54e-01 iters=59 [4529s]
+block FP lambda_min at this background: 0.09084851992997546 (flat 0.085218) [4530s]
+Coulomb condition |M_X a_C| (must be ~0): 2.040034807748725e-15 [4547s]
+Ward identity: q_aug(a) = 9.4343631678e+04, q_aug(a_C) = 9.4344731694e+04, relative difference 1.17e-05 [4549s]
+H_ref: tree 9.551620e+04, Coulomb 9.557392e+04 [4550s]
+/home/runner/work/Gitram-3/Gitram-3/search/nonlinear/nlcoul65.py:115: UserWarning: Exited at iteration 400 with accuracies 
+[7.18906661e-08 6.55867442e-08 4.93688598e-08 8.84889649e-08
+ 2.70120665e-04]
+not reaching the requested tolerance 1e-07.
+Use iteration 398 instead with accuracy 
+5.24610148833424e-05.
+
+  w, Y = spla.lobpcg(A, X0, B=B, M=M, largest=False, tol=tol, maxiter=maxiter)
+/home/runner/work/Gitram-3/Gitram-3/search/nonlinear/nlcoul65.py:115: UserWarning: Exited postprocessing with accuracies 
+[7.19086570e-08 6.55889794e-08 4.89872081e-08 8.84337654e-08
+ 2.62030092e-04]
+not reaching the requested tolerance 1e-07.
+  w, Y = spla.lobpcg(A, X0, B=B, M=M, largest=False, tol=tol, maxiter=maxiter)
+tree-slice covariant floor (review 16 quantity): ([0.0122098590372194, 0.06677204276076971, 0.13620087567330494], 7.190865783265755e-08) [4845s]
+Coulomb-slice covariant floor: ([0.015017164201232037, 0.07163026495784655, 0.14542534953778358], 7.831755315378829e-08) [5101s]
+/home/runner/work/Gitram-3/Gitram-3/search/nonlinear/nlcoul65.py:115: UserWarning: Exited at iteration 400 with accuracies 
+[8.99130568e-08 1.27134044e-07 7.11927245e-08 4.73045450e-06
+ 4.77168660e-05]
+not reaching the requested tolerance 1e-07.
+Use iteration 398 instead with accuracy 
+1.0057491682288942e-05.
+
+  w, Y = spla.lobpcg(A, X0, B=B, M=M, largest=False, tol=tol, maxiter=maxiter)
+/home/runner/work/Gitram-3/Gitram-3/search/nonlinear/nlcoul65.py:115: UserWarning: Exited postprocessing with accuracies 
+[9.16563285e-08 1.46656065e-07 7.68040499e-08 4.87332451e-06
+ 4.50990175e-05]
+not reaching the requested tolerance 1e-07.
+  w, Y = spla.lobpcg(A, X0, B=B, M=M, largest=False, tol=tol, maxiter=maxiter)
+floor against the flat H0: ([0.007901342507911732, 0.032992367941266795, 0.03582346235759075], 9.165632884863346e-08) [5755s]
+{"start": "three", "delta": "3/10", "theta_max": 0.2993555282315049, "resid": 0.15370489114153316, "tree_floor": [[0.0122098590372194, 0.06677204276076971, 0.13620087567330494], 7.190865783265755e-08], "coulomb_floor": [[0.015017164201232037, 0.07163026495784655, 0.14542534953778358], 7.831755315378829e-08], "flat_floor": [[0.007901342507911732, 0.032992367941266795, 0.03582346235759075], 9.165632884863346e-08], "ward_rel": 1.1659674897593335e-05, "seconds": 5755}
