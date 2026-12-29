@@ -1,0 +1,54 @@
+name: Angle search 3 (floor 1/10 at 1/36, table and integer check in one job)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [.github/workflows/gr3-angle-search3.yml]
+permissions:
+  contents: read
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: c36_10_113, inv: 36, r: 0.113, rho: 0.1, win: '1 10 97', src: a36_12, mu: old}
+          - {name: c36_10_118, inv: 36, r: 0.118, rho: 0.1, win: '1 10 97', src: a36_12, mu: old}
+          - {name: c36_10_125, inv: 36, r: 0.125, rho: 0.1, win: '1 10 97', src: a36_12, mu: old}
+          - {name: c36_10_118s, inv: 36, r: 0.118, rho: 0.1, win: '1 10 97', src: a36_12, mu: sharp}
+          - {name: c35_10_120s, inv: 35, r: 0.12, rho: 0.1, win: '1 10 100', src: a36_12, mu: sharp}
+          - {name: c34_20_060, inv: 34, r: 0.06, rho: 0.05, win: '1 20 102', src: a34_100, mu: old}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4, MU: '${{ matrix.mu }}', WIN: window_here}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz && python make_window.py ${{ matrix.inv }} ${{ matrix.win }} window_here.py
+      - name: Search (floating point)
+        run: python model_b.py ${{ matrix.inv }} ${{ matrix.r }} ${{ matrix.src }}.pkl 520 out.pkl 0.6 ${{ matrix.rho }}
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.name }}', path: search/angle_search/out.pkl}
+      - name: Settle and average the parameters (floating point)
+        run: python polish.py ${{ matrix.inv }} ${{ matrix.r }} ${{ matrix.rho }} out.pkl pA.pkl 440 220
+      - name: Combine the splittings with the best weights (floating point)
+        run: python stageC.py pA.pkl ${{ matrix.inv }} ${{ matrix.r }} pB.pkl ${{ matrix.rho }} 120 0.1 10
+      - name: Write the table (floating point, untrusted)
+        run: python gen_table.py pB.pkl table.txt 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'table-${{ matrix.name }}'
+          path: |
+            search/angle_search/pA.pkl
+            search/angle_search/pB.pkl
+            search/angle_search/table.txt
+          if-no-files-found: warn
+      - name: Print the table
+        run: |
+          sha256sum table.txt
+          gzip -9 -c table.txt | base64 -w 4000 | sed 's/^/TABLE64 /'
+      - name: Check it in integers, without packages
+        run: python -I -B window_here.py table.txt
