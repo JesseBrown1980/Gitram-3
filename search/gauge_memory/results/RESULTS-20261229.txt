@@ -35,3 +35,4 @@ RESULT group=D27 plaquettes=3 merged=3 a/b=2/1 skip=1 states=2835 seen_values=11
 RESULT group=D27 plaquettes=3 merged=3 a/b=3/1 skip=1 states=2835 seen_values=11 D=0.000100002,0.000006079,0.000000368 ratios=0.0607,0.0606 world_fade=0.0198
 RESULT group=D27 plaquettes=3 merged=3 a/b=4/1 skip=1 states=2835 seen_values=11 D=0.010787442,0.000908449,0.000107896 ratios=0.0842,0.1187 world_fade=0.1667
 RESULT group=D27 plaquettes=3 merged=3 a/b=6/1 skip=1 states=2835 seen_values=11 D=0.010614127,0.003864302,0.001350346 ratios=0.3640,0.3494 world_fade=0.1068
+RESULT group=Q8 plaquettes=4 merged=2 a/b=20/1 skip=1 states=1216 seen_values=28 D=0.035953625,0.030635500,0.025902149 ratios=0.8520,0.8454 world_fade=0.0840
