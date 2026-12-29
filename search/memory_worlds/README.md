@@ -26,3 +26,31 @@
 4. Three kinds, different: the ratio stays above the world fade at L = 4.
 
 A prediction that fails stays in this file.
+
+## Results (run 52542536770, 20 of 20 jobs, 29 December)
+
+All lines: [RESULTS-20261229.txt](RESULTS-20261229.txt). Last ratio against the world fade:
+
+| World | L = 6 | L = 9 | L = 12 |
+|---|---|---|---|
+| Two kinds, 2:1 | 0.419 / 0.652 | 0.413 / 0.663 | 0.418 / 0.666 |
+| Two kinds, 12:5 | 0.532 / 0.871 | 0.518 / 0.910 | 0.539 / 0.931 |
+| Two kinds, 3:1 | 0.658 / 0.979 | 0.649 / 0.995 | not run |
+| Two kinds, 4:1 | 0.800 / 0.998 | 0.780 / 0.9998 | **0.951** / 0.9999 |
+
+| World, "us" or "not us" seen | L = 4 | L = 5 |
+|---|---|---|
+| Three kinds alike, 2:1:1 | 0.185 / 0.440 | 0.233 / 0.441 |
+| Three kinds alike, 11:4:4 | 0.242 / 0.807 | 0.319 / 0.847 |
+| Three kinds alike, 4:1:1 | 0.364 / 0.975 | 0.489 / 0.990 |
+| One turn and two turns different, 3:2:1 | **0.616** / 0.447 | not run |
+| One turn and two turns different, 4:2:1 | **0.746** / 0.740 | **0.775** / 0.763 |
+
+The L = 12 and L = 5 runs have fewer frames (depth 3), so their last ratio is an earlier one.
+
+1. **Held.** At and below the critical weight the ratio is below the world fade and does not grow with L.
+2. **Held.** Above it the ratio rises. At 4:1 it is 0.95 at L = 12: there the memory grows with the size, which is the known trap. Rings of 9 points hide it, because an alternating pattern does not fit on three seen points.
+3. **Held** at both sizes. The ratio is larger at L = 5 than at L = 4; two sizes do not show where that stops.
+4. **Held only in part.** For 3:2:1 the ratio is above the world fade from the start. For 4:2:1 it is below at first and passes it at the last step.
+
+**What this does not show.** Rings of at most 12 points say nothing about large sizes. There are no gauge fields here. Nothing in the proof uses these numbers.
