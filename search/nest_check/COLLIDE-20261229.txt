@@ -1,0 +1,4 @@
+1. the same faulty function three times                          accepted right 7477 | accepted WRONG 2523 | held 0 | outvoted {}
+2. the same, but the PID carries the function and equals are refused accepted right 0 | accepted WRONG 0 | held 10000 | outvoted {}
+3. three different methods, one of them faulty                   accepted right 10000 | accepted WRONG 0 | held 0 | outvoted {"3":2523}
+4. three different texts, two with the same wrong idea           accepted right 7477 | accepted WRONG 2523 | held 0 | outvoted {"1":2523}

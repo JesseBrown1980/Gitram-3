@@ -65,3 +65,17 @@
 65|f0c96041ff46258400a6193cfebbbe009bb496a5487cb80ccad0322172b246b7|willow_check/RESULTS-20261229.txt|QEC|p=10/1000|d=7|rounds=20000|with_error=7722|not_repaired_matching=0|not_repaired_engine=7716|engine_output_equals_input=20000
 66|a816f19d98953f0deead839e8edd0b9b6d67b9fdebe4542aa6e8d930f6befa4a|willow_check/RESULTS-20261229.txt|ASIS|10 runs of 8000|parseval=12800000/12800000|roundtrip=12800000/12800000|mean_us=1901 on 2 busy cores
 67|5ade12c2588258957dbc361ed99a9cc9a5d0c6107852d8914ff49ce412dee0c1|willow_check/RESULTS-20261229.txt|Q24|google circuit_q24|1257 gates|rerun on another machine|receipt_sha256=6d2204b137128e8919a853e029a7a7ef2a3dfc9da2309af8c0f50ffe3fed665c|identical_to_4_november=yes
+68|5798b4ea65dcb0129e8043ac22ae83edca93f14329df4948b753eef3b36f3241|nest_check/ATTACK-20261229.txt|nodes 255 clean apex ok true
+69|1dff6e45c01d2963059153c8c01e4902c404a2764f8fb3f0e2cb2f29aacda2b8|nest_check/ATTACK-20261229.txt|1. every single node changed, one at a time: caught 255 of 255
+70|e370c4fd2108d8d3ebf923e747a20c6cf7d6c820b9f72727df20f8f39d0decb6|nest_check/ATTACK-20261229.txt|2. two nodes changed at once: both named 4736 of 4736 (every 7th pair)
+71|f78dbab17ac391ba42c11bdede08b10523cd5a1c933d4ea91c8ad73406996b68|nest_check/ATTACK-20261229.txt|3. agent and watcher share a mistake at a quarter of the leaves: apex ok true | result differs from the right one true
+72|edfa9df707ce3e056f2f930de192149c40d92b5d034b293b1d4d8489ef49e92f|nest_check/ATTACK-20261229.txt|4. the same mistake, watcher written separately: apex ok false | leaves named 32
+73|fb0ae496f64bb2cacc7f51420934b7186778ff9879eddcb068103c6f1f522405|nest_check/ATTACK-20261229.txt|5. one node and its own watcher agree on a false value: apex ok true
+74|34ef06783213bc4520fe17b63f0f5f372d1a50156b505e5e903a1a3e9cc170ff|nest_check/ATTACK-20261229.txt|6. work:  510 evaluations for 255 nodes; depth 7, 13, 31 need 510, 32766, 8589934590
+75|312bf8147c261dfeb6f3ce85e83af4dfdddf4364ef9ac56acb324d551a541047|nest_check/ATTACK-20261229.txt|7. depth-3 program: apex hash equals sha16("R|,,"): 54a76941c8e67be0 (no leaf enters it)
+76|012151a0433978f8bba989e64b0adfe853c5a4c083196d18030fa0411b6320ea|nest_check/ATTACK-20261229.txt|8. 8-byte hashes: expected pairs of equal IDs among 100 billion: 271 ; among 1 billion: 0.027
+77|3354e10412c8a64726082b9b123ffc00769e592dcd9dc5b630e6aea172995eac|nest_check/COLLIDE-20261229.txt|1. the same faulty function three times                          accepted right 7477 | accepted WRONG 2523 | held 0 | outvoted {}
+78|0e94ce086043b7e2e1e933ff77dba2b651311b00402370826e2881028d62fe95|nest_check/COLLIDE-20261229.txt|2. the same, but the PID carries the function and equals are refused accepted right 0 | accepted WRONG 0 | held 10000 | outvoted {}
+79|1632659dc7ae6fbb9025ba978c918b9a45f073996e7f6a28b73059c9c615ed8d|nest_check/COLLIDE-20261229.txt|3. three different methods, one of them faulty                   accepted right 10000 | accepted WRONG 0 | held 0 | outvoted {"3":2523}
+80|ca1abbfa30707f42956685a8ccf3da40c729824b8b638a5207867c5b1216c180|nest_check/COLLIDE-20261229.txt|4. three different texts, two with the same wrong idea           accepted right 7477 | accepted WRONG 2523 | held 0 | outvoted {"1":2523}
+81|ce4e32c04ad9944da2d03607617c7d457cbdb1af03a973e1840a47a2ac41fe87|nest_check/EMITTER-20261229.txt|PIDs made 500000 different 224000 first repeat [0,224000,"de5c6efb9a39e025"]

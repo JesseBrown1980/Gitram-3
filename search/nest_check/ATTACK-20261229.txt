@@ -1,0 +1,9 @@
+nodes 255 clean apex ok true
+1. every single node changed, one at a time: caught 255 of 255
+2. two nodes changed at once: both named 4736 of 4736 (every 7th pair)
+3. agent and watcher share a mistake at a quarter of the leaves: apex ok true | result differs from the right one true
+4. the same mistake, watcher written separately: apex ok false | leaves named 32
+5. one node and its own watcher agree on a false value: apex ok true
+6. work:  510 evaluations for 255 nodes; depth 7, 13, 31 need 510, 32766, 8589934590
+7. depth-3 program: apex hash equals sha16("R|,,"): 54a76941c8e67be0 (no leaf enters it)
+8. 8-byte hashes: expected pairs of equal IDs among 100 billion: 271 ; among 1 billion: 0.027
