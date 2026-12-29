@@ -1,6 +1,7 @@
 # fixed rational parameters; the splittings are combined with the best weights (a small linear program), not with equal ones
 import sys, model_b as MB; from model_b import *; import cliff; cliff.P3d=P3d; import spin; spin.P3d=P3d
 from stageB import fix_partition
+import sdp; sdp.P3d=P3d
 def run(o,inv,rr,its,eta,pairs_at,every=2,mix=.01):
     ch=Charges(inv,rr); d=ch.d; x,Y,Q=o['x'],o['Y'],o['Q']; Qf=Qt(Q); LY=LAM.T@Y; X0=X_of(x,ch.f)+Qf+LY+LY.T; H=o['H']; w=o['w']; Cb=o['Cb'] if 'Cb' in o else o['C']; Cb=Cb/np.trace(Cb); A_f=[]
     for q in range(R_):
@@ -11,7 +12,7 @@ def run(o,inv,rr,its,eta,pairs_at,every=2,mix=.01):
         for it in range(its):
             ev,V=la.eigh(H); D=(V*np.exp(-(ev-ev[0])))@V.T; D/=np.trace(D); D=(1-mix)*D+mix/n*np.eye(n); C=w@D@w; C=(C+C.T)/2; r,ri=sq(C); T=np.zeros((n,n)); Ss=[]
             if it%4==0: Mw=ri@(ch.mu*absK(r@PM@r)[0])@ri
-            if it%pairs_at==0: now=np.array([ri@cliff.solve(q,r,ri,50)[0]@ri for q in range(R_)]); PR.append(now.astype(np.float32)); Pw=ch.mu*d*sum(c*S for c,S in zip(cnt,now))
+            if it%pairs_at==0: now=np.array([ri@sdp.certifiable(q,r,ri)[0]@ri for q in range(R_)]); PR.append(now.astype(np.float32)); Pw=ch.mu*d*sum(c*S for c,S in zip(cnt,now))
             for q in range(R_):
                 u=U[q]; k=len(u); r1=r[:,u]; r2=r@A_f[q].T
                 if 2*k<n: Qo,Ro=np.linalg.qr(np.hstack([r1,r2])); a,_=absK(Ro[:,:k]@Ro[:,k:].T-Ro[:,k:]@Ro[:,:k].T); G=ri@Qo; S=(G@a)@G.T

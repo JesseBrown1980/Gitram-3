@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        eta: [0.3, 1.0, 3.0]
+        eta: [0.05, 0.15]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4}
@@ -25,7 +25,7 @@ jobs:
         with: {name: table34, path: search/angle_search, run-id: 52601892427, github-token: '${{ github.token }}'}
       - run: pip install -q numpy scipy && gunzip -k *.gz && ls -la
       - name: Combine the splittings with the best weights (floating point)
-        run: python stageC.py pB.pkl 34 0.013 pC.pkl 0.01 150 ${{ matrix.eta }} 8 && mv pC.pkl pB.pkl
+        run: python stageC.py pB.pkl 34 0.013 pC.pkl 0.01 120 ${{ matrix.eta }} 10 && mv pC.pkl pB.pkl
       - name: Write the table (floating point, untrusted)
         run: python gen_table.py pB.pkl t34.txt 0
       - uses: actions/upload-artifact@v4
