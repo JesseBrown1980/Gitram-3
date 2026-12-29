@@ -1,0 +1,9 @@
+29 December 2026, written before the run.
+Engine under test: src/main.rs of Asolaria-12.5-B-full-power-vrs-Willow-Chip, functions unchanged, only a new entry point added.
+1. As it is: about 100% on every line; the time per "circuit" depends on this machine.
+2. Cross-entropy score (0 = coin flips, 1 = perfect sampler), 12 qubits, 40 cycles, 10 random circuits:
+   perfect sampler near 1; coin flips 0 within 0.02; the engine 0 within 0.02 for each of the ways to read bits from its numbers.
+3. Surface code, bit flips at 3% and 1%, perfect measurement, d = 3, 5, 7:
+   standard matching: failures drop with d.  The engine's decoding step returns its input, so it repairs nothing: failures grow with d.
+If 2 shows the engine clearly above 0, or 3 shows repaired errors, my criticism was wrong.
+13:05

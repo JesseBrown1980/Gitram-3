@@ -1,0 +1,9 @@
+RCS|12 qubits|40 cycles|10 random circuits|20000 shots each|score in units 1/10000|theory=9992|perfect_sampler=10000|coin_flips=-1|engine_last_bit=4|engine_upper_half=9|engine_mod3=25
+QEC|p=30/1000|d=3|rounds=20000|with_error=4755|not_repaired_matching=270|not_repaired_engine=4720|engine_output_equals_input=20000
+QEC|p=30/1000|d=5|rounds=20000|with_error=10737|not_repaired_matching=116|not_repaired_engine=10695|engine_output_equals_input=20000
+QEC|p=30/1000|d=7|rounds=20000|with_error=15396|not_repaired_matching=53|not_repaired_engine=15373|engine_output_equals_input=20000
+QEC|p=10/1000|d=3|rounds=20000|with_error=1672|not_repaired_matching=40|not_repaired_engine=1666|engine_output_equals_input=20000
+QEC|p=10/1000|d=5|rounds=20000|with_error=4334|not_repaired_matching=6|not_repaired_engine=4323|engine_output_equals_input=20000
+QEC|p=10/1000|d=7|rounds=20000|with_error=7722|not_repaired_matching=0|not_repaired_engine=7716|engine_output_equals_input=20000
+ASIS|10 runs of 8000|parseval=12800000/12800000|roundtrip=12800000/12800000|mean_us=1901 on 2 busy cores
+Q24|google circuit_q24|1257 gates|rerun on another machine|receipt_sha256=6d2204b137128e8919a853e029a7a7ef2a3dfc9da2309af8c0f50ffe3fed665c|identical_to_4_november=yes
