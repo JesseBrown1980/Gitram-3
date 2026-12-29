@@ -1,0 +1,34 @@
+name: Angle search (floating point, exploration only)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [search/angle_search/**, .github/workflows/gr3-angle-search.yml]
+permissions:
+  contents: read
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: a34_100, inv: 34, r: 0.0125, rho: 0.01, src: a34_100, its: 500, scale: 0.6}
+          - {name: a34_50, inv: 34, r: 0.024, rho: 0.02, src: a34_100, its: 500, scale: 0.6}
+          - {name: a35_100, inv: 35, r: 0.0125, rho: 0.01, src: a34_100, its: 500, scale: 0.6}
+          - {name: a35_30, inv: 35, r: 0.038, rho: 0.0333333333, src: a34_100, its: 500, scale: 0.6}
+          - {name: a36_20, inv: 36, r: 0.057, rho: 0.05, src: a36_12, its: 500, scale: 0.6}
+          - {name: a33_100, inv: 33, r: 0.0125, rho: 0.01, src: a34_100, its: 600, scale: 0.6}
+          - {name: a32_200, inv: 32, r: 0.0065, rho: 0.005, src: a34_100, its: 600, scale: 0.6}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz
+      - run: python model_b.py ${{ matrix.inv }} ${{ matrix.r }} ${{ matrix.src }}.pkl ${{ matrix.its }} ${{ matrix.name }}_out.pkl ${{ matrix.scale }} ${{ matrix.rho }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: '${{ matrix.name }}', path: 'search/angle_search/${{ matrix.name }}_out.pkl', if-no-files-found: warn}
