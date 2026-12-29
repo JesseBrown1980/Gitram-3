@@ -54,3 +54,9 @@ The L = 12 and L = 5 runs have fewer frames (depth 3), so their last ratio is an
 4. **Held only in part.** For 3:2:1 the ratio is above the world fade from the start. For 4:2:1 it is below at first and passes it at the last step.
 
 **What this does not show.** Rings of at most 12 points say nothing about large sizes. There are no gauge fields here. Nothing in the proof uses these numbers.
+
+## Added the same day
+
+- [`lookahead.py`](lookahead.py), [`LOOKAHEAD-20261229.txt`](LOOKAHEAD-20261229.txt): how well an agent that sees 1, 3 or all points can guess 1, 3, 9 and 27 frames ahead.
+- [`errors.py`](errors.py), [small and large errors](ERRORS-SMALL-AND-LARGE-20261229.md): how long and how far an error of 1 to 6 points can be seen.
+- [`LEDGER.txt`](../LEDGER.txt): every result line of these tests in one chain. Each line carries the hash of the line before it, so nothing can be changed or left out later without breaking the chain. New runs are appended with [`ledger.py`](../ledger.py).

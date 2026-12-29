@@ -1,0 +1,8 @@
+weights 2:1 seen at 1 in 100: frames for errors of size 1..6: middle [5, 7, 8, 8, 9, 9] opposite side [0, 4, 6, 7, 8, 9]
+weights 2:1 seen at 1 in 1000: frames for errors of size 1..6: middle [10, 12, 13, 14, 14, 15] opposite side [9, 11, 13, 13, 14, 15]
+weights 12:5 seen at 1 in 100: frames for errors of size 1..6: middle [11, 27, 36, 43, 49, 53] opposite side [11, 27, 36, 43, 49, 53]
+weights 12:5 seen at 1 in 1000: frames for errors of size 1..6: middle [43, 59, 69, 75, 81, 85] opposite side [43, 59, 69, 75, 81, 85]
+weights 3:1 seen at 1 in 100: frames for errors of size 1..6: middle [2, 3, 160, 160, 160, 160] opposite side [0, 0, 160, 160, 160, 160]
+weights 3:1 seen at 1 in 1000: frames for errors of size 1..6: middle [9, 160, 160, 160, 160, 160] opposite side [0, 160, 160, 160, 160, 160]
+weights 4:1 seen at 1 in 100: frames for errors of size 1..6: middle [1, 2, 2, 160, 160, 160] opposite side [0, 0, 0, 160, 160, 160]
+weights 4:1 seen at 1 in 1000: frames for errors of size 1..6: middle [2, 3, 160, 160, 160, 160] opposite side [0, 0, 160, 160, 160, 160]

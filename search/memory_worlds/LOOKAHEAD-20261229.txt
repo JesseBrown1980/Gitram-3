@@ -1,0 +1,13 @@
+L=9 weights=3:2 agent_sees=1 score_at_1,3,9,27_frames=0.217464,0.012548,0.000005,0.000000 world_fade=0.2999
+L=9 weights=3:2 agent_sees=3 score_at_1,3,9,27_frames=0.217464,0.013103,0.000006,0.000000 world_fade=0.2999
+L=9 weights=3:2 agent_sees=9 score_at_1,3,9,27_frames=0.217464,0.013315,0.000007,0.000000 world_fade=0.2999
+L=9 weights=2:1 agent_sees=1 score_at_1,3,9,27_frames=0.437088,0.127300,0.008160,0.000004 world_fade=0.6633
+L=9 weights=2:1 agent_sees=3 score_at_1,3,9,27_frames=0.437088,0.141570,0.009498,0.000005 world_fade=0.6633
+L=9 weights=2:1 agent_sees=9 score_at_1,3,9,27_frames=0.440535,0.150336,0.012005,0.000007 world_fade=0.6633
+L=9 weights=12:5 agent_sees=1 score_at_1,3,9,27_frames=0.692722,0.494193,0.270878,0.050046 world_fade=0.9104
+L=9 weights=12:5 agent_sees=3 score_at_1,3,9,27_frames=0.714835,0.533537,0.294240,0.054367 world_fade=0.9104
+L=9 weights=12:5 agent_sees=9 score_at_1,3,9,27_frames=0.721215,0.572380,0.325766,0.060227 world_fade=0.9104
+L=9 weights=4:1 agent_sees=1 score_at_1,3,9,27_frames=0.980638,0.978823,0.978173,0.976266 world_fade=0.9998
+L=9 weights=4:1 agent_sees=3 score_at_1,3,9,27_frames=0.988169,0.987516,0.986868,0.984944 world_fade=0.9998
+L=9 weights=4:1 agent_sees=9 score_at_1,3,9,27_frames=0.989386,0.989179,0.988535,0.986608 world_fade=0.9998
+GLOBAL HASH (tree of threes over all lines) 1c18a1ef1c25ac17934d9374e6b1ffb2612ec57d109309e4c2b9a8fc72f34f8b
