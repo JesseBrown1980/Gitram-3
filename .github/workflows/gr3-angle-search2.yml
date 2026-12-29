@@ -1,0 +1,34 @@
+name: Angle search 2, sharper multiplier (floating point, exploration only)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [.github/workflows/gr3-angle-search2.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: b33_100, inv: 33, r: 0.013, rho: 0.01, src: a33_100, its: 520, scale: 0.7}
+          - {name: b33_50, inv: 33, r: 0.024, rho: 0.02, src: a33_100, its: 520, scale: 0.7}
+          - {name: b32_100, inv: 32, r: 0.013, rho: 0.01, src: a33_100, its: 520, scale: 0.7}
+          - {name: b34_30, inv: 34, r: 0.038, rho: 0.0333333333, src: a34_100, its: 520, scale: 0.7}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4, MU: sharp}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {name: '${{ matrix.src }}', path: search/angle_search, run-id: 52595303635, github-token: '${{ github.token }}'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz
+      - run: python model_b.py ${{ matrix.inv }} ${{ matrix.r }} ${{ matrix.src }}_out.pkl ${{ matrix.its }} ${{ matrix.name }}_out.pkl ${{ matrix.scale }} ${{ matrix.rho }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: '${{ matrix.name }}', path: 'search/angle_search/${{ matrix.name }}_out.pkl', if-no-files-found: warn}

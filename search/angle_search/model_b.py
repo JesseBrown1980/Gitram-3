@@ -143,9 +143,14 @@ MEb=np.zeros(n); MEn=np.zeros(n); wl=[]
 for w,wg,ar in words:
     l=np.array([a for a,_ in w]); D_=dl[l].sum(); np.add.at(MEb,l,wg/46656*.5*D_*D_); np.add.at(MEn,l,wg/46656*min(ar,1.01*D_)); wl.append((l,wg/46656))
 RHO=.1
+import os
+def mu_bar(d):
+    """bound of the multiplier: Review 131, or with MU=sharp the one of SHARPER-MULTIPLIER.md"""
+    if os.environ.get('MU')!='sharp': return (54*d+72*d*d)/(1-7225*d*d/72)
+    D=1.01*d; e=19.5740740741*D*D; x=1-e; q=2*e/(2*x-e); return (54*d+99*d*D+24*d*D*D)/(1-(2*e+(1-x+e)*q+q*q/2))
 class Charges:
     def __init__(s,inv,rr):
-        d=s.d=1/inv; s.rr=rr; s.D=1.01*d; s.mu=(54*d+72*d*d)/(1-7225*d*d/72); s.f=1-d*d/2-rr; s.E=Elink(d); s.kap={40:.89,41:.89,39:.91}.get(inv,.86 if inv>=42 else 1.13); s.m=RHO*rr/(rr-RHO)*24*d*d*s.kap**2
+        d=s.d=1/inv; s.rr=rr; s.D=1.01*d; s.mu=mu_bar(d); s.f=1-d*d/2-rr; s.E=Elink(d); s.kap={40:.89,41:.89,39:.91}.get(inv,.86 if inv>=42 else 1.13); s.m=RHO*rr/(rr-RHO)*24*d*d*s.kap**2
         dq=dl[SQI]; Eq=s.E[SQI]; s.co=np.zeros((P,4)); s.adj=np.zeros((P,4))
         for i in range(4):
             j,k=(i+1)%4,(i-1)%4; s.co[:,i]=.25*(dq[:,i]**2+2*(.5*dq[:,i]+dq[:,j])**2+2*(.5*dq[:,i]+dq[:,k])**2)*s.D**2+.5*(Eq[:,j]+Eq[:,k]); s.adj[:,i]=d*s.D*(dq[:,i]+dq[:,j]+PHI[:,i])+d*d
