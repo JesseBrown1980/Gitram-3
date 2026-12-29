@@ -1,0 +1,49 @@
+name: GitRAM 3 /the GAC world on real computers (exact integers)
+on:
+  push:
+    branches: [gr3-memory-worlds-20261229]
+    paths:
+      - 'search/gac_computer/**'
+      - '.github/workflows/gr3-gac-computer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  computer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-14]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    name: ${{ matrix.os }} python ${{ matrix.python }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: search/gac_computer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the world, read it from outside, look at it
+        run: |
+          set -euo pipefail
+          python -B gac.py go "$RUNNER_TEMP/world" | tee run.txt
+          python -B check.py "$RUNNER_TEMP/world" | tee outside.txt
+          python -B see.py "$RUNNER_TEMP/world" world.png
+          want=$(grep '^frames=243' EXPECTED.txt | tr '|' '\n' | sed -n 's/^hash=//p' | tr -d '\r')
+          pic=$(grep '^frames=243' EXPECTED.txt | tr '|' '\n' | sed -n 's/^picture=//p' | tr -d '\r')
+          grep -q "hash=$want|state=WAITING FOR THE HUMAN" run.txt
+          grep -q "verdict=PASS" outside.txt
+          python -c "import hashlib,sys; sys.exit(hashlib.sha256(open('world.png','rb').read()).hexdigest() != '$pic')"
+          echo "SAME WORLD $want"
+      - name: Attacks
+        run: |
+          set -euo pipefail
+          python -B attacks.py 30 | tee attacks.txt
+          want=$(grep '^frames=30' EXPECTED.txt | tr '|' '\n' | sed -n 's/^hash=//p' | tr -d '\r')
+          grep -q "base_hash=$want|bad=0" attacks.txt
