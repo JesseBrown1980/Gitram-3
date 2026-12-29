@@ -1,0 +1,43 @@
+name: Angle table (candidate at 1/35, floor 1/30, checked in integers)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [.github/workflows/gr3-angle-table35.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  table:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {name: a35_30, path: search/angle_search, run-id: 52595303635, github-token: '${{ github.token }}'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz && sed -i "s/^INV = 34 /INV = 35 /; s/goal = rat(1, 100)/goal = rat(1, 30)/; s#target 1/100\"#target 1/30\"#" window133.py && grep -n "^INV\|goal = " window133.py
+      - name: Settle and average the parameters (floating point)
+        run: python polish.py 35 0.038 0.03333333333 a35_30_out.pkl pA.pkl 440 220
+      - name: Fix the parameters and average the splittings (floating point)
+        run: python stageB.py pA.pkl 35 0.038 pB.pkl 0.03333333333 320 80 8
+      - name: Write the table (floating point, untrusted)
+        run: python gen_table.py pB.pkl t35.txt 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: table35
+          path: |
+            search/angle_search/pA.pkl
+            search/angle_search/pB.pkl
+            search/angle_search/t35.txt
+          if-no-files-found: warn
+      - name: Print the table
+        run: |
+          sha256sum t35.txt
+          gzip -9 -c t35.txt | base64 -w 4000 | sed 's/^/TABLE64 /'
+      - name: Check it in integers, without packages
+        run: python -I -B window133.py t35.txt

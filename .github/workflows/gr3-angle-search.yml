@@ -2,7 +2,7 @@ name: Angle search (floating point, exploration only)
 on:
   push:
     branches: [gr3-angle-search-20261229]
-    paths: [search/angle_search/**, .github/workflows/gr3-angle-search.yml]
+    paths: [.github/workflows/gr3-angle-search.yml]
 permissions:
   contents: read
 jobs:
