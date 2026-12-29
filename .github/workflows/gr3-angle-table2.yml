@@ -1,0 +1,45 @@
+name: Angle table 2 (candidate at 1/34, best weights, checked in integers)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [.github/workflows/gr3-angle-table2.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  table:
+    strategy:
+      fail-fast: false
+      matrix:
+        eta: [0.3, 1.0, 3.0]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {name: table34, path: search/angle_search, run-id: 52601892427, github-token: '${{ github.token }}'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz && ls -la
+      - name: Combine the splittings with the best weights (floating point)
+        run: python stageC.py pB.pkl 34 0.013 pC.pkl 0.01 150 ${{ matrix.eta }} 8 && mv pC.pkl pB.pkl
+      - name: Write the table (floating point, untrusted)
+        run: python gen_table.py pB.pkl t34.txt 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'table34-${{ matrix.eta }}'
+          path: |
+            search/angle_search/pA.pkl
+            search/angle_search/pB.pkl
+            search/angle_search/t34.txt
+          if-no-files-found: warn
+      - name: Print the table
+        run: |
+          sha256sum t34.txt
+          gzip -9 -c t34.txt | base64 -w 4000 | sed 's/^/TABLE64 /'
+      - name: Check it in integers, without packages
+        run: python -I -B window133.py t34.txt
