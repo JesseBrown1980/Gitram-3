@@ -10,6 +10,9 @@ chain with one global hash.
     python see.py world world.png    look at it
     python attacks.py                attack it
 
+`world-in-light.html` shows the block of 27 x 27 x 9 questions in 3D: turn it, move the light, tap a cube. Its second world has faults put in on purpose
+(`demo_faults.py`).
+
 On Windows a double click on `START.bat` does the first three.
 
 ## What it computes
