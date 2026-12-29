@@ -67,4 +67,5 @@ watchers: 0 of 972 wrong answers accepted, against 243 of 972 with watchers that
 
 Full world: 243 frames, 19,683 agents, 26,973 PIDs, 6,561 of 6,561 agreed, outside reader PASS. The 18 face weights that the 0.93 proof uses at couplings
 0.92 and 0.93 (labels 1 to 9) are equal to this world's numbers in every one of their 54 bits. The expected hashes in `EXPECTED.txt` were written down before the
-runs on other computers (workflow `gr3-gac-computer.yml`: Linux, Windows, macOS; two Python versions).
+runs on other computers (workflow `gr3-gac-computer.yml`, run 52567233774). Linux and Windows, each with Python 3.10 and 3.13, and macOS 15 with Python 3.10 gave
+the same world hash, the same picture byte for byte, and passed all 22 tests of `attacks.py`. macOS with Python 3.13 was still waiting for a machine when this was written.

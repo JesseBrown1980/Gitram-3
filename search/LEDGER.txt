@@ -79,3 +79,15 @@
 79|1632659dc7ae6fbb9025ba978c918b9a45f073996e7f6a28b73059c9c615ed8d|nest_check/COLLIDE-20261229.txt|3. three different methods, one of them faulty                   accepted right 10000 | accepted WRONG 0 | held 0 | outvoted {"3":2523}
 80|ca1abbfa30707f42956685a8ccf3da40c729824b8b638a5207867c5b1216c180|nest_check/COLLIDE-20261229.txt|4. three different texts, two with the same wrong idea           accepted right 7477 | accepted WRONG 2523 | held 0 | outvoted {"1":2523}
 81|ce4e32c04ad9944da2d03607617c7d457cbdb1af03a973e1840a47a2ac41fe87|nest_check/EMITTER-20261229.txt|PIDs made 500000 different 224000 first repeat [0,224000,"de5c6efb9a39e025"]
+82|a2b6410177d91d573bb049fb05afbc99adea42ad338c690e6b3444d52b0e2712|gac_computer/RESULTS.txt|WORLD frames=243 agents=19683 pids=26973 agreed=6561 of 6561 hash=e8af01cc13b86a67f7304a3c375025ce0b58015f1bb5aa14310b8a66ef5d692d outside_reader=PASS
+83|ce7ccdc87e9718c4bcb7d1386ad0d614b4606e0245b4a1cadff59ad260d74ffa|gac_computer/RESULTS.txt|HOSTED run=52567233774 same hash and picture, 22 of 22 tests as expected: ubuntu-24.04 py3.10 py3.13, windows-2022 py3.10 py3.13, macos-15 py3.10
+84|c59bd2455ac41a450445555d5b5a32d0814c6131777b6bcdc7c6c497d3a0a3aa|gac_computer/RESULTS.txt|PROOF_LINK the 18 face weights of the 0.93 proof at couplings 0.92 and 0.93, labels 1 to 9, are equal in all 54 bits
+85|250664c3ccdfd145f100cda237ce3c7f49891f5bf94b87ccb672b51661ca2cc9|moss_view/RESULTS.txt|STONE|minute=1|hash_and_chain=OK|eggs=37240|grown=0|keeps_all_older=True
+86|d8b3d78a43f673018d153408e891b3a36bcf338939a1a4c6aa742648eeb1bc2c|moss_view/RESULTS.txt|STONE|minute=2|hash_and_chain=OK|eggs=63000|grown=15704|keeps_all_older=True
+87|a32f4ff1818fae8fa1bee707373715146610b2871e1dc98070eea6d835daea3a|moss_view/RESULTS.txt|STONE|minute=3|hash_and_chain=OK|eggs=83608|grown=26576|keeps_all_older=True
+88|fc35d6cda69121fd1542fd3eebef54f1edae08903040c29b3a4b0f98331e9c9d|moss_view/RESULTS.txt|STONE|minute=4|hash_and_chain=OK|eggs=101864|grown=35272|keeps_all_older=True
+89|05404a51327cca9a8bf609020d5217a5b47475b312699a3902c0b98b20b28d6c|moss_view/RESULTS.txt|STONE|minute=5|hash_and_chain=OK|eggs=115568|grown=42968|keeps_all_older=True
+90|346b48f865cf2aa8732dcc5c9ea312b91735332194562de798fce81e5e8c17e1|moss_view/RESULTS.txt|STONE|minute=6|hash_and_chain=OK|eggs=125552|grown=48752|keeps_all_older=True
+91|ead32be37c283ef8a9ef2395c46ca35f41d728a12b495f26218ed9b5af46219a|moss_view/RESULTS.txt|STONE|minute=7|hash_and_chain=OK|eggs=135944|grown=52968|keeps_all_older=True
+92|6493563c08a599eaf2deb1f668aac5d4fa19141e3ce096a706032c84ca34793a|moss_view/RESULTS.txt|STONE|minute=8|hash_and_chain=OK|eggs=146080|grown=57352|keeps_all_older=True
+93|688a7b14f618f274a62c34d0727666b97ae4f6b648cc4dabd911b6c7900aa3c0|moss_view/RESULTS.txt|SEEDS|grown=57352|own_seed=0|same_minute=0|grown_twice=0|different_stars=14867

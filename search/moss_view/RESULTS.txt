@@ -1,0 +1,9 @@
+STONE|minute=1|hash_and_chain=OK|eggs=37240|grown=0|keeps_all_older=True
+STONE|minute=2|hash_and_chain=OK|eggs=63000|grown=15704|keeps_all_older=True
+STONE|minute=3|hash_and_chain=OK|eggs=83608|grown=26576|keeps_all_older=True
+STONE|minute=4|hash_and_chain=OK|eggs=101864|grown=35272|keeps_all_older=True
+STONE|minute=5|hash_and_chain=OK|eggs=115568|grown=42968|keeps_all_older=True
+STONE|minute=6|hash_and_chain=OK|eggs=125552|grown=48752|keeps_all_older=True
+STONE|minute=7|hash_and_chain=OK|eggs=135944|grown=52968|keeps_all_older=True
+STONE|minute=8|hash_and_chain=OK|eggs=146080|grown=57352|keeps_all_older=True
+SEEDS|grown=57352|own_seed=0|same_minute=0|grown_twice=0|different_stars=14867
