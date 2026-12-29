@@ -1,0 +1,58 @@
+name: GitRAM 3 /memory of a blurred gauge field, small groups (exact integers, exploratory)
+on:
+  push:
+    branches: [gr3-memory-worlds-20261229]
+    paths:
+      - 'search/gauge_memory/gauge_memory.py'
+      - '.github/workflows/gr3-gauge-memory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gauge-memory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  world:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {id: q8-2of2,      a: "--group Q8 --N 2 --merge 2 --depth 6 --w 5/2,4/1,6/1,10/1,20/1"}
+          - {id: q8-3of3,      a: "--group Q8 --N 3 --merge 3 --depth 5 --w 5/2,4/1,6/1,10/1,20/1"}
+          - {id: q8-2of4-52,   a: "--group Q8 --N 4 --merge 2 --depth 3 --w 5/2"}
+          - {id: q8-2of4-4,    a: "--group Q8 --N 4 --merge 2 --depth 3 --w 4/1"}
+          - {id: q8-2of4-6,    a: "--group Q8 --N 4 --merge 2 --depth 3 --w 6/1"}
+          - {id: q8-2of4-10,   a: "--group Q8 --N 4 --merge 2 --depth 3 --w 10/1"}
+          - {id: q8-2of4-20,   a: "--group Q8 --N 4 --merge 2 --depth 3 --w 20/1"}
+          - {id: q8-4of4,      a: "--group Q8 --N 4 --merge 4 --depth 3 --w 5/2,6/1,10/1"}
+          - {id: q8-2of4-skip, a: "--group Q8 --N 4 --merge 2 --depth 2 --skip 2 --w 6/1"}
+          - {id: t24-2of2,     a: "--group 2T --N 2 --merge 2 --depth 5 --w 8/5,2/1,5/2,3/1,4/1"}
+          - {id: t24-3of3-85,  a: "--group 2T --N 3 --merge 3 --depth 3 --w 8/5"}
+          - {id: t24-3of3-2,   a: "--group 2T --N 3 --merge 3 --depth 3 --w 2/1"}
+          - {id: t24-3of3-52,  a: "--group 2T --N 3 --merge 3 --depth 3 --w 5/2"}
+          - {id: t24-3of3-3,   a: "--group 2T --N 3 --merge 3 --depth 3 --w 3/1"}
+          - {id: t24-3of3-4,   a: "--group 2T --N 3 --merge 3 --depth 3 --w 4/1"}
+          - {id: d27-2of2,     a: "--group D27 --N 2 --merge 2 --depth 3 --w 8/5,2/1,3/1,4/1,6/1"}
+          - {id: d27-3of3-2,   a: "--group D27 --N 3 --merge 3 --depth 3 --w 2/1"}
+          - {id: d27-3of3-3,   a: "--group D27 --N 3 --merge 3 --depth 3 --w 3/1"}
+          - {id: d27-3of3-4,   a: "--group D27 --N 3 --merge 3 --depth 3 --w 4/1"}
+          - {id: d27-3of3-6,   a: "--group D27 --N 3 --merge 3 --depth 3 --w 6/1"}
+    name: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact run
+        run: |
+          set -euo pipefail
+          sha256sum search/gauge_memory/gauge_memory.py
+          python3 -I search/gauge_memory/gauge_memory.py ${{ matrix.a }} --jobs "$(nproc)" | tee result.txt
+          grep -q '^RESULT' result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: result.txt
+          retention-days: 30
