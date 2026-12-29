@@ -30,3 +30,19 @@ Form 0.213. First order: squares 0.068, multiplier 0.056, pair term 0.027, squar
 4. **Second-order terms.** 0.059 at 1/34. They are bounded by absolute values, link by link.
 
 None of these alone reaches 1/30. Together they might, with little to spare.
+
+## Update, 29 December, 19:20
+
+**1/34 with floor 1/100 passes in integers.** The table was built with a better solver for the pair pieces (`sdp.py`) and with weights from a linear program (`stageC.py`). Both integer programs, the first and the one without shared code, accept it with 1/400 to spare on every link.
+Not registered, no second reader yet. It uses only the estimates of Review 131. Two earlier tables, for 1/34 and 1/35, failed the same integer test: the old solver of the pair pieces lost about 0.003 more than the search had counted.
+
+The search with the sharper multiplier bound (`SHARPER-MULTIPLIER.md`, read by nobody else yet):
+
+| Angle | Floor | Margin, old bound | Margin, sharper bound |
+|---|---|---|---|
+| 1/34 | 1/30 | not run | 0.0090 |
+| 1/33 | 1/50 | not run | 0.0038 |
+| 1/33 | 1/100 | 0.0021 | 0.0054 |
+| 1/32 | 1/100 | below zero | -0.0144, did not settle |
+
+A finished table needs about 0.003 of the margin. So 1/33 may pass with the new bound, and is being tried (`gr3-angle-table33.yml`). 1/32 needs a new idea.

@@ -1,6 +1,6 @@
 # write the table for window131.py from the averaged splittings (floating point, untrusted)
 import sys, pickle, numpy as np, scipy.linalg as la, time
-import window133 as w
+import os, importlib; w=importlib.import_module(os.environ.get('WIN','window133'))
 n=w.N; DIG=w.DIG; ROW=w.ROW
 def orbit_numbers(size,group,mat,left=None,height=None):
     """values in the reading order of orbit_matrix"""
@@ -28,7 +28,7 @@ def split_lines(name,S,group,extra,floor):
 def build(b,path,extra=2e-4,floor=2e-7,surplus=None):
     x,Y,Q=b['x'],b['Y'],b['Q']; keys=[w.key(xx,(a,)) for xx,a in w.LINKS]; order=sorted(set(keys)); sk=sorted({w.key(xx,(a,c)) for xx,a,c in w.SQUARES}); sys.argv=['x']; import model_b as M
     assert [tuple(k) for k in M.SQK]==sk and [tuple(k) for k in M.LKK]==order
-    z=np.rint(x*1e6).astype(int); out=["# Candidate for angle 1/34: parameters and candidate splittings. Untrusted data: window133.py checks everything it uses."]
+    z=np.rint(x*1e6).astype(int); out=["# Candidate for angle 1/%d: parameters and candidate splittings. Untrusted data: the integer program checks everything it uses."%b['inv']]
     out+=["squares|"+' '.join(map(str,z[:15])),"links|"+' '.join(map(str,z[15:]))]; grp=w.symmetries(); C=b['Cb']; C=C/np.trace(C)*1e6
     byk=lambda v:[max(1,int(round(np.sqrt(np.mean([v[i]**2 for i in range(n) if keys[i]==k]))*1000))) for k in order]
     amp=np.sqrt(np.diag(C)); De=M.GR_.T@Y[1:]; dy=np.sqrt(np.maximum(np.einsum('ij,jk,ik->i',De,C,De,optimize=True),0)); Qf=M.Qt(Q); qa=np.sqrt(np.maximum(np.einsum('ij,jk,ik->i',Qf,C,Qf,optimize=True),0))
