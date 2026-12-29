@@ -1,0 +1,58 @@
+name: GitRAM 3 /memory of a partly hidden world (exact integers, exploratory, not Yang-Mills)
+on:
+  push:
+    branches: [gr3-memory-worlds-20261229]
+    paths:
+      - 'search/memory_worlds/memory_worlds.py'
+      - '.github/workflows/gr3-memory-worlds.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: memory-worlds-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  world:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {id: k2-L6,      a: "--L 6 --see third --depth 6 --w 3:2,2:1,12:5,3:1,4:1"}
+          - {id: k2-L9-3-2,  a: "--L 9 --see third --depth 5 --w 3:2"}
+          - {id: k2-L9-2-1,  a: "--L 9 --see third --depth 5 --w 2:1"}
+          - {id: k2-L9-12-5, a: "--L 9 --see third --depth 5 --w 12:5"}
+          - {id: k2-L9-3-1,  a: "--L 9 --see third --depth 5 --w 3:1"}
+          - {id: k2-L9-4-1,  a: "--L 9 --see third --depth 5 --w 4:1"}
+          - {id: k2-L12-2-1, a: "--L 12 --see third --depth 3 --w 2:1"}
+          - {id: k2-L12-12-5, a: "--L 12 --see third --depth 3 --w 12:5"}
+          - {id: k2-L12-4-1, a: "--L 12 --see third --depth 3 --w 4:1"}
+          - {id: k3-L4-2,    a: "--L 4 --see us --depth 4 --w 2:1:1"}
+          - {id: k3-L4-52,   a: "--L 4 --see us --depth 4 --w 5:2:2"}
+          - {id: k3-L4-114,  a: "--L 4 --see us --depth 4 --w 11:4:4"}
+          - {id: k3-L4-4,    a: "--L 4 --see us --depth 4 --w 4:1:1"}
+          - {id: k3-L5-2,    a: "--L 5 --see us --depth 3 --w 2:1:1"}
+          - {id: k3-L5-114,  a: "--L 5 --see us --depth 3 --w 11:4:4"}
+          - {id: k3-L5-4,    a: "--L 5 --see us --depth 3 --w 4:1:1"}
+          - {id: k3-turn-321, a: "--L 4 --see us --depth 4 --w 3:2:1"}
+          - {id: k3-turn-421, a: "--L 4 --see us --depth 4 --w 4:2:1"}
+          - {id: k3-turn-L5,  a: "--L 5 --see us --depth 3 --w 4:2:1"}
+          - {id: k3-turn-L3,  a: "--L 3 --see us --depth 6 --w 3:2:1,4:2:1,8:2:1,8:4:1"}
+    name: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact run
+        run: |
+          set -euo pipefail
+          sha256sum search/memory_worlds/memory_worlds.py
+          python3 -I search/memory_worlds/memory_worlds.py ${{ matrix.a }} --jobs "$(nproc)" | tee result.txt
+          grep -q '^RESULT' result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: result.txt
+          retention-days: 30
