@@ -18,4 +18,6 @@ put('kappa = rat(113, 100)', 'kappa = rat(%d, 100)' % k); put('need(INV >= 30, "
 if os.environ.get('MU') == 'sharp':
     t = Path('window33s.py').read_text(); a = t.index('        # sharper bound of the multiplier'); b = t.index('        s.delta = rat(1, INV)')
     put('        s.mu = times(rat(54 * INV + 72, INV * INV), inverse(plus(rat(1), rat(-7225, 72 * INV * INV))))\n', t[a:b])
+if os.environ.get('MUX', '1000') != '1000':                      # room for multipliers of fields near the background
+    put('        s.delta = rat(1, INV)', '        s.mu = times(s.mu, rat(%d, 1000))\n        s.delta = rat(1, INV)' % int(os.environ['MUX']))
 Path(sys.argv[5]).write_text(s)
