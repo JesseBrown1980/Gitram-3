@@ -46,3 +46,17 @@ The search with the sharper multiplier bound (`SHARPER-MULTIPLIER.md`, read by n
 | 1/32 | 1/100 | below zero | -0.0144, did not settle |
 
 A finished table needs about 0.003 of the margin. So 1/33 may pass with the new bound, and is being tried (`gr3-angle-table33.yml`). 1/32 needs a new idea.
+
+## Update, 29 December, 21:55: two more tables pass in integers
+
+| Angle | Floor | Margin of the table | First program | Second program (no shared code) | Multiplier bound used |
+|---|---|---|---|---|---|
+| **1/36** | **1/10** | 0.0057 | PASS | ACCEPTED, 1/400 to spare | the one of Review 131 |
+| **1/33** | **1/100** | 0.0030 | PASS | ACCEPTED, 1/1000 to spare | the sharper one, **read by nobody else yet** |
+| 1/34 | 1/100 | 0.0074 (new table) | PASS | ran on the earlier table only | the one of Review 131 |
+| 1/35 | 1/10 | -0.00003, did not settle | refused at the window | not run | the sharper one |
+
+At 1/36 the return constant is 97/100 in place of 113/100. It comes from the condition in the reading of 28 December, section 2, tested again in exact fractions by `make_window.py`.
+That step and both tables have no second reader. Nothing here is registered. YM4-27S asks for 1/30 and stays OPEN.
+
+Tables, programs and outputs are in `passed/`. Still running: other shares at 1/36, and floor 1/20 at 1/34.

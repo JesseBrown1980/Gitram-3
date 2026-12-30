@@ -1,0 +1,19 @@
+GEOMETRY links=459 squares=486 classes=15 words=10473
+CLASS 0 squares=48 splittings accepted
+CLASS 1 squares=48 splittings accepted
+CLASS 2 squares=48 splittings accepted
+CLASS 3 squares=24 splittings accepted
+CLASS 4 squares=12 splittings accepted
+CLASS 5 squares=48 splittings accepted
+CLASS 6 squares=48 splittings accepted
+CLASS 7 squares=48 splittings accepted
+CLASS 8 squares=24 splittings accepted
+CLASS 9 squares=12 splittings accepted
+CLASS 10 squares=24 splittings accepted
+CLASS 11 squares=48 splittings accepted
+CLASS 12 squares=24 splittings accepted
+CLASS 13 squares=24 splittings accepted
+CLASS 14 squares=6 splittings accepted
+MULTIPLIER splitting accepted
+WINDOW positive with surplus 0/100000000000 on every link of every window
+PASS angle 1/36, reference share 1/8, return charge 9409/1080000, two-face charge 19/648, target 1/10

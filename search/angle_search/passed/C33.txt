@@ -1,0 +1,18 @@
+strips reproduce the linear gauge maps exactly; allowances: links at most 6193262251121212, block rows at most 28286365506180180 (over 10^18)
+class 0: 48 faces, both candidates hold
+class 1: 48 faces, both candidates hold
+class 2: 48 faces, both candidates hold
+class 3: 24 faces, both candidates hold
+class 4: 12 faces, both candidates hold
+class 5: 48 faces, both candidates hold
+class 6: 48 faces, both candidates hold
+class 7: 48 faces, both candidates hold
+class 8: 24 faces, both candidates hold
+class 9: 12 faces, both candidates hold
+class 10: 24 faces, both candidates hold
+class 11: 48 faces, both candidates hold
+class 12: 24 faces, both candidates hold
+class 13: 24 faces, both candidates hold
+class 14: 6 faces, both candidates hold
+window positive with 1/1000 to spare on every link
+ACCEPTED angle 1/33, reference share 13/1000, return charge at most 1219445362718090 over 10^18, two-face charge 35/1089
