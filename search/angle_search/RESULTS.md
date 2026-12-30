@@ -72,3 +72,7 @@ Tables, programs and outputs are in `passed/`. Still running: other shares at 1/
 | 1/34 | 1/20 | 0.06 | Review 131 | -0.108 | refused at the window |
 
 The table with share 1/8 (margin 0.0057), checked by both programs, is the candidate that is being read. The three others at 1/36 were checked by the first program only.
+
+## Update, 30 December, 10:00: registered for review
+
+1/36 with floor 1/10 (now with the return constant 113/100), 1/34 and 1/33 were read by a second AI agent, repaired and put into the main repository as pull request 359. The owner took 1/36 with floor 1/10 as the working milestone. Work on the nonlinear remainder starts in `../nonlinear/`.
