@@ -1,0 +1,49 @@
+name: Nonlinear remainder 5 (room for the multiplier built into the search, 1/48 and 1/60)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [.github/workflows/gr3-remainder5.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  table:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: s48_r1100, src: table-s48_020, inv: 48, mux: 1100}
+          - {name: s60_r1100, src: table-s72_020, inv: 60, mux: 1100}
+          - {name: s60_r1100_from48, src: table-s48_020, inv: 60, mux: 1100}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4, MU: sharp, MUX: '${{ matrix.mux }}', WIN: window_here, RHO: '0.0001', FLOORM: '4e-4'}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz && python make_window.py ${{ matrix.inv }} 1 10000 97 window_here.py
+      - uses: actions/download-artifact@v4
+        with: {name: '${{ matrix.src }}', path: search/angle_search/old, run-id: 52814173242, github-token: '${{ github.token }}'}
+      - name: Settle and average the parameters (floating point)
+        run: python polish.py ${{ matrix.inv }} 0.02 0.0001 old/out.pkl pA.pkl 440 220
+      - name: Combine the splittings with the best weights (floating point)
+        run: python stageC.py pA.pkl ${{ matrix.inv }} 0.02 pB.pkl 0.0001 120 0.1 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'table-${{ matrix.name }}', path: 'search/angle_search/p*.pkl', if-no-files-found: warn}
+      - name: Write the table (floating point, untrusted)
+        run: python gen_table.py pB.pkl table.txt auto-0.0020
+      - name: Print the table
+        run: |
+          sha256sum table.txt
+          gzip -9 -c table.txt | base64 -w 4000 | sed 's/^/TABLE64 /'
+      - name: First program, integers
+        run: python -I -B window_here.py table.txt
+      - name: Second program, integers
+        run: |
+          SUR=$(grep '^surplus|' table.txt | cut -d'|' -f2)
+          python make_recon.py ${{ matrix.inv }} ${{ matrix.mux }} $SUR recon_here.py
+          python -I -B recon_here.py table.txt
