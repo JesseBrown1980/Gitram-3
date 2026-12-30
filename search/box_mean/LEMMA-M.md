@@ -34,3 +34,8 @@ A link of label 1 lies on exactly one loop and is passed once. `|χ₁|² = 1 + 
 | 0.97 | 0.1115 | 0.0566 | 0.0445 |
 
 So 0.95 looks reachable with the present programs and one more inequality. These numbers use the older version of the integer sums (28 December) and floating-point factors. A certificate needs: the lemma read by somebody else, the factors in exact fractions, the current programs at new couplings from 0.93 to 0.95, and the cover between them.
+
+## Update, 30 December: in integers
+
+The lemma is in `programs/means.py` with exact fractions, and `programs/final.py` takes the smaller of it and the supremum. The current programs of Review 132 with this change give e(2) <= 0.0405436 at 0.950 and 0.0437095 at 0.955 (`nodes_*.txt`).
+Between 0.930 and 0.950 there are 21 cells and no gap, e(2) <= 0.0424730, limit 0.0425 (`cov.py`). That gives lambda_1 <= 0.95 lambda_0 there **if the lemma is right. It has no second reader yet, and nothing is registered.**

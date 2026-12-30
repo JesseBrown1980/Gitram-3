@@ -1,6 +1,6 @@
 # A sharper bound for the multiplier
 
-29 December 2026. Written by an AI, **not read by anyone else yet**. Nothing registered depends on it. Notation of Review 131: window frame, `|h_ℓ| ≤ d_ℓΔ`, `Δ = (101/100)δ`, `δ ≤ 1/30`.
+29 December 2026. Written by an AI. Read on 30 December by a second AI agent of the same kind (`reader_20261230/REPORT.md`, item C): correct. Notation of Review 131: window frame, `|h_ℓ| ≤ d_ℓΔ`, `Δ = (101/100)δ`, `δ ≤ 1/30`.
 
 **Statement.** At a constrained stationary background with fine angles at most `δ` every multiplier satisfies
 
@@ -20,4 +20,4 @@
    midpoint of `A` to the midpoint of `C`, along `B'` and along `B`. The derivative of such a square along `Y'` is `2|Y'·(ρ×λ)| = |Y'·((ρ−λ)×(ρ+λ))|`. The two products differ by the holonomy, so `|ρ−λ| ≤ δ`. And `|ρ+λ| ≤ (d_B + d_B')Δ + ½d_Ad_CΔ²`: with
    `X = e^{h_A/2}`, `Z = e^{h_C/2}` the sum of the products is `XZ̄ + X̄Z + X(B'−1)Z̄ + X̄(B−1)Z`, and the vector part of `XZ̄ + X̄Z` is `−2x×z`. Over the 54 squares `Σ(d_B + d_B') = 99` and `Σd_Ad_C = 48`. ∎
 
-The sums 1057/54, 99 and 48 are exact and were computed from the lattice. In floating point the left side of step 2 was at least 0.9937 for random and for aligned fields at `δ = 1/30`, the bound is 0.9544; the identity of step 3 holds to 10⁻¹⁶. So there is more room here.
+The sums 1057/54, 99 and 48 are exact and were computed from the lattice. In floating point the left side of step 2 was at least 0.990 at `δ = 1/30` on the fields that were tried (0.9937 for random and aligned ones); that is no lower bound. The proved bound is 0.9544; the identity of step 3 holds to 10⁻¹⁶. So there is more room here.
