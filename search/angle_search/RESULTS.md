@@ -60,3 +60,15 @@ At 1/36 the return constant is 97/100 in place of 113/100. It comes from the con
 That step and both tables have no second reader. Nothing here is registered. YM4-27S asks for 1/30 and stays OPEN.
 
 Tables, programs and outputs are in `passed/`. Still running: other shares at 1/36, and floor 1/20 at 1/34.
+
+## Update, 30 December, 06:20: the runs of the night
+
+| Angle | Floor | Share | Multiplier bound | Margin of the table | First program |
+|---|---|---|---|---|---|
+| 1/36 | 1/10 | 0.118 | sharper | 0.0085 | PASS |
+| 1/36 | 1/10 | 0.113 | Review 131 | 0.0069 | PASS |
+| 1/36 | 1/10 | 0.118 | Review 131 | 0.0065 | PASS |
+| 1/33 | 1/100 | 0.013 | sharper, second weighting | 0.0005 | refused at the window |
+| 1/34 | 1/20 | 0.06 | Review 131 | -0.108 | refused at the window |
+
+The table with share 1/8 (margin 0.0057), checked by both programs, is the candidate that is being read. The three others at 1/36 were checked by the first program only.
