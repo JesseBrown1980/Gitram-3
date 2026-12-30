@@ -1,10 +1,14 @@
 # Lemma M: averages in place of worst cases for the states of energy 4 and 6
 
-30 December 2026. Written by an AI, **read by nobody else yet**. Exploration for the step from β = 0.93 to 0.95. Notation of Review 132, sections 4 and 5.
+30 December 2026. Written by an AI, **awaiting a full second reading**. Exploration for the step from β = 0.93 to 0.95. Notation of Review 132, sections 4 and 5.
 
-**What it replaces.** The remainder bound of Review 132 uses, for a set `H` of states,
+**What it replaces.** The remainder bound of Review 132 uses, for the block with both indices in the same set `H` of states,
 
-    Σ_{s∈H, t} K_sK_t|W_st|² ≤ Σ_{s∈H} K_s² ∫W²|s|² ≤ ∫W² · Σ_{s∈H} K_s² sup ϱ.
+    Σ_{s,t∈H} K_sK_t|W_st|² ≤ Σ_{s∈H} K_s² Σ_{t∈H} |W_st|²
+                            ≤ Σ_{s∈H} K_s² ∫W²|s|²
+                            ≤ ∫W² · Σ_{a} K_a² sup ϱ_a.
+
+Here H is a union of complete label sets a, with K_s constant on each set and ϱ_a the sum of |s|² over its basis. The first inequality uses symmetry under exchanging s and t. Only after that step can the inner sum be extended to all states. Mixed energy blocks have separate estimates.
 
 The second step takes the largest value of `ϱ = Σ|s|²` over all fields. Only the mean of `ϱ` with the weight `W²` is needed.
 
@@ -14,9 +18,10 @@ The second step takes the largest value of `ϱ = Σ|s|²` over all fields. Only 
 
 where `k` counts the links of `A` on the chain or loop. With `A` empty this is Lemma P.
 
-*Proof.* The bound of Lemma P holds point by point with `Π|χ₁(loop)|²` in place of `4^loops` and `|χ_n|²` for a closed chain. Fix all links outside `A`. The weight `W²` is a product of `exp(±2β·½Tr U_p)` over plaquettes. No plaquette contains two links of `A`, so under `W²` the links of `A` are independent, and `U_ℓ` has the density
-`∝ exp(2β·½Tr(U_ℓS_ℓ))`, `S_ℓ` a signed sum of four unit quaternions. With `S_ℓ = |S_ℓ|V_ℓ` the variable `U_ℓV_ℓ` has a class function as density, so the mean of `D^J(U_ℓ)` is `I_{2J+1}(κ)/I_1(κ)·D^J(V_ℓ)^{-1}`, `κ = 2β|S_ℓ| ≤ 8β`. The ratio increases with `κ`.
-A link of label 1 lies on exactly one loop and is passed once. `|χ₁|² = 1 + χ₂`, `|χ_n|² = 1 + Σ_J χ_{2J}`. The mean of `χ_{2J}` over the links of `A` on the loop is the trace of a product of orthogonal matrices of size `2J+1` with factors at most `r_J`, so at most `(2J+1)r_J^k`. Different loops use different links of `A`, so the mean of the product is the product of the means, and every factor is nonnegative. Integrate over the other links. ∎
+*Proof.* The bound of Lemma P holds point by point with `Π|χ₁(loop)|²` in place of `4^loops` and `|χ_n|²` for a closed chain. Fix all links outside `A`. The weight `W²` is proportional to the product of `exp(±2β·½Tr U_p)` over plaquettes. No plaquette contains two links of `A`, so conditional on the other links under `W²`, the links of `A` are independent, and `U_ℓ` has the density
+`∝ exp(2β·½Tr(U_ℓS_ℓ))`, `S_ℓ` a signed sum of four unit quaternions. With `S_ℓ = |S_ℓ|V_ℓ` the variable `U_ℓV_ℓ` has a class function as density, so the mean of `D^J(U_ℓ)` is `I_{2J+1}(κ)/I_1(κ)·D^J(V_ℓ)^{-1}`, `κ = 2β|S_ℓ| ≤ 8β`. For a zero staple the conditional law is Haar and all nontrivial means vanish. For positive κ the ratio increases with κ. Indeed, `I_{m+1}(κ)/I_m(κ)` is the mean of t on [−1,1] with density proportional to `exp(κt)(1−t²)^{m−1/2}`, by differentiating the integral for `κ^{-m}I_m(κ)`. Its derivative is the variance of t. The ratio used here is the product for m from 1 to 2J. For the reversed orientation the representation matrix is replaced by its adjoint, with the same scalar bound.
+
+A link of label 1 lies on exactly one loop and is passed once. `|χ₁|² = 1 + χ₂`, `|χ_n|² = 1 + Σ_J χ_{2J}`. The mean of `χ_{2J}` over the links of `A` on the loop is the trace of a product of orthogonal matrices of size `2J+1` with factors at most `r_J`, so at most `(2J+1)r_J^k`. Different loops use different links of `A`, so the mean of the product is the product of the means, and every factor is nonnegative. For the colour bound of Lemma D, first separate the closed chains. The remaining component has a pointwise colour bound independent of the closed chains. Multiplying by the same averaged closed-chain factors therefore bounds the whole expression as well. This permits the smaller of the pairing and colour estimates in `means.py`. Integrate over the other links. ∎
 
 **The cut weight.** Review 132 uses `W′` with labels up to 9. `W′² ≤ (1+x)^48 W²` and back, so the lemma holds for `W′` with one more factor `(1+x)^96`, `x < 10⁻⁸`.
 
