@@ -2,7 +2,7 @@
 import subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-here = Path(__file__).resolve().parent; src = (here/'check_radius.py').read_text(); want = (here/'EXPECTED-check_radius.txt').read_text()
+here = Path(__file__).resolve().parent; src = (here/'check_radius.py').read_text(); want = (here/'EXPECTED-check_radius.txt').read_text(); want72 = (here/'EXPECTED-check_radius-T72.txt').read_text()
 D = [('ceil((2*(F(250, 249)*(2*far[l]-1)+1)', 'ceil((2*(F(250, 249)*(1*far[l]-1)+1)', 'one frame mean forgotten'),
 ('D1 = 4*((AC+B2)*D+pairs*d)', 'D1 = 4*(AC*D+pairs*d)', 'double squares: one sum forgotten'),
 ('+B2*d*D+prod_/2', '+prod_*d*D+prod_/2', 'multiplier lemma: 48 for 99'),
@@ -16,21 +16,21 @@ D = [('ceil((2*(F(250, 249)*(2*far[l]-1)+1)', 'ceil((2*(F(250, 249)*(1*far[l]-1)
 ('gc = (24+mu_sharp*nc+M1*mc)*Xa*one', 'gc = 0*Xa*one', 'gradient on crossing links'),
 ('nb = {e: sum(n.get(image(e, a, s), 0) for a, s in faces)', 'nb = {e: sum(n.get(image(e, a, s), 0) for a, s in faces[:4])', 'n: half of the faces'),
 ('mb = {e: sum(m.get(image(e, a, s), 0) for a, s in faces)', 'mb = {e: sum(m.get(image(e, a, s), 0) for a, s in faces[:4])', 'm: half of the faces'),
-('F(1, 1000), F(1, 1100)', 'F(1, 1000), F(1, 1050)', 'radius 1/1050 without a larger X'),
-('F(1, 1000), F(1, 1100)', 'F(1, 850), F(1, 950)', 'X = 1/850'),
-('assert F(1, 43)+4*Xa <= d', 'assert F(1, 41)+4*Xa <= d', 'background 1/41'),
-('F(12769, 1080000)+F(8, 400), F(1, 400)', 'F(12769, 1080000)+F(1, 400), F(1, 400)', 'one window for each internal link'),
+('X=F(1, 1100)', 'X=F(1, 1050)', 'radius 1/1050 without a larger X'),
+('Xa=F(1, 1000), X=F(1, 1100)', 'Xa=F(1, 850), X=F(1, 950)', 'X = 1/850'),
+('bg=43', 'bg=41', 'background 1/41'),
+("SET['m']+8*SET['s']", "SET['m']+SET['s']", 'one window for each internal link'),
 ('A[ix[w]][ix[v]] -= 1', 'A[ix[w]][ix[v]] -= 0', 'B*B not symmetric'),
 ('lo = down(F(8521, 100000))', 'lo = down(F(98521, 100000))', 'lowest eigenvalue of B*B'),
 ('det_block = nD*nD*4*F(11, 10)', 'det_block = nD*nD*2*F(11, 10)', 'block determinant, one end'),
 ('p_i, p_c = r27*Xa/al*Ni', 'p_i, p_c = F(0)*Xa/al*Ni', 'change of the lift forgotten'),
 ('assert X+nu2*Xa*X/al <= Xa', 'assert X+nu*Xa*X/al <= Xa; nu2 = nu', 'E|P| for E|P|^2'),
 ('det_link+det_mean;', 'det_link;', 'length of the mean forgotten'),
-('KP[i][p], 1000)) for p in range(N)]', 'KP[i][p], 10**9)) for p in range(N)]', 'injectivity without the 18X')]
-def run(text):
+('ceil(18*Xa*KP[i][p])', 'ceil(Xa*KP[i][p]/10**6)', 'injectivity without the 18X')]
+def run(text, *args):
     with tempfile.TemporaryDirectory() as d:
-        f = Path(d)/'c.py'; f.write_text(text); r = subprocess.run([sys.executable, '-I', '-B', str(f)], capture_output=True, text=True); return r.returncode, r.stdout
-code, out = run(src); assert code == 0 and out == want, 'the program does not give the expected output'; print('expected output reproduced')
+        f = Path(d)/'c.py'; f.write_text(text); r = subprocess.run([sys.executable, '-I', '-B', str(f), *args], capture_output=True, text=True); return r.returncode, r.stdout
+code, out = run(src); assert code == 0 and out == want, 'the program does not give the expected output'; code, out = run(src, 'T72'); assert code == 0 and out == want72, 'setting T48'; print('both expected outputs reproduced')
 def damaged(t):
     a, b, name = t; assert src.count(a) == 1, name; code, out = run(src.replace(a, b)); return name, 'refused' if code else ('other output' if out != want else 'NOT NOTICED')
 with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool: res = list(pool.map(damaged, D))

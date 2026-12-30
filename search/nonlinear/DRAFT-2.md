@@ -1,6 +1,6 @@
 # The single step away from the background: every small field, and a radius of 1/1100 (DRAFT 2)
 
-30 December 2026, second version. **Draft, not registered. Written by an AI, read by a second AI of the same kind ([report](reader_20261230/REPORT.md)): *correct after listed repairs*, carried out here (section 8). One of them was an error: the density of Theorem 3 lacked a factor.** No human review. It replaces the statement of [DRAFT.md](DRAFT.md) (radius `1/(4·10⁹)`), whose identity it uses in better coordinates.
+30 December 2026, second version. **Draft, not registered. Written by an AI, read by a second AI of the same kind ([report](reader_20261230/REPORT.md)): *correct after listed repairs*, carried out here (section 8). One of them was an error: the density of Theorem 3 lacked a factor.** No human review. Section 9 is newer than that reading: **nobody else has read it.** It replaces the statement of [DRAFT.md](DRAFT.md) (radius `1/(4·10⁹)`), whose identity it uses in better coordinates.
 Notation of Reviews 128, 131 and [134](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-SIXTH-R134-20261230.md). `δ = 1/36`, `Δ = (101/100)δ`, coarse side even and at least four. Norms of link vectors are Euclidean; `|·|_∞` is the largest link norm.
 "Internal" links lie inside a block, "crossing" links between two blocks.
 
@@ -104,8 +104,7 @@ The gradient bound on crossing links and the bound for the change of the multipl
 | multiplier allowance `1.6861` | `X` to about 1/750 |
 | losses on internal links against `s₁` | `X` to about 1/700 |
 
-The searches with a larger allowance pass the integer check at 1/36 with 5 and 10 per cent (reference share 1/10), 20 per cent (1/20) and 25 per cent (1/50), one program each ([RESULTS](../angle_search/RESULTS.md)). Tables made for a large surplus are being searched.
-By a planning calculation in floating point, both together widen the radius by **about two**, not more; their main gain is a higher floor `s₂`. A clearly larger radius needs a better estimate of the change of slice.
+The searches with a larger allowance pass the integer check at 1/36 with 5 and 10 per cent (reference share 1/10), 20 per cent (1/20) and 25 per cent (1/50), one program each ([RESULTS](../angle_search/RESULTS.md)). Tables made for a large surplus come next (section 9). They raise the floor much and the radius by less than three. A clearly larger radius needs a better estimate of the change of slice.
 
 ## 8. The second reading, 30 December 2026
 
@@ -121,3 +120,26 @@ A separate AI agent of the same kind read this draft ([report](reader_20261230/R
 | quotients, factors and the comparison with DRAFT.md | corrected in sections 1, 4, 6 and 7 |
 
 Not checked by it: the second-order allowances of Review 131 as a whole, the second program of Review 134, VOL14-C, D3M and Review 128 beyond reading. Its searches are on coarse side two, with one run on side four.
+
+## 9. A second table: radius 1/410 at smaller angles (added after the reading)
+
+Nothing in the proof changes. Only the certificate and the settings do: `δ = 1/72`, any `|μ_f| ≤ (112/100)·μ̄♯`, `μ̄♯ = (54δ+99δΔ+24δΔ²)/(1−Λ)`, reference share 1/50, and `925/10000` to spare on every window link in place of `1/400`. The charge `m` is not used, so `s₁ = 8·925/10000`, `s₂ = 925/10000`.
+
+**Theorem 2′.** Let `U` be a constrained stationary background with fine angles at most `1/480`. For all `z ∈ Z` with `|z|_∞ ≤ 1/410` and all `w ∈ Z`
+
+    D²F(z)[w,w] ≥ (1/8)‖w_int‖² + (1/15)‖w_cr‖².
+
+With the density as in Theorem 3, `D² log 𝒥 ≤ 270‖w‖²`, and for `β ≥ 10⁵` the covariance is at most `20/β` on crossing links and `(80/9)/β` on internal links.
+
+| | Theorem 2 | Theorem 2′ |
+|---|---|---|
+| background angles | 1/43 | 1/480 |
+| radius | 1/1100 | 1/410 |
+| floor, internal and crossing | 1/100, 1/1000 | 1/8, 1/15 |
+| eight typical fluctuations fit, proved covariance | `β ≈ 1.0·10¹¹` | `β ≈ 2.2·10⁸` |
+| the same with the measured lowest curvature 0.58 | `β ≈ 1.3·10⁸` | `β ≈ 1.9·10⁷` |
+
+The target coupling `9⁷ ≈ 4.8·10⁶` is still not reached: a factor of about 45 with the proved covariance, 4 with the measured one. The rule of eight fluctuations is a yardstick, not a theorem about large fields.
+
+**Checks.** The [table](../angle_search/passed/table_s72_room1120.txt.gz) (sha256 of the text `ebe8e150…03e1`) is accepted in integers by both programs, which share no code (GitHub run 52842280109): `window133.py` through `make_window.py 72 1 10000 97` with `MU=sharp MUX=1120`, and `recon135.py` through `make_recon.py 72 1120 9250000000`. The constants: `check_radius.py T72`, replayed by `test_radius.py`.
+At 1/48 the finished table leaves 0.062 without room for the multiplier; scaling it to make room breaks it. A search with the room built in is running at 1/48 and 1/60; it would allow background angles near 1/110 and 1/170 with a similar radius.

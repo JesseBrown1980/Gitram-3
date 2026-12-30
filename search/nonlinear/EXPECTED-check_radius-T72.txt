@@ -1,0 +1,21 @@
+words 10473 longest 11 mean length 7.839507 mean square 65.691359 links 459
+shell 1 links 8 max mean occurrence 1.000000 n 7.839507
+shell 2 links 48 max mean occurrence 0.172840 n 1.374486
+shell 3 links 96 max mean occurrence 0.078190 n 0.687243
+shell 4 links 64 max mean occurrence 0.055556 n 0.574075
+crossing: m <= 0.037038 n <= 0.370371
+Lambda 0.007741 multiplier: at the background <= 0.775356  allowed by the certificate 0.868399
+contraction of the frame equation 0.105710
+|omega| <= X |w| times 21.378355
+multiplier at W <= 0.836621
+change of the multiplier <= 243.693744 X; gradient on a link <= 273.774518 X, crossing 33.313152 X
+sums of the matrices 379242338112 8283828416 2606393818696 69767930952 3007009670 1516662555752 35383842853
+losses on internal links <= 0.347591 of 0.740000
+norms 12.735560 1.548699 36.954538
+remaining floors, 10^-9: 385452161 92296676 cross 58557551 lift 200819929 24420555 length 2925243
+final test, 10^-9: 257627300 22250657 against 43345412
+D2F >= (1/8)|w internal|^2 + (1/15)|w crossing|^2 for |z| <= 1/410, background angles <= 1/480
+injectivity: contraction 0.520543
+Jacobian: block 77.67 faces 107.46 links 0.93 length of the mean 69.61 sum 255.67
+for beta >= 100000 the density is log-concave with constant at least (3/4)(1/15) beta on every link
+PASS

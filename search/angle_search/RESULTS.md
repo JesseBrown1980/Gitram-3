@@ -91,3 +91,15 @@ One integer program for each line; no second program, no reader, nothing registe
 | 1.25 | 1/50 | passes |
 
 In the first run the table writer divided by zero at share 1/10 in a diagnostic after the table was written; repaired. Runs 52754902884 and 52814173242. [DRAFT-2](../nonlinear/DRAFT-2.md) shows that none of this room is needed for a radius of 1/1100; it is needed for a larger one.
+
+## Surplus on every window link, target 1/10000 (30 December 2026)
+
+| Angle | Share | Room | Surplus passed | Programs |
+|---|---|---|---|---|
+| 1/36 | 1/50 | 1.00 | 0.0186 | first |
+| 1/48 | 1/50 | 1.00 | 0.0623 | first |
+| 1/72 | 1/50 | 1.00 | 0.0965 | first |
+| 1/72 | 1/50 | 1.12 | **0.0925** | **both** |
+| 1/48 | 1/50 | 1.08, 1.12, by scaling the table | fails | first |
+
+Runs 52814173242, 52840459532 and 52842280109. Used in section 9 of [DRAFT-2](../nonlinear/DRAFT-2.md).

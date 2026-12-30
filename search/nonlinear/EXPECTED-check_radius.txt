@@ -17,5 +17,5 @@ final test, 10^-9: 8158757 1458872 against 2269170
 D2F >= (1/100)|w internal|^2 + (1/1000)|w crossing|^2 for |z| <= 1/1100, background angles <= 1/43
 injectivity: contraction 0.349358
 Jacobian: block 94.86 faces 86.28 links 0.26 length of the mean 56.64 sum 238.02
-for beta >= 10^6 the density is log-concave with constant at least (3/4) beta/1000 on every link
+for beta >= 1000000 the density is log-concave with constant at least (3/4)(1/1000) beta on every link
 PASS

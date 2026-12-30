@@ -1,7 +1,11 @@
-"""Exact constants for DRAFT-2.md (fractions and integers only).  usage: python3 -I -B check_radius.py"""
+"""Exact constants for DRAFT-2.md (fractions and integers only).  usage: python3 -I -B check_radius.py [R134 | T72]"""
 from fractions import Fraction as F
 from itertools import product, permutations
 from math import isqrt
+import sys
+which = sys.argv[1] if len(sys.argv) > 1 else 'R134'
+SET = {'R134': dict(inv=36, room=None, m=F(12769, 1080000), s=F(1, 400), Xa=F(1, 1000), X=F(1, 1100), bg=43, ci=F(1, 100), cc=F(1, 1000), KJ=239, b0=10**6, ki=F(9, 10)),
+       'T72': dict(inv=72, room=F(112, 100), m=F(0), s=F(925, 10000), Xa=F(1, 340), X=F(1, 410), bg=480, ci=F(1, 8), cc=F(1, 15), KJ=270, b0=10**5, ki=F(9, 10))}[which]
 AX = range(4)
 def show(x, k=6):
     """a fraction as a decimal, rounded up in the last place, with integers only"""
@@ -65,8 +69,9 @@ for w, p in words:
 assert half == F(1057, 54)
 
 # --- constants at the angle d = 1/36
-d = F(1, 36); D = F(101, 100)*d; e_ = half*D*D; x_ = 1-e_; q_ = 2*e_/(2*x_-e_); Lam = 2*e_+(1-x_+e_)*q_+q_*q_/2
-mu_old = (54*d+72*d*d)/(1-F(7225, 72)*d*d); lemma = single*d+B2*d*D+prod_/2*d*D*D; mu_sharp = lemma/(1-Lam)
+d = F(1, SET['inv']); D = F(101, 100)*d; e_ = half*D*D; x_ = 1-e_; q_ = 2*e_/(2*x_-e_); Lam = 2*e_+(1-x_+e_)*q_+q_*q_/2
+lemma = single*d+B2*d*D+prod_/2*d*D*D; mu_sharp = lemma/(1-Lam)
+mu_old = (54*d+72*d*d)/(1-F(7225, 72)*d*d) if SET['room'] is None else mu_sharp*SET['room']
 D1 = 4*((AC+B2)*D+pairs*d)                                                   # change of the 54 squares with two crossing links, per X
 print('Lambda', show(Lam), 'multiplier: at the background <=', show(mu_sharp), ' allowed by the certificate', show(mu_old))
 
@@ -117,10 +122,10 @@ gram = lambda M: [[ceil(F(sum(a*b for a, b in zip(r, s)), U)) for s in M] for r 
 print('|omega| <= X |w| times', show(up(perron(gram(Om)))))
 
 # --- the final form for |a| <= Xa = 1/1000
-Xa, X = F(1, 1000), F(1, 1100); s_i, s_c = F(12769, 1080000)+F(8, 400), F(1, 400)
+Xa, X = SET['Xa'], SET['X']; s_i, s_c = SET['m']+8*SET['s'], SET['s']
 al = 1-Lam-nu*Xa; assert al > 0
 assert X+nu2*Xa*X/al <= Xa                                             # the lift keeps |a| <= Xa
-assert F(1, 43)+4*Xa <= d                                              # angles stay below 1/36
+assert F(1, SET['bg'])+4*Xa <= d                                       # angles stay below d
 muW = (lemma+D1*Xa)/al; assert muW <= mu_old; print('multiplier at W <=', show(muW))
 M1 = (4*single+D1+mu_sharp*nu)/al; one = 1+Xa*Xa
 ga = [(24+mu_sharp*nb[l]+M1*mb[l])*Xa*one for l in L]; gc = (24+mu_sharp*nc+M1*mc)*Xa*one
@@ -142,21 +147,21 @@ NB = [[n.get(image(e, a, s), F(0)) for e in L] for a, s in faces]; Ni = up(2*per
 print('norms', show(Ni), show(Nc), show(Oj))
 r27, r2 = up(F(27)), up(F(2)); p_i, p_c = r27*Xa/al*Ni, r27*Xa/al*Nc
 q_i = s_i*(1-2*Xa*Xa)-lam-6*gc*Xa*Xa*Oj*Oj; q_c = s_c*(1-2*Xa*Xa)-F(7, 10)*Xa*gc; cross = (2*s_c+2*gc)*r2*Xa*Oj
-c_i, c_c = F(1, 100), F(1, 1000); k = c_c/(1-p_c)**2
+c_i, c_c = SET['ci'], SET['cc']; k = c_c/(1-p_c)**2
 aa, bb, off = q_i-c_i-k*p_i*p_i, q_c-k, cross/2+k*p_i
 print('remaining floors, 10^-9:', *(t.numerator*U//t.denominator for t in (q_i, q_c)), 'cross', ceil(cross*U), 'lift', ceil(p_i*U), ceil(p_c*U), 'length', ceil((X+nu2*Xa*X/al)*U)); print('final test, 10^-9:', *(t.numerator*U//t.denominator for t in (aa, bb)), 'against', ceil(off*U)); assert aa > 0 and bb > 0 and aa*bb >= off*off
-print('D2F >= (1/100)|w internal|^2 + (1/1000)|w crossing|^2 for |z| <= 1/1100, background angles <= 1/43')
+print('D2F >= (%s)|w internal|^2 + (%s)|w crossing|^2 for |z| <= %s, background angles <= 1/%d' % (c_i, c_c, X, SET['bg']))
 
 # --- the measure: second derivative of the logarithm of the Jacobian
 lo = down(F(8521, 100000)); nK = 1/lo                                  # |K| = 1/sqrt(lowest eigenvalue of B*B), Reading of 28 December
-KP = [[sum(absK[i][l] for l in range(216) if p in ends[l]) for p in range(N)] for i in range(N)]; inj = perron([[KE[i][p]+ceil(F(18*KP[i][p], 1000)) for p in range(N)] for i in range(N)])
+KP = [[sum(absK[i][l] for l in range(216) if p in ends[l]) for p in range(N)] for i in range(N)]; inj = perron([[KE[i][p]+ceil(18*Xa*KP[i][p]) for p in range(N)] for i in range(N)])
 print('injectivity: contraction', show(inj)); assert inj < 1
 nKE, nKP = up(perron(gram(KE))), up(perron(gram(KP))); assert nKE+nKP*Xa*F(11, 10) < 1     # operator norms, the matrices are not symmetric
 nD = nK/(1-nKE-nKP*Xa*F(11, 10)); nmax = max(nb.values())
 ap2 = (1+up(p_i*p_i+p_c*p_c))**2                                    # |a'|^2 <= ap2 |w|^2
 det_block = nD*nD*4*F(11, 10)+nD*2*r2*F(4, 6)*F(11, 10); det_face = 3*nmax*((1+1/al)/al+1/al**2)*ap2; det_link = 27*Xa*nmax/al*ap2
 rV = 1-2*e_; det_mean = 3*(1+1/al)*nmax*ap2/rV                          # the averages are V/|V|, so each face carries |V|^3
-KJ = det_block+det_face+det_link+det_mean; print('Jacobian: block', show(det_block, 2), 'faces', show(det_face, 2), 'links', show(det_link, 2), 'length of the mean', show(det_mean, 2), 'sum', show(KJ, 2)); assert KJ <= 239
-b0 = 10**6; assert b0*c_c-KJ >= b0*F(3, 4)*c_c and b0*c_i-KJ >= b0*F(9, 10)*c_i
-print('for beta >= 10^6 the density is log-concave with constant at least (3/4) beta/1000 on every link')
+KJ = det_block+det_face+det_link+det_mean; print('Jacobian: block', show(det_block, 2), 'faces', show(det_face, 2), 'links', show(det_link, 2), 'length of the mean', show(det_mean, 2), 'sum', show(KJ, 2)); assert KJ <= SET['KJ']
+b0 = SET['b0']; assert b0*c_c-KJ >= b0*F(3, 4)*c_c and b0*c_i-KJ >= b0*SET['ki']*c_i
+print('for beta >= %d the density is log-concave with constant at least (3/4)(%s) beta on every link' % (b0, c_c))
 print('PASS')
