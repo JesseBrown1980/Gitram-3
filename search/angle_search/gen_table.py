@@ -56,7 +56,7 @@ def low(m): a=np.zeros((n,n)); [a[i].__setitem__(slice(0,i+1),np.array(r[:i+1],f
 def sy(m): a=low(m); return a+a.T-np.diag(np.diag(a))
 def an(m): a=low(m); return a-a.T
 if __name__=="__main__":
-    b=pickle.load(open(sys.argv[1],'rb')); dst=sys.argv[2]; sur=None if len(sys.argv)<4 else max(0,int((b['margin']-float(sys.argv[3][5:]))*w.UNIT)) if sys.argv[3].startswith('auto-') else int(sys.argv[3]); build(b,dst,surplus=sur); import os; print("table bytes",os.path.getsize(dst)); t0=time.time(); tab=w.read_table(dst); m=w.Model(tab); print("model built",round(time.time()-t0,1)); import model_b as M; M.RHO=float(os.environ.get('RHO',.1))
+    b=pickle.load(open(sys.argv[1],'rb')); dst=sys.argv[2]; t_=float(os.environ.get('SCALE','1')); b['SM']=b['SM']*t_; b['SP']=b['SP']*t_; sur=None if len(sys.argv)<4 else max(0,int((b['margin']-float(sys.argv[3][5:]))*w.UNIT)) if sys.argv[3].startswith('auto-') else int(sys.argv[3]); build(b,dst,surplus=sur); import os; print("table bytes",os.path.getsize(dst)); t0=time.time(); tab=w.read_table(dst); m=w.Model(tab); print("model built",round(time.time()-t0,1)); import model_b as M; M.RHO=float(os.environ.get('RHO',.1))
     ch=M.Charges(b['inv'],b['rr']); U_=w.UNIT
     for k in (0,9,14):
         r,_,st=m.orbits[k]; a=an(m.plaquette(r))/U_; u=M.U[k]; B_=M.EU[k]@np.vstack([b['Y'],M.Qt(b['Q'])]); B_[:,u]+=(ch.f*sum(b['x'][c]*M.CSU[k][c] for c in range(M.ns))+b['x'][M.kr[k]]*M.JU[k])/2; A=np.zeros((n,n)); A[u]=B_; A=A-A.T; print("class",k,"form agrees to",abs(a-A).max(),"of",abs(A).max(),end=' ')

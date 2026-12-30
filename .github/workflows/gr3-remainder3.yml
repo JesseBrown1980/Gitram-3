@@ -1,0 +1,38 @@
+name: Nonlinear remainder 3 (the table at 1/72 with room for the multiplier)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [.github/workflows/gr3-remainder3.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  table:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: s72_room1050, mux: 1050, scale: '1.05', sur: 8500000000}
+          - {name: s72_room1080, mux: 1080, scale: '1.08', sur: 8000000000}
+          - {name: s72_room1120, mux: 1120, scale: '1.12', sur: 7500000000}
+          - {name: s72_room1080_low, mux: 1080, scale: '1.08', sur: 5000000000}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4, MU: sharp, MUX: '${{ matrix.mux }}', SCALE: '${{ matrix.scale }}', WIN: window_here, RHO: '0.0001', FLOORM: '4e-4'}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz && python make_window.py 72 1 10000 97 window_here.py
+      - uses: actions/download-artifact@v4
+        with: {name: table-s72_020, path: search/angle_search/old, run-id: 52814173242, github-token: '${{ github.token }}'}
+      - name: Write the table (floating point, untrusted)
+        run: python gen_table.py old/pB.pkl table.txt ${{ matrix.sur }}
+      - name: Print the table
+        run: |
+          sha256sum table.txt
+          gzip -9 -c table.txt | base64 -w 4000 | sed 's/^/TABLE64 /'
+      - name: Check it in integers, without packages
+        run: python -I -B window_here.py table.txt
