@@ -19,7 +19,7 @@ so the equation for `y_f ∈ R³` involves only the links of the two blocks of `
 
 So `F` is strictly convex on `Ω`, `z = 0` is its only stationary point there, and for every `β > 0` the measure `∝ exp(−βF)dz` on `Ω` has covariance at most `(4000/β)·diag(1/64, 1)` (Brascamp–Lieb). `ε` does not depend on the volume.
 
-**What it is not.** The radius is far too small to be of use: typical fluctuations fit into `Ω` only for `β` beyond about `10²²`. It shows that the remainder is controlled uniformly in the volume. It does not contain the gauge-fixing and chart determinants, large fields, or a second step.
+**What it is not.** The radius is far too small to be of use: typical fluctuations fit into `Ω` only for `β` beyond about `10²²`. (One fluctuation; eight need about `4·10²⁴`.) It shows that the remainder is controlled uniformly in the volume. It does not contain the gauge-fixing and chart determinants, large fields, or a second step.
 
 ## 3. The identity
 

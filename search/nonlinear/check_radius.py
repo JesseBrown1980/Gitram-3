@@ -50,10 +50,24 @@ mc = max(m[e] for e in m if crossing(e)); nc = max(n[e] for e in n if crossing(e
 assert sum(mb.values())+sum(m[e] for e in m if crossing(e))*4 == 4*nu   # every letter of the four outgoing faces is counted once per block
 
 
+# --- counts used in the text (deviations of links in the window with midpoint 3/2)
+mid = (F(3, 2), F(0), F(0), F(0)); dev = lambda x, a: F(sum(abs(x[j]-mid[j]) for j in AX if j != a), 2)
+T3 = list(product((-1, 0, 1), repeat=3)); sq = [(t, j) for t in T3 for j in (1, 2, 3) if t[j-1] < 1]; near = lambda t: (1,)+t; assert len(sq) == 54
+B2 = sum(dev(near(t), j)+dev((2,)+t, j) for t, j in sq); AC = sum(dev(near(t), 0)+dev(move(near(t), j), 0) for t, j in sq); prod_ = sum(dev(near(t), 0)*dev(move(near(t), j), 0) for t, j in sq)
+single = sum(1 for t in T3 for j in (1, 2, 3) for k_ in (-1, 1) if abs(t[j-1]+k_) > 1); pairs = len(sq); assert (B2, AC, prod_, single, pairs) == (99, 99, 48, 54, 54)
+half = 0
+for w, p in words:
+    t = 0
+    for e, _ in p:
+        if crossing(e): t += dev(*e)/2; break
+        t += dev(*e)
+    half += w*t*t
+assert half == F(1057, 54)
+
 # --- constants at the angle d = 1/36
-d = F(1, 36); D = F(101, 100)*d; e_ = F(1057, 54)*D*D; x_ = 1-e_; q_ = 2*e_/(2*x_-e_); Lam = 2*e_+(1-x_+e_)*q_+q_*q_/2
-mu_old = (54*d+72*d*d)/(1-F(7225, 72)*d*d); lemma = 54*d+99*d*D+24*d*D*D; mu_sharp = lemma/(1-Lam)
-D1 = 4*(198*D+54*d)                                                   # change of the 54 squares with two crossing links, per X
+d = F(1, 36); D = F(101, 100)*d; e_ = half*D*D; x_ = 1-e_; q_ = 2*e_/(2*x_-e_); Lam = 2*e_+(1-x_+e_)*q_+q_*q_/2
+mu_old = (54*d+72*d*d)/(1-F(7225, 72)*d*d); lemma = single*d+B2*d*D+prod_/2*d*D*D; mu_sharp = lemma/(1-Lam)
+D1 = 4*((AC+B2)*D+pairs*d)                                                   # change of the 54 squares with two crossing links, per X
 print('Lambda', show(Lam), 'multiplier: at the background <=', show(mu_sharp), ' allowed by the certificate', show(mu_old))
 
 # the grounded block: K = (B*B)^-1 B*, exactly
@@ -102,27 +116,13 @@ for i in range(N):
 gram = lambda M: [[ceil(F(sum(a*b for a, b in zip(r, s)), U)) for s in M] for r in M]
 print('|omega| <= X |w| times', show(up(perron(gram(Om)))))
 
-# --- counts used in the text (deviations of links in the window with midpoint 3/2)
-mid = (F(3, 2), F(0), F(0), F(0)); dev = lambda x, a: F(sum(abs(x[j]-mid[j]) for j in AX if j != a), 2)
-T3 = list(product((-1, 0, 1), repeat=3)); sq = [(t, j) for t in T3 for j in (1, 2, 3) if t[j-1] < 1]; near = lambda t: (1,)+t; assert len(sq) == 54
-B2 = sum(dev(near(t), j)+dev((2,)+t, j) for t, j in sq); AC = sum(dev(near(t), 0)+dev(move(near(t), j), 0) for t, j in sq); prod_ = sum(dev(near(t), 0)*dev(move(near(t), j), 0) for t, j in sq)
-assert (B2, AC, prod_) == (99, 99, 48)
-half = 0
-for w, p in words:
-    t = 0
-    for e, _ in p:
-        if crossing(e): t += dev(*e)/2; break
-        t += dev(*e)
-    half += w*t*t
-assert half == F(1057, 54)
-
 # --- the final form for |a| <= Xa = 1/1000
 Xa, X = F(1, 1000), F(1, 1100); s_i, s_c = F(12769, 1080000)+F(8, 400), F(1, 400)
 al = 1-Lam-nu*Xa; assert al > 0
 assert X+nu2*Xa*X/al <= Xa                                             # the lift keeps |a| <= Xa
 assert F(1, 43)+4*Xa <= d                                              # angles stay below 1/36
 muW = (lemma+D1*Xa)/al; assert muW <= mu_old; print('multiplier at W <=', show(muW))
-M1 = (216+D1+mu_sharp*nu)/al; one = 1+Xa*Xa
+M1 = (4*single+D1+mu_sharp*nu)/al; one = 1+Xa*Xa
 ga = [(24+mu_sharp*nb[l]+M1*mb[l])*Xa*one for l in L]; gc = (24+mu_sharp*nc+M1*mc)*Xa*one
 print('change of the multiplier <=', show(M1), 'X; gradient on a link <=', show(max(ga)/Xa), 'X, crossing', show(gc/Xa), 'X')
 PO = [[sum(Om[p][k] for p in ends[l]) for k in range(216)] for l in range(216)]            # |w_x|+|w_y| <= Xa PO |w|, over U
@@ -136,7 +136,7 @@ for l in range(216):
             f = r[i]; row = quad[i]
             for k in range(216): row[k] += f*q[k]
 M = [[(E[i][k]+E[k][i]+1)//2+quad[i][k]//U**2+1+(ceil(F(7, 10)*Xa*ga[i]*U) if i == k else 0) for k in range(216)] for i in range(216)]
-lam = perron(M, 40); print('losses on internal links <=', show(lam), 'of', show(s_i))
+lam = perron(M, 40); print('sums of the matrices', sum(map(sum, absK)), sum(map(sum, KE)), sum(map(sum, Om)), sum(map(sum, E)), sum(map(sum, quad))//U**2, sum(C), ceil(sum(ga)*U)); print('losses on internal links <=', show(lam), 'of', show(s_i))
 j_v = [shell(v) for v in sites]; Oj = up(perron([[ceil(F(sum(a*b for a, b in zip(Om[i], Om[k]))*ceil(up(F(j_v[i]*j_v[k]))*U), U*U)) for k in range(N)] for i in range(N)]))
 NB = [[n.get(image(e, a, s), F(0)) for e in L] for a, s in faces]; Ni = up(2*perron([[ceil(sum(x*y for x, y in zip(r, t))*U) for t in NB] for r in NB])); Nc = up(sum(n[e]**2 for e in n if crossing(e)))
 print('norms', show(Ni), show(Nc), show(Oj))
@@ -144,18 +144,19 @@ r27, r2 = up(F(27)), up(F(2)); p_i, p_c = r27*Xa/al*Ni, r27*Xa/al*Nc
 q_i = s_i*(1-2*Xa*Xa)-lam-6*gc*Xa*Xa*Oj*Oj; q_c = s_c*(1-2*Xa*Xa)-F(7, 10)*Xa*gc; cross = (2*s_c+2*gc)*r2*Xa*Oj
 c_i, c_c = F(1, 100), F(1, 1000); k = c_c/(1-p_c)**2
 aa, bb, off = q_i-c_i-k*p_i*p_i, q_c-k, cross/2+k*p_i
-print('final test', show(aa), show(bb), show(off)); assert aa > 0 and bb > 0 and aa*bb >= off*off
+print('remaining floors, 10^-9:', *(t.numerator*U//t.denominator for t in (q_i, q_c)), 'cross', ceil(cross*U), 'lift', ceil(p_i*U), ceil(p_c*U), 'length', ceil((X+nu2*Xa*X/al)*U)); print('final test, 10^-9:', *(t.numerator*U//t.denominator for t in (aa, bb)), 'against', ceil(off*U)); assert aa > 0 and bb > 0 and aa*bb >= off*off
 print('D2F >= (1/100)|w internal|^2 + (1/1000)|w crossing|^2 for |z| <= 1/1100, background angles <= 1/43')
 
 # --- the measure: second derivative of the logarithm of the Jacobian
 lo = down(F(8521, 100000)); nK = 1/lo                                  # |K| = 1/sqrt(lowest eigenvalue of B*B), Reading of 28 December
-KP = [[sum(absK[i][l] for l in range(216) if p in ends[l]) for p in range(N)] for i in range(N)]; kp = perron(KP); inj = rad+kp*F(18, 1000)
+KP = [[sum(absK[i][l] for l in range(216) if p in ends[l]) for p in range(N)] for i in range(N)]; inj = perron([[KE[i][p]+ceil(F(18*KP[i][p], 1000)) for p in range(N)] for i in range(N)])
 print('injectivity: contraction', show(inj)); assert inj < 1
 nKE, nKP = up(perron(gram(KE))), up(perron(gram(KP))); assert nKE+nKP*Xa*F(11, 10) < 1     # operator norms, the matrices are not symmetric
 nD = nK/(1-nKE-nKP*Xa*F(11, 10)); nmax = max(nb.values())
 ap2 = (1+up(p_i*p_i+p_c*p_c))**2                                    # |a'|^2 <= ap2 |w|^2
 det_block = nD*nD*4*F(11, 10)+nD*2*r2*F(4, 6)*F(11, 10); det_face = 3*nmax*((1+1/al)/al+1/al**2)*ap2; det_link = 27*Xa*nmax/al*ap2
-KJ = det_block+det_face+det_link; print('Jacobian: block', show(det_block, 2), 'faces', show(det_face, 2), 'links', show(det_link, 2), 'sum', show(KJ, 2)); assert KJ <= 200
+rV = 1-2*e_; det_mean = 3*(1+1/al)*nmax*ap2/rV                          # the averages are V/|V|, so each face carries |V|^3
+KJ = det_block+det_face+det_link+det_mean; print('Jacobian: block', show(det_block, 2), 'faces', show(det_face, 2), 'links', show(det_link, 2), 'length of the mean', show(det_mean, 2), 'sum', show(KJ, 2)); assert KJ <= 239
 b0 = 10**6; assert b0*c_c-KJ >= b0*F(3, 4)*c_c and b0*c_i-KJ >= b0*F(9, 10)*c_i
 print('for beta >= 10^6 the density is log-concave with constant at least (3/4) beta/1000 on every link')
 print('PASS')
