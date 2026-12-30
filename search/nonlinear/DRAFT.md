@@ -50,10 +50,12 @@ The sum is below `16000`. So `|D²F(z)[w,w] − D²F(0)[w,w]| ≤ 16000·14ε·4
 
 All numbers are checked in exact fractions by `check_constants.py`. It has not been tested against real fields.
 
-## 5. How to make the radius useful
+## 5. How to make the radius useful (plan, not proved)
 
-The loss comes from three crude steps: the floor `1/200` of `H_ref` (sampled value about 1/2), the triangle inequality for `∂μ` and `∂a'`, and comparing with `‖w‖₈` in place of the curl. Identity (1) shows a better way:
+The loss comes from the floor `1/200` of `H_ref` (sampled value about 1/2), the triangle inequality for `∂μ` and `∂a'`, and comparing with `‖w‖₈` in place of the curl. Identity (1) shows a better way:
 
-1. At `a(z)` the form is again a Wilson form minus multipliers. The integer certificate of Review 134 bounds exactly this form, for any field with small angles, if the bound of the multiplier is enlarged by `|∂μ|·X` and the change of slice is charged for the missing stationarity.
-2. So run the window certificate with these two extra charges and look for the largest `X` that still passes. A rough estimate from the margins is `X` near `10⁻⁵` to `10⁻⁴`, that is, 10⁴ to 10⁵ times better than here. **Not computed yet.**
-3. Then the determinants: the gauge-fixing and chart Jacobians are products of local factors without a `β`. Their second derivatives have to be bounded once.
+1. At `W = U exp a(z)` the form is again a Wilson form minus multipliers. The window inequality of Review 131, formula (1) there, is algebraic: it needs plaquette angles at most `1/36` at `W` and a bound of `|μ_f|`, **not** stationarity.
+2. Stationarity enters only when the slice is changed. So build the chart on the slice of Review 131 (`B*b = 0`, also block-local) and not on the Coulomb slice. Then no change of slice is needed at `W`, up to terms of second order in `X`.
+3. What remains to be charged: the multiplier grows by `|∂μ|X`, with `|∂μ|` near 250 after the counting of Review 129 (54 squares at the rim of a face, each with a curl of at most `4X`), and the background has to start at an angle `1/36 − 4X`.
+4. The tables at 1/36 have room for about 0.1 more in the bound of the multiplier. That suggests `X` near `5·10⁻⁴`. This is an estimate from floating-point margins; no table has been computed for it.
+5. Then the determinants: the gauge-fixing and chart Jacobians are products of local factors without a `β`. Their second derivatives have to be bounded once.
