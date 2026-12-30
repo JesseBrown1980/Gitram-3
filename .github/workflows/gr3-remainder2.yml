@@ -1,0 +1,70 @@
+name: Nonlinear remainder 2 (tables of run 1 written again; surplus on every link)
+on:
+  push:
+    branches: [gr3-angle-search-20261229]
+    paths: [.github/workflows/gr3-remainder2.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  table:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: m1050_100, mux: 1050}
+          - {name: m1100_100, mux: 1100}
+          - {name: m1200_050, mux: 1200}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4, MU: sharp, MUX: '${{ matrix.mux }}', WIN: window_here, RHO: '0.0001', FLOORM: '4e-4'}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz && python make_window.py 36 1 10000 97 window_here.py
+      - uses: actions/download-artifact@v4
+        with: {name: 'table-${{ matrix.name }}', path: search/angle_search/old, run-id: 52754902884, github-token: '${{ github.token }}'}
+      - name: Write the table (floating point, untrusted)
+        run: python gen_table.py old/pB.pkl table.txt 0
+      - name: Check it in integers, without packages
+        run: sha256sum table.txt && python -I -B window_here.py table.txt
+  surplus:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: s36_020, inv: 36, r: 0.02, k: 97}
+          - {name: s36_005, inv: 36, r: 0.005, k: 97}
+          - {name: s36_060, inv: 36, r: 0.06, k: 97}
+          - {name: s48_020, inv: 48, r: 0.02, k: 97}
+          - {name: s72_020, inv: 72, r: 0.02, k: 97}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env: {OPENBLAS_NUM_THREADS: 4, OMP_NUM_THREADS: 4, MU: sharp, WIN: window_here, RHO: '0.0001', FLOORM: '4e-4'}
+    defaults: {run: {working-directory: search/angle_search}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy && gunzip -k *.gz && python make_window.py ${{ matrix.inv }} 1 10000 ${{ matrix.k }} window_here.py
+      - name: Search (floating point)
+        run: python model_b.py ${{ matrix.inv }} ${{ matrix.r }} a36_12.pkl 520 out.pkl 0.6 0.0001
+      - name: Settle and average the parameters (floating point)
+        run: python polish.py ${{ matrix.inv }} ${{ matrix.r }} 0.0001 out.pkl pA.pkl 440 220
+      - name: Combine the splittings with the best weights (floating point)
+        run: python stageC.py pA.pkl ${{ matrix.inv }} ${{ matrix.r }} pB.pkl 0.0001 120 0.1 10
+      - name: Write the table (floating point, untrusted)
+        run: python gen_table.py pB.pkl table.txt auto-0.0016
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'table-${{ matrix.name }}', path: search/angle_search/*.pkl, if-no-files-found: warn}
+      - name: Print the table
+        run: |
+          sha256sum table.txt
+          gzip -9 -c table.txt | base64 -w 4000 | sed 's/^/TABLE64 /'
+      - name: Check it in integers, without packages
+        run: python -I -B window_here.py table.txt
