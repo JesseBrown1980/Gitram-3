@@ -1,5 +1,7 @@
 # The nonlinear remainder of the single step: a first estimate (DRAFT)
 
+> 30 December 2026, later: [DRAFT-2.md](DRAFT-2.md) replaces the radius `1/(4·10⁹)` below by `1/1100`. This file is kept as the first version.
+
 30 December 2026. **Draft. Written by an AI, read by nobody else yet, not registered.** The owner put the nonlinear remainder next, after the milestone of [Review 134](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/359). Notation of Reviews 128 and 131.
 
 ## 1. What is needed

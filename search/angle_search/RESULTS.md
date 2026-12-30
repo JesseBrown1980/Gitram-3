@@ -76,3 +76,18 @@ The table with share 1/8 (margin 0.0057), checked by both programs, is the candi
 ## Update, 30 December, 10:00: registered for review
 
 1/36 with floor 1/10 (now with the return constant 113/100), 1/34 and 1/33 were read by a second AI agent, repaired and put into the main repository as pull request 359. The owner took 1/36 with floor 1/10 as the working milestone. Work on the nonlinear remainder starts in `../nonlinear/`.
+
+## Room in the multiplier bound at 1/36 (30 December 2026)
+
+One integer program for each line; no second program, no reader, nothing registered. `Room`: factor on the sharper multiplier bound. `Share`: the floor on the slice of Review 131, with no return to the Coulomb slice.
+
+| Room | Share | Integer check |
+|---|---|---|
+| 1.05 | 1/10 | passes |
+| 1.10 | 1/10 | passes |
+| 1.15 | 1/10 | margin of the search 0.0003, too small for a table |
+| 1.20 | 1/10 | the search found nothing |
+| 1.20 | 1/20 | passes (the first table had too small a rounding allowance for the multiplier) |
+| 1.25 | 1/50 | passes |
+
+In the first run the table writer divided by zero at share 1/10 in a diagnostic after the table was written; repaired. Runs 52754902884 and 52814173242. [DRAFT-2](../nonlinear/DRAFT-2.md) shows that none of this room is needed for a radius of 1/1100; it is needed for a larger one.
