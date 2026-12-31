@@ -1,6 +1,6 @@
 # Draft 3: a convex set that holds eight standard deviations at the target coupling 9⁷ (31 December 2026)
 
-**Draft. Not read by anybody yet. Not registered.** Written by an AI (Claude). No human review, no external review.
+**Draft, not registered.** Written by an AI (Claude). Read on 31 December 2026 by a second AI agent of the same kind ([report](reader_20261231b/REPORT.md)): correct after small repairs, no false estimate. **The repaired version, with better constants, is prepared for the main repository as Review 140; this text is kept as it was read.** No human review, no external review.
 It continues [DRAFT-2](DRAFT-2.md) and Reviews 137 and 139 of the main repository; notation as there. `YM4-27S`, `YM4-27` and the continuum stay OPEN whatever this draft says.
 
 ## 0. The idea in four sentences
