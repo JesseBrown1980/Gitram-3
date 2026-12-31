@@ -143,4 +143,6 @@ Side 6, that is coarse side two, with the lattice code of the reader of 31 Decem
 | a crossing link, an internal link | 0.277, 0.094 | 2.563, 0.242 |
 | a square at a corner, at a face, inside | 0.480, 0.493, 0.499 | 2.351, 1.868, 1.849 |
 
+At a random point of the set (squares at the full 1/177, links up to 1/397) and at a smooth one (links at the full 1/170, squares up to 1/311) the numbers are the same to two digits. These points were not pushed towards the worst case.
+
 So the proved constants are 3 to 9 times too large; there is much room below `9⁷` for a better certificate.
