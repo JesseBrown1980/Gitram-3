@@ -322,6 +322,37 @@ GRAD = [(6 * (MOVE_FACE + dB * X) + MU_U * n * X + DMU * m) * ONE for m, n in zi
 GRAD_CR = (6 * (MOVE_CORNER + dB * X) + MU_U * NC * X + DMU * MC) * ONE
 print("multiplier <=", dec(MU_W), "; its change <=", dec(DMU), "; gradient <=", dec(max(GRAD, key=lambda t: t.up())), "inside,", dec(GRAD_CR), "on crossing links")
 
+# ---------------------------------------------------------------- conditions that the note of Review 137 states without a program, at this cap
+def conditions():
+    """(name, left side, right side): left <= right in exact numbers; series are cut with an upper bound of the rest"""
+    x2 = X * X
+    series = X                                                        # |R| <= c |a| |a'|^2, c = sum over k >= 2 of (k-1) 2^k X^(k-2) / (k+1)!; the rest is below X
+    fact, power = 6, Q(4)
+    for k in range(2, 14):
+        series = series + ((k - 1) * power).over(fact)
+        power = power * 2 * X
+        fact = fact * (k + 2)
+    u = 4 * X
+    turn = 2 * u * (1 + (u * u).over(6) * (1 + u * u))                # the angle of a gauge transformation from its chord 4X
+    longest = X + Q(81, 10) * X                                       # |a(s)| along the path of a gauge transformation: ends at most X, length at most 16.2 X
+
+    def inverse2(t):
+        """square of |J^-1(+-a) - 1| for |a| = t: t^2 + (1 - t cot t)^2, 1 - t cot t <= (t^2/3)(1 + t^2/5)"""
+        c = (t * t).over(3) * (1 + (t * t).over(5))
+        return t * t + c * c
+    first = 2 * (Q(1, 3) * 2 * X + Q(8, 45) * X * x2)
+    q_ = Q(250, 249) * d * Q(3, 2)
+    return [("|R| 7/10", series, Q(7, 10)), ("1/J", Q(1).over(1 - x2.over(6)), 1 + x2), ("J", x2.over(3), 2 * x2), ("frame of a link", Q(3998, 1000), 4 - q_ * q_),
+            ("mean over a block", Q(67, 12) * d * d, 1 - Q(249, 250) * Q(249, 250)), ("turn 81/10", turn, Q(81, 10) * X), ("frame along the path", inverse2(longest), Q(101, 100) * Q(101, 100) * longest * longest),
+            ("frame 11/10", inverse2(X), Q(121, 100) * x2), ("block, first derivative", (1 + first) * (1 + first), Q(11, 10)), ("block, second derivative", 1 + Q(6, 5) * x2, Q(11, 10)),
+            ("gradient of log det J", Q(2, 3) * (1 + x2), Q(1))]
+
+
+LIST = conditions()
+for name, left, right in LIST:
+    need(left <= right, "condition: " + name)
+print("conditions of the text", len(LIST), "hold")
+
 # ---------------------------------------------------------------- losses
 SUM2 = [[sum(OMEGA[p][k] for p in ends) for k in range(216)] for ends in ENDS]                          # |omega_x| + |omega_y|, per X
 SHIFT = [[(FRAME[l] * SUM2[l][k]).up(1) for k in range(216)] for l in range(216)]

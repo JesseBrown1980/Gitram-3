@@ -132,4 +132,15 @@ The room is about half a per cent. It is small because the table was made for an
 4. The use of `1/B` instead of `δ` for `Λ`, `Δ`, `μ(U)`, and of `δ` for `C_ℓ`, `Ω` and the frame errors at `W`.
 5. Section 6, step 3: the factors 3, 1, 1, 3, also when a link is run through backwards.
 6. Section 7: constant speed of the path, and both ends in `Ω`.
-7. The first program only: there is no second program for these constants yet, and no test with damaged copies.
+7. The first program only: there is no second program for these constants yet. `set/damage_set.py` tries 21 damaged copies; all are noticed, by comparison with the stored output.
+
+## 10. A test in floating point (not evidence)
+
+Side 6, that is coarse side two, with the lattice code of the reader of 31 December; background with largest angle 1/480.05, `z = 0`. Largest `eᵀ(D²F)⁻¹e` found for the functionals of (b), against the proved constants:
+
+| | true, `z = 0` | proved |
+|---|---|---|
+| a crossing link, an internal link | 0.277, 0.094 | 2.563, 0.242 |
+| a square at a corner, at a face, inside | 0.480, 0.493, 0.499 | 2.351, 1.868, 1.849 |
+
+So the proved constants are 3 to 9 times too large; there is much room below `9⁷` for a better certificate.

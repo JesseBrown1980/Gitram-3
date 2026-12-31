@@ -9,6 +9,7 @@ multiplier of the background <= 0.112954 ; covered by the certificate 0.868398 ;
 frame equation contracts by 0.105710 ; |omega| <= X |w| times 21.378352
 lift <= 0.007086 ; angles <= 0.007847 0.012648 of 0.013888 ; alpha >= 0.944276
 multiplier <= 0.739469 ; its change <= 0.630303 ; gradient <= 0.671631 inside, 0.087476 on crossing links
+conditions of the text 11 hold
 injective: contraction 0.387804 ; D^2 log J <= 373.90
 losses inside a block <= 0.160990 and 0.068998 of 0.480000 ; test 0.116780 0.020979 against 0.047767
 one component on a link: internal <= 0.241700 crossing <= 2.562135
