@@ -1,0 +1,18 @@
+words 10473 longest 11 E|P| 635/81 E|P|^2 5321/81 links 459
+shell 1 links 8 occurrences <= 1.000000 weighted <= 7.839507
+shell 2 links 48 occurrences <= 0.172840 weighted <= 1.374486
+shell 3 links 96 occurrences <= 0.078190 weighted <= 0.687243
+shell 4 links 64 occurrences <= 0.055556 weighted <= 0.574075
+crossing link occurrences 0.037038 weighted <= 0.370371
+squares with one crossing link 54 with two 54 sums 99 99 48 half word 1057/54
+multiplier of the background <= 0.112954 ; covered by the certificate 0.744341 ; difference of two crossing velocities <= 5/1 D
+frame equation contracts by 0.105710 ; |omega| <= X |w| times 21.378352
+lift <= 0.006942 ; angles <= 0.007940 0.012571 of 0.013888 ; alpha >= 0.945411
+multiplier <= 0.734068 ; its change <= 0.624811 ; gradient <= 0.666558 inside, 0.086791 on crossing links
+conditions of the text 11 hold
+injective: contraction 0.381976 ; D^2 log J <= 368.97
+losses inside a block <= 0.156332 and 0.067589 of 0.480000 ; test 0.119540 0.020452 against 0.046800
+one component on a link: internal <= 0.224142 crossing <= 2.365330
+one component on a square: at a corner <= 2.267823 at a face <= 1.805179 inside <= 1.679666
+eight standard deviations at beta 4782969: links 0.005626 of 0.005780, squares 0.005509 of 0.005747
+PASS

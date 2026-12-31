@@ -103,3 +103,16 @@ In the first run the table writer divided by zero at share 1/10 in a diagnostic 
 | 1/48 | 1/50 | 1.08, 1.12, by scaling the table | fails | first |
 
 Runs 52814173242, 52840459532 and 52842280109. Used in section 9 of [DRAFT-2](../nonlinear/DRAFT-2.md).
+
+## Tables with a smaller allowance for the multiplier (31 December 2026)
+
+Run 52995430913: allowance `(96/100)μ̄♯`, reference share 1/500; both window programs accept each table in integers. Used in [DRAFT-3](../nonlinear/DRAFT-3.md), section 11.
+
+| Table in `passed/` | Surplus on every window link | sha256 of the text |
+|---|---|---|
+| `table_s60_room0960.txt.gz` | 8554567643/10¹¹ | `ab5cf2fef5dfefaa54bf146c47ffd00a74717de695cfa39d0b042871e336293c` |
+| `table_s66_room0960.txt.gz` | 9334064480/10¹¹ | `64421272e1877f62d8096c974be54606180e966a68630c28d50040764db903a4` |
+| `table_s72_room0960.txt.gz` | 9948058179/10¹¹ | `dbec1c0559150d14c87da90a2c00cebe5cc7f87c015160cb04f482ca1e7d7ee2` |
+| `table_s80_room0960.txt.gz` | 10625816659/10¹¹ | `bbe5f7f111e51cc6d44f85890e189e81cf38274edaf90c6239cacfed4d94a3f9` |
+
+An earlier run with room 1.20 to 1.30 was stopped: that room is not needed.

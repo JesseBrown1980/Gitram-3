@@ -146,3 +146,20 @@ Side 6, that is coarse side two, with the lattice code of the reader of 31 Decem
 At a random point of the set (squares at the full 1/177, links up to 1/397) and at a smooth one (links at the full 1/170, squares up to 1/311) the numbers are the same to two digits. These points were not pushed towards the worst case.
 
 So the proved constants are 3 to 9 times too large; there is much room below `9⁷` for a better certificate.
+
+## 11. A better table, and a second program (31 December 2026, afternoon; newer than the copy that the second reader has)
+
+Section 2 shows that the multiplier at `W` stays below `μ̄♯`. So the certificate needs no room above it. A new search at 1/72 with the smaller allowance `|μ_f| ≤ (96/100)μ̄♯` and reference share 1/500 gave [`table_s72_room0960`](../angle_search/passed/table_s72_room0960.txt.gz) (sha256 of the text `dbec1c05…7ee2`): surplus 9948058179/10¹¹ on every window link, accepted in integers by both window programs (GitHub run 52995430913).
+Nothing in the proof changes. With `R = 1/173`, `r = 1/174`, `f_i = 1000/10⁴`, `f_c = 80/10⁴` and the same background `1/480`:
+
+| | table of section 1 | new table |
+|---|---|---|
+| `c_ℓ` crossing; largest `c_p` | 2.563; 2.351 | 2.366; 2.268 |
+| links: needed, allowed | 0.005856 of 0.005882 | **0.005626 of 0.005780** |
+| squares: needed, allowed | 0.005609 of 0.005649 | **0.005509 of 0.005747** |
+
+The room is 2.7 per cent for links and 4.1 per cent for squares, in place of about half a per cent.
+
+**Second program.** [`own_kappa.py`](set/own_kappa.py) and [`own_set.py`](set/own_set.py) compute everything again without shared code: the window matrix from the second window program, the constants of links and squares from an approximate inverse with an exact residual, the norms by a factor `LLᵀ` with its remainder. They agree with the first programs for both tables ([README](set/README.md)). Same author, same formulas: they find slips in the programs, not errors in this draft.
+
+The same run gave tables at 1/60, 1/66 and 1/80 with the allowance 96/100. At 1/60 and 1/66 the settings above fail. At 1/80 the target is reached for backgrounds up to 1/1000.
