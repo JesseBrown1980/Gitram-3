@@ -142,4 +142,25 @@ With the density as in Theorem 3, `D² log 𝒥 ≤ 270‖w‖²`, and for `β �
 The target coupling `9⁷ ≈ 4.8·10⁶` is still not reached: a factor of about 45 with the proved covariance, 4 with the measured one. The rule of eight fluctuations is a yardstick, not a theorem about large fields.
 
 **Checks.** The [table](../angle_search/passed/table_s72_room1120.txt.gz) (sha256 of the text `ebe8e150…03e1`) is accepted in integers by both programs, which share no code (GitHub run 52842280109): `window133.py` through `make_window.py 72 1 10000 97` with `MU=sharp MUX=1120`, and `recon135.py` through `make_recon.py 72 1120 9250000000`. The constants: `check_radius.py T72`, replayed by `test_radius.py`.
-At 1/48 the finished table leaves 0.062 without room for the multiplier; scaling it to make room breaks it. A search with the room built in is running at 1/48 and 1/60; it would allow background angles near 1/110 and 1/170 with a similar radius.
+At 1/48 the finished table leaves 0.062 without room for the multiplier; scaling it to make room breaks it. The search with the room built in is finished: section 10.
+
+## 10. Two more tables: larger background angles with almost the same radius (31 December 2026, not read by anybody yet)
+
+The proof is the one of sections 2 to 5 again; only the certificate and the settings change. Reference share 1/50, room `|μ_f| ≤ (110/100)·μ̄♯`, the charge `m` is not used.
+
+| Setting | Table angle δ | Surplus on every window link | Background angles | Radius on every link | Floor, internal and crossing | `|D² log 𝒥|` | Eight fluctuations fit, proved covariance | with the measured curvature 0.58 |
+|---|---|---|---|---|---|---|---|---|
+| R134 (Theorem 2) | 1/36 | 1/400 and the charge | 1/43 | 1/1100 | 1/100, 1/1000 | 239 | `1.0·10¹¹` | `1.3·10⁸` |
+| **T48** | 1/48 | 588/10000 | **1/93** | **1/480** | 1/20, 1/40 | 270 | `7.9·10⁸` | `2.5·10⁷` |
+| **T60** | 1/60 | 813/10000 | **1/180** | **1/435** | 1/10, 1/20 | 270 | `3.2·10⁸` | `2.1·10⁷` |
+| T72 (Theorem 2′) | 1/72 | 925/10000 | 1/480 | 1/410 | 1/8, 1/15 | 270 | `2.2·10⁸` | `1.9·10⁷` |
+
+**Checks.** Run 52844060546 on GitHub; both programs accept each table in integers: `make_window.py` with `MU=sharp MUX=1100` and `make_recon.py`.
+
+| Table | sha256 of the text | Surplus that `window133.py` finds |
+|---|---|---|
+| [`table_s48_room1100`](../angle_search/passed/table_s48_room1100.txt.gz) | `3a82fe48f083ea3dd84fc572bcd88debf9e68199f14fe4dee7427ff268265e67` | 5886774509/10¹¹ |
+| [`table_s60_room1100`](../angle_search/passed/table_s60_room1100.txt.gz) | `1d08deca43ddcd95921dfe2f96ee425b2e67d7a2c237fb2de449042d79710a57` | 8136652953/10¹¹ |
+| [`table_s60_room1100_second_start`](../angle_search/passed/table_s60_room1100_second_start.txt.gz) | `0a7361daaf0857aa10ae2c8cc6f55ba97e2b7b26eec50ed0c3e583b9fbe49176` | 8152152014/10¹¹ |
+
+The constants: `check_radius.py T60` and `T48`, replayed by `test_radius.py`. The target coupling `9⁷` is still not reached.

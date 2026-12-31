@@ -2,7 +2,7 @@
 import subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-here = Path(__file__).resolve().parent; src = (here/'check_radius.py').read_text(); want = (here/'EXPECTED-check_radius.txt').read_text(); want72 = (here/'EXPECTED-check_radius-T72.txt').read_text()
+here = Path(__file__).resolve().parent; src = (here/'check_radius.py').read_text(); want = (here/'EXPECTED-check_radius.txt').read_text(); want72 = (here/'EXPECTED-check_radius-T72.txt').read_text(); more = {t: (here/('EXPECTED-check_radius-%s.txt' % t)).read_text() for t in ('T60', 'T48')}
 D = [('ceil((2*(F(250, 249)*(2*far[l]-1)+1)', 'ceil((2*(F(250, 249)*(1*far[l]-1)+1)', 'one frame mean forgotten'),
 ('D1 = 4*((AC+B2)*D+pairs*d)', 'D1 = 4*(AC*D+pairs*d)', 'double squares: one sum forgotten'),
 ('+B2*d*D+prod_/2', '+prod_*d*D+prod_/2', 'multiplier lemma: 48 for 99'),
@@ -30,7 +30,9 @@ D = [('ceil((2*(F(250, 249)*(2*far[l]-1)+1)', 'ceil((2*(F(250, 249)*(1*far[l]-1)
 def run(text, *args):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d)/'c.py'; f.write_text(text); r = subprocess.run([sys.executable, '-I', '-B', str(f), *args], capture_output=True, text=True); return r.returncode, r.stdout
-code, out = run(src); assert code == 0 and out == want, 'the program does not give the expected output'; code, out = run(src, 'T72'); assert code == 0 and out == want72, 'setting T48'; print('both expected outputs reproduced')
+code, out = run(src); assert code == 0 and out == want, 'the program does not give the expected output'; code, out = run(src, 'T72'); assert code == 0 and out == want72, 'setting T72'; 
+for t in more: code, out = run(src, t); assert code == 0 and out == more[t], 'setting '+t
+print('all four expected outputs reproduced')
 def damaged(t):
     a, b, name = t; assert src.count(a) == 1, name; code, out = run(src.replace(a, b)); return name, 'refused' if code else ('other output' if out != want else 'NOT NOTICED')
 with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool: res = list(pool.map(damaged, D))

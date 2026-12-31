@@ -1,11 +1,13 @@
-"""Exact constants for DRAFT-2.md (fractions and integers only).  usage: python3 -I -B check_radius.py [R134 | T72]"""
+"""Exact constants for DRAFT-2.md (fractions and integers only).  usage: python3 -I -B check_radius.py [R134 | T72 | T60 | T48]"""
 from fractions import Fraction as F
 from itertools import product, permutations
 from math import isqrt
 import sys
 which = sys.argv[1] if len(sys.argv) > 1 else 'R134'
 SET = {'R134': dict(inv=36, room=None, m=F(12769, 1080000), s=F(1, 400), Xa=F(1, 1000), X=F(1, 1100), bg=43, ci=F(1, 100), cc=F(1, 1000), KJ=239, b0=10**6, ki=F(9, 10)),
-       'T72': dict(inv=72, room=F(112, 100), m=F(0), s=F(925, 10000), Xa=F(1, 340), X=F(1, 410), bg=480, ci=F(1, 8), cc=F(1, 15), KJ=270, b0=10**5, ki=F(9, 10))}[which]
+       'T72': dict(inv=72, room=F(112, 100), m=F(0), s=F(925, 10000), Xa=F(1, 340), X=F(1, 410), bg=480, ci=F(1, 8), cc=F(1, 15), KJ=270, b0=10**5, ki=F(9, 10)),
+       'T60': dict(inv=60, room=F(110, 100), m=F(0), s=F(813, 10000), Xa=F(1, 360), X=F(1, 435), bg=180, ci=F(1, 10), cc=F(1, 20), KJ=270, b0=10**5, ki=F(9, 10)),
+       'T48': dict(inv=48, room=F(110, 100), m=F(0), s=F(588, 10000), Xa=F(1, 400), X=F(1, 480), bg=93, ci=F(1, 20), cc=F(1, 40), KJ=270, b0=10**5, ki=F(9, 10))}[which]
 AX = range(4)
 def show(x, k=6):
     """a fraction as a decimal, rounded up in the last place, with integers only"""
