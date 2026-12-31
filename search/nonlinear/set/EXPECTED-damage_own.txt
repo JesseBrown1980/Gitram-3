@@ -1,0 +1,34 @@
+differs  bend = 2 * times(X, X)
+differs  low_angle + r_square + bend + 4 * Y
+differs  turned4 = 4 *
+differs  own = times(low_angle, X)
+differs  54 * corner_angle +
+differs  198 * step + 216 * X
+differs  + times(mu, mean1, X), alpha)
+differs  slide = max(turn) + root
+differs  + root(least(square(drag_matrix), FINE))
+differs  speed = X + cdiv(81 * X, 20)
+differs  cdiv(dens, BETA)
+differs  - 2 * times(s_c, X, X)
+differs  + times(k, p_in) u, v
+differs  + share(times(xx, g2, total2(pair[l])), FI * FINE // 10 ** 4)
+differs  + share(faces8[0][l], alpha)
+differs  + total2(there)
+differs  + y_four
+differs  + 2 * times(delta, max(gen.values()))
+differs  d_ += 2 * drift(*nxt)
+differs  t = 2 * times(delta, gen[z])
+differs  + 4 * times(X, r_out + r_in + y_one)
+differs  + max(ring(t) for t in seen8)
+differs  return min(out)
+differs  sum(FINE * FINE // t for t in ks)
+differs  steep_c = times(6 *
+differs  weight = [times(3 *
+differs  i // 2 != j // 2
+beta 4700000 refused
+background 1/300 refused
+room 0.9 refused
+radius 1/172 refused
+squares 1/179 refused
+floor 0.13 refused
+damages 27 refused 0
