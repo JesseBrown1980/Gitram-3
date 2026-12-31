@@ -562,6 +562,7 @@ class Proof:
         s.v, s.w, s.z = by("amplitudes"), by("edges"), by("lends")
         s.root, s.u = nums("mean amplitude")[0], nums("curls")
         s.r1, s.r2 = nums("reference")
+        sure(len(s.u) == 15 and min(s.u) > 0 and s.root > 0 and s.r1 > 0 and s.r2 > 0, "positive parameters")    # free t > 0 in 2|x||y| <= t|x|^2 + |y|^2/t; found missing by the reader of 31 December
         sure(100 * s.r1 > s.r2, "reference share")
         s.f1, s.f2 = 2 * A0 * A0 * (s.r2 - s.r1) - s.r2, 2 * A0 * A0 * s.r2        # 1 - r - angle^2 / 2
         s.classes, seen = [], set()

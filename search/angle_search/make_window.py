@@ -4,6 +4,7 @@ import os, sys
 from fractions import Fraction as F
 from pathlib import Path
 inv, p, q, k = map(int, sys.argv[1:5]); d = F(1, inv); R = 1 / (2 * F(k, 100)); good = False
+if inv < 30: raise SystemExit("angle above 1/30: the frame estimates need at most 1/30")
 for y in range(5, 40):
     y = F(y, 100); A = F(849, 10000) + (1 - 1 / y) * (F(306, 100) * d) ** 2; L = 1 - y - A - 16 * d * d; C = A - y * R * R
     good = good or (R > F(306, 100) * d and L > 0 and C > 0 and L * C > (4 * R * d) ** 2)

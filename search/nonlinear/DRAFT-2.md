@@ -1,6 +1,6 @@
 # The single step away from the background: every small field, and a radius of 1/1100 (DRAFT 2)
 
-30 December 2026, second version. **Draft, not registered. Written by an AI, read by a second AI of the same kind ([report](reader_20261230/REPORT.md)): *correct after listed repairs*, carried out here (section 8). One of them was an error: the density of Theorem 3 lacked a factor.** No human review. Section 9 is newer than that reading: **nobody else has read it.** It replaces the statement of [DRAFT.md](DRAFT.md) (radius `1/(4·10⁹)`), whose identity it uses in better coordinates.
+30 December 2026, second version. **Draft, not registered. Written by an AI, read by a second AI of the same kind ([report](reader_20261230/REPORT.md)): *correct after listed repairs*, carried out here (section 8). One of them was an error: the density of Theorem 3 lacked a factor.** No human review. Sections 9 and 10 are newer than that reading. A second AI agent of the same kind read them on 31 December ([report](reader_20261231/REPORT.md)): correct after listed repairs, carried out here. It also derived the sharper estimate of section 11 on its own. No human and no external review. It replaces the statement of [DRAFT.md](DRAFT.md) (radius `1/(4·10⁹)`), whose identity it uses in better coordinates.
 Notation of Reviews 128, 131 and [134](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/NOTE-YM4-ANGLE-ONE-THIRTY-SIXTH-R134-20261230.md). `δ = 1/36`, `Δ = (101/100)δ`, coarse side even and at least four. Norms of link vectors are Euclidean; `|·|_∞` is the largest link norm.
 "Internal" links lie inside a block, "crossing" links between two blocks.
 
@@ -104,7 +104,7 @@ The gradient bound on crossing links and the bound for the change of the multipl
 | multiplier allowance `1.6861` | `X` to about 1/750 |
 | losses on internal links against `s₁` | `X` to about 1/700 |
 
-The searches with a larger allowance pass the integer check at 1/36 with 5 and 10 per cent (reference share 1/10), 20 per cent (1/20) and 25 per cent (1/50), one program each ([RESULTS](../angle_search/RESULTS.md)). Tables made for a large surplus come next (section 9). They raise the floor much and the radius by less than three. A clearly larger radius needs a better estimate of the change of slice.
+The searches with a larger allowance pass the integer check at 1/36 with 5 and 10 per cent (reference share 1/10), 20 per cent (1/20) and 25 per cent (1/50), one program each ([RESULTS](../angle_search/RESULTS.md)). Tables made for a large surplus come next (section 9). They raise the floor much. The radius rises by 2.7 at the settings of sections 9 and 10, and by 3.5 with section 11. There the angle test `1/bg + 4X ≤ δ` is the limit. A clearly larger radius needs a better estimate of the change of slice.
 
 ## 8. The second reading, 30 December 2026
 
@@ -123,7 +123,7 @@ Not checked by it: the second-order allowances of Review 131 as a whole, the sec
 
 ## 9. A second table: radius 1/410 at smaller angles (added after the reading)
 
-Nothing in the proof changes. Only the certificate and the settings do: `δ = 1/72`, any `|μ_f| ≤ (112/100)·μ̄♯`, `μ̄♯ = (54δ+99δΔ+24δΔ²)/(1−Λ)`, reference share 1/50, and `925/10000` to spare on every window link in place of `1/400`. The charge `m` is not used, so `s₁ = 8·925/10000`, `s₂ = 925/10000`.
+The method of sections 2 to 5 does not change. The certificate, the settings and the numbers printed there do: the contraction in the injectivity proof is 0.51 to 0.52 instead of 0.350, the losses 0.21 to 0.35 instead of 0.0133. The room in the multiplier is needed here, since `|μ(W)|` exceeds `μ̄♯`. The side conditions that stand only in the text (7/10, 1+X², 1−2X², 3.998, 249/250, 8.1, 18, 11/10) were tested again at these settings by the reader, in exact fractions, and hold. Settings: `δ = 1/72`, any `|μ_f| ≤ (112/100)·μ̄♯`, `μ̄♯ = (54δ+99δΔ+24δΔ²)/(1−Λ)`, reference share 1/50, and `925/10000` to spare on every window link in place of `1/400`. The charge `m` is not used, so `s₁ = 8·925/10000`, `s₂ = 925/10000`.
 
 **Theorem 2′.** Let `U` be a constrained stationary background with fine angles at most `1/480`. For all `z ∈ Z` with `|z|_∞ ≤ 1/410` and all `w ∈ Z`
 
@@ -141,26 +141,53 @@ With the density as in Theorem 3, `D² log 𝒥 ≤ 270‖w‖²`, and for `β �
 
 The target coupling `9⁷ ≈ 4.8·10⁶` is still not reached: a factor of about 45 with the proved covariance, 4 with the measured one. The rule of eight fluctuations is a yardstick, not a theorem about large fields.
 
-**Checks.** The [table](../angle_search/passed/table_s72_room1120.txt.gz) (sha256 of the text `ebe8e150…03e1`) is accepted in integers by both programs, which share no code (GitHub run 52842280109): `window133.py` through `make_window.py 72 1 10000 97` with `MU=sharp MUX=1120`, and `recon135.py` through `make_recon.py 72 1120 9250000000`. The constants: `check_radius.py T72`, replayed by `test_radius.py`.
+**Checks.** The [table](../angle_search/passed/table_s72_room1120.txt.gz) (sha256 of the text `ebe8e150…03e1`) is accepted in integers by both programs (GitHub run 52842280109): `window133.py` through `make_window.py 72 1 10000 97` with `MU=sharp MUX=1120`, and `recon135.py` through `make_recon.py 72 1120 9250000000`. The constants: `check_radius.py T72`, replayed by `test_radius.py`.
 At 1/48 the finished table leaves 0.062 without room for the multiplier; scaling it to make room breaks it. The search with the room built in is finished: section 10.
 
-## 10. Two more tables: larger background angles with almost the same radius (31 December 2026, not read by anybody yet)
+## 10. Two more tables: larger background angles with almost the same radius (31 December 2026)
 
-The proof is the one of sections 2 to 5 again; only the certificate and the settings change. Reference share 1/50, room `|μ_f| ≤ (110/100)·μ̄♯`, the charge `m` is not used.
+The method of sections 2 to 5 does not change. The certificate, the settings and the numbers printed there do: the contraction in the injectivity proof is 0.51 to 0.52 instead of 0.350, the losses 0.21 to 0.35 instead of 0.0133. The room in the multiplier is needed here, since `|μ(W)|` exceeds `μ̄♯`. The side conditions that stand only in the text (7/10, 1+X², 1−2X², 3.998, 249/250, 8.1, 18, 11/10) were tested again at these settings by the reader, in exact fractions, and hold. Theorem 1 holds at these angles with reference share `1/50`, `s₁ = 8s`, `s₂ = s`, for every `|μ_f| ≤ (110/100)·μ̄♯`. For `β ≥ 10⁵` the covariance of the measure restricted to `Ω` is at most `(160/3)/β` and `(200/9)/β` for T48, `(80/3)/β` and `(100/9)/β` for T60, on crossing and internal links. Reference share 1/50, room `|μ_f| ≤ (110/100)·μ̄♯`, the charge `m` is not used.
 
-| Setting | Table angle δ | Surplus on every window link | Background angles | Radius on every link | Floor, internal and crossing | `|D² log 𝒥|` | Eight fluctuations fit, proved covariance | with the measured curvature 0.58 |
+| Setting | Table angle δ | Surplus on every window link | Background angles | Radius on every link | Floor, internal and crossing | `D² log 𝒥 ≤` | `β` with `8√(c/β)` = radius, `c/β` the proved covariance of one component on a crossing link | the same with `c = 1/0.58`, the measured lowest curvature |
 |---|---|---|---|---|---|---|---|---|
 | R134 (Theorem 2) | 1/36 | 1/400 and the charge | 1/43 | 1/1100 | 1/100, 1/1000 | 239 | `1.0·10¹¹` | `1.3·10⁸` |
 | **T48** | 1/48 | 588/10000 | **1/93** | **1/480** | 1/20, 1/40 | 270 | `7.9·10⁸` | `2.5·10⁷` |
 | **T60** | 1/60 | 813/10000 | **1/180** | **1/435** | 1/10, 1/20 | 270 | `3.2·10⁸` | `2.1·10⁷` |
 | T72 (Theorem 2′) | 1/72 | 925/10000 | 1/480 | 1/410 | 1/8, 1/15 | 270 | `2.2·10⁸` | `1.9·10⁷` |
 
-**Checks.** Run 52844060546 on GitHub; both programs accept each table in integers: `make_window.py` with `MU=sharp MUX=1100` and `make_recon.py`.
+**Checks.** Run 52844060546 on GitHub; both programs accept each table in integers. They share no code, but both take the second-order allowances and `μ̄♯` from the same text: `make_window.py` with `MU=sharp MUX=1100` and `make_recon.py`.
 
-| Table | sha256 of the text | Surplus that `window133.py` finds |
+| Table | sha256 of the text | Surplus written in the table and confirmed by both programs |
 |---|---|---|
 | [`table_s48_room1100`](../angle_search/passed/table_s48_room1100.txt.gz) | `3a82fe48f083ea3dd84fc572bcd88debf9e68199f14fe4dee7427ff268265e67` | 5886774509/10¹¹ |
 | [`table_s60_room1100`](../angle_search/passed/table_s60_room1100.txt.gz) | `1d08deca43ddcd95921dfe2f96ee425b2e67d7a2c237fb2de449042d79710a57` | 8136652953/10¹¹ |
 | [`table_s60_room1100_second_start`](../angle_search/passed/table_s60_room1100_second_start.txt.gz) | `0a7361daaf0857aa10ae2c8cc6f55ba97e2b7b26eec50ed0c3e583b9fbe49176` | 8152152014/10¹¹ |
 
 The constants: `check_radius.py T60` and `T48`, replayed by `test_radius.py`. The target coupling `9⁷` is still not reached.
+
+**A gap in the second program, found by the reader.** `recon135.py` and its sister programs did not test that the free parameters `t` in `2|x||y| ≤ t|x|² + |y|²/t` are positive. A forged table with negative values passed the whole second program with a false surplus. The first program always refused it, and all stored tables (131, 133 to 135, 1/48, 1/60, 1/72) have positive values, so no result falls. The test is added here; the frozen programs of Reviews 131 and 133 to 135 in the main repository still lack it.
+
+## 11. A sharper lift: larger radii from the same tables (31 December 2026)
+
+**Origin.** The estimate was found by another AI system that the owner runs ([its note](reader_20261231/NOTE-OF-THE-OTHER-AI-sharper-lift.md)). The second reader of sections 9 and 10 derived it again on its own and found it right ([report](reader_20261231/REPORT.md), section 8). It is proved in writing by AI; no human has read it.
+
+**Lemma.** Let `U` be a background as in Theorem 2, `X = |z|_∞`, `X_a` the cap on `|a|_∞`, `α = 1 − Λ − (635/81)X_a` and `ν₂ = E|P|² = 5321/81`. If `B(X) = X + ν₂X²/(2α) < X_a`, the constraints have exactly one solution with `|a|_∞ ≤ X_a`, it depends smoothly on `z`, and `|a(z)|_∞ ≤ B(X)`.
+
+*Proof.* Let `h_f(a) = Im(C_f⁻¹V_f(U exp a))`. Then `h_f(0) = 0`, and `Dh_f(0)z = Dg_f(U)[z] = 0` because `Z` is defined by this. In a reduced word with `m` letters no link appears twice, and the second derivative of the product along `tz` is at most `m²X²`. So `|h_f(z)| ≤ ν₂X²/2` by Taylor's formula. Write the correction on the crossing links of the face as `τ R_f v`. The derivative of `G(v) = h_f(z + τR_f v)` satisfies `⟨u, DG(v)u⟩ ≥ α|u|²` whenever the argument stays below `X_a`: at `U` this is step 2 of the sharper multiplier bound, and the change costs at most `(635/81)|a|_∞`, since each word has one crossing letter. Nothing about the plaquettes of the trial field is used. On `|v| = X_a − X` therefore `⟨v,G(v)⟩ ≥ |v|(α|v| − ν₂X²/2) > 0`. By Brouwer's theorem `G` has a zero inside, by monotonicity only one, and `|v| ≤ ν₂X²/(2α)`. `DG` is invertible there, so the solution is smooth. Paths of a face use no crossing link of another face, so the faces are solved one by one. ∎
+
+Section 4 used `X + ν₂X_aX/α` instead. Every other estimate uses `z` only through `|a|_∞ ≤ X_a` and the angle at `W`, so nothing else changes.
+
+| Setting | Table | Background angles | `X_a` | **Radius on every link** | Floor, internal and crossing | `D² log 𝒥 ≤` | `β` with `8√(c/β)` = radius, proved covariance | with `c = 1/0.58` |
+|---|---|---|---|---|---|---|---|---|
+| L36 | 1/36 | 1/43 | 1/1000 | 1/1034 | 1/100, 1/1000 | 239 | `9.1·10¹⁰` | `1.2·10⁸` |
+| L48 | 1/48 | 1/93 | 1/400 | 1/432 | 1/20, 1/40 | 270 | `6.4·10⁸` | `2.1·10⁷` |
+| **W48** | 1/48 | **1/150** | 1/283 | **1/315** | 1/20, 1/40 | 290 | `3.4·10⁸` | `1.1·10⁷` |
+| L60 | 1/60 | 1/180 | 1/360 | 1/392 | 1/10, 1/20 | 270 | `2.6·10⁸` | `1.7·10⁷` |
+| L72 | 1/72 | 1/480 | 1/340 | 1/372 | 1/8, 1/15 | 270 | `1.8·10⁸` | `1.5·10⁷` |
+| **W60** | 1/60 | **1/480** | 1/276 | **1/307** | 1/10, 1/20 | 290 | `1.6·10⁸` | `1.0·10⁷` |
+
+The caps of W48 and W60 were found by the reader (with 1/155 for W48; 1/150 passes as well). If the radius is kept, the background may be wider instead: with `4B(X)` in place of `4X_a` in the angle test, 1/42, 1/84, 1/149 and 1/301 at the radii of Theorem 2, T48, T60 and T72. Both gains together fail the angle test.
+
+The target coupling `9⁷ ≈ 4.8·10⁶` is still not reached: a factor of about 34 with the proved covariance, 2.2 with the measured curvature. Fields outside the set are not treated.
+
+**Checks.** `check_radius.py L36 | L48 | L60 | L72 | W48 | W60`, replayed by `test_radius.py`, which now also compares angle, room and surplus of each setting with its table and tries eight damages of the new settings.
