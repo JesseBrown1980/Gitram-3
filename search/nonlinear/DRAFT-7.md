@@ -117,7 +117,7 @@ The densities change little: `log J_B` by at most `13u_B` (the trace of `M₀⁻
 * *The coupling.* A bad block has to pay for shrinking about `(2/r)⁴` blocks with 408 + 4·78 dimensions each. With `r = 1/35` this gives `β t ≥ 1.8·10¹⁰`.
 * *The rate is far from the truth.* In the linear problem, all fields of a torus with two blocks per direction (floating point, [worst.py](full/exploration/worst.py)): up to the rate 0.4 no field saves less than the full share, at 0.7 at least 0.60 is saved, at 1.0 the repair fails. A proof with the rate 0.4 would need about `10⁴` times less `β`.
 * *Why `η`.* For wild fields the density of `V̂_f` is not bounded; a smeared average has density at most `1/vol(η)`. The limit `η → 0` is not proved.
-* The tests with SU(2) fields ([repair_test.py](full/exploration/repair_test.py), floating point, torus with 3 blocks per direction, a coarse field in a random gauge, one to three bad blocks, random and smooth fields): averages kept to `10⁻¹⁵`, (2) holds for every square, the change is about −1.07 times `Σu_p s_p`, where the proof needs −0.076.
+* The tests with SU(2) fields ([repair_test.py](full/exploration/repair_test.py), floating point, torus with 3 blocks per direction, a coarse field in a random gauge, one to three bad blocks, random and smooth fields): averages kept to `10⁻¹⁵`, (2) holds for every square, the change is about −1.07 times `Σu_p s_p`, where the proof needs −0.076. The shift and its derivatives stay below 2 per cent of the bounds (1), the density of a block changes by less than 10⁻⁴ per unit of the weight where 13 is allowed ([shift_test.py](full/exploration/shift_test.py)).
 
 ## 8. Programs
 
