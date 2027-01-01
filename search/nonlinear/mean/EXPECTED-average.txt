@@ -1,0 +1,20 @@
+background angle 1/3000, box of 4 blocks on each side, beta 9^7; root of the constant of the force on a face <= 30.222
+class, bound of the average as a share of R = 1/173 or r = 1/205, the same without feedback
+i0 0.01386 0.00554
+i1 0.01244 0.00465
+i2 0.01441 0.00532
+i3 0.01793 0.00642
+c0 0.02410 0.00917
+c1 0.03608 0.01318
+c2 0.05002 0.01775
+c3 0.06411 0.02222
+s0 0.02616 0.01090
+s1 0.02330 0.00889
+s2 0.02474 0.00915
+f0 0.03430 0.01284
+f1 0.03512 0.01301
+f2 0.03741 0.01388
+k0 0.04254 0.01996
+k1 0.04412 0.02054
+k2 0.04650 0.02138
+PASS
