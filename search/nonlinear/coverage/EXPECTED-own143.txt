@@ -1,0 +1,7 @@
+sum |G|: c0 3.00001 c1 4.00001 c2 5.00000 c3 6.00000 i0 1.50001 i1 1.50001 i2 1.50000 i3 1.50000 ; remainders <= 0.000000000000001
+generator: 4.751191 with weights, 5.365477 without
+background 1/20000 field 1/1300: start 0.020946, links 0.001247 and 0.005698 of 0.005781, squares 0.001398 of 0.004879, lift 0.0000927
+background 1/20000 field 1/7400: start 0.004655, links 0.000280 and 0.001190 of 0.001220, squares 0.000213 of 0.004879, lift 0.0000045
+background 1/60000 field 1/60000: start 0.000835, links 0.000051 and 0.000205 of 0.001220, squares 0.000035 of 0.004879, lift 0.0000002
+K: 0.000172 and 0.000548
+ACCEPTED

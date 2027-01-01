@@ -1,0 +1,8 @@
+links inside a block: sum |G| <= 1.500001 1.500001 1.500001 1.500000 ; remainders <= 0.000000001
+links between blocks: sum |G| <= 3.000000 4.000001 5.000001 6.000001 ; remainders <= 0.000000001
+generator of a block: sum |K| j/2 <= 4.751191 ; sum |K| <= 5.365477
+background 1/20000, field 1/1300: first bound of a link 0.028563; links of z at most 0.001247 inside, 0.005698 between blocks (allowed 0.005781); squares 0.001398 (allowed 0.004879); lift 0.0000927
+background 1/20000, field 1/7400: first bound of a link 0.006405; links of z at most 0.000280 inside, 0.001190 between blocks (allowed 0.001220); squares 0.000213 (allowed 0.004879); lift 0.0000045
+background 1/60000, field 1/60000: first bound of a link 0.001151; links of z at most 0.000051 inside, 0.000205 between blocks (allowed 0.001220); squares 0.000035 (allowed 0.004879); lift 0.0000002
+for K: |c_fB| <= 0.000172 allowed 0.000313 ; |x| <= 0.000548 allowed 0.000589
+PASS
