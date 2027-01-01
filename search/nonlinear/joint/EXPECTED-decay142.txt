@@ -1,0 +1,9 @@
+lift <= 0.001269 ; angles <= 0.007660 0.007857 of 0.013888 ; alpha >= 0.989744
+multiplier <= 0.435066 ; its change <= 0.284438 ; gradient <= 0.315336 inside, 0.041184 on crossing links
+injective: contraction 0.155101 ; D^2 log J <= 215.79
+losses inside a block <= 0.011229 and 0.011326 of 0.440000 ; test 0.036686 0.001435 against 0.006385
+floors where links are at most 1/820: internal 3800/10^4, crossing 230/10^4, for x_f 0.0229858; 1/(1-Lambda) <= 1.0003083
+rate 1/100: the weights cost at most 0.483294 of the floor
+one component of a link: |gradient|^2 at most 2.632 inside, 44.423 across
+LAMBDA 70394202044283837748625197993 228404294929877259390180624000000
+DECAY PASS

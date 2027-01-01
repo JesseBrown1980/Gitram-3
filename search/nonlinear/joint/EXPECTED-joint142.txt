@@ -1,0 +1,27 @@
+walls at 4/5 or further out, beta 9^7: density at a wall of a link <= 1.156e-1, of a square <= 6.830e-2; used 1200/10^4 and 700/10^4
+kind, number per block, bound of the average as a share of R = 1/173 or r = 1/205
+i0 8 1.3996e-2
+i1 48 1.2583e-2
+i2 96 1.4573e-2
+i3 64 1.8134e-2
+c0 4 2.4335e-2
+c1 24 3.6459e-2
+c2 48 5.0555e-2
+c3 32 6.4808e-2
+s0 24 2.6425e-2
+s1 96 2.3558e-2
+s2 96 2.5026e-2
+f0 24 3.4691e-2
+f1 96 3.5526e-2
+f2 96 3.7841e-2
+k0 6 4.2948e-2
+k1 24 4.4545e-2
+k2 24 4.6948e-2
+share of the bound; largest probability for a link, for a square; sum over one block; one link or square in the worst kind
+4/5 1.007e-6 3.265e-7 6.630e-5 c3
+17/20 8.323e-8 2.507e-8 5.224e-6 c3
+9/10 5.696e-9 1.598e-9 3.427e-7 c3
+19/20 3.231e-10 8.462e-11 1.873e-8 c3
+beta 9^10: averages of links at most 6.263e-5 of R; roots of the constants: x_f 2.748, c_fB 1.392; standard deviations to the wall: 12, 13
+probability beyond a wall of K: x_f 1.000e-30, c_fB 1.000e-30; sum over one block 3.320e-28
+PASS
