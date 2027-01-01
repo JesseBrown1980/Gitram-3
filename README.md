@@ -2,6 +2,24 @@
 
 GitRAM 2 + exact integer QNN + experimental STEER guidance.
 
+## The Yang–Mills lattice work on this branch, in 3D
+
+One link between two blocks of the lattice is pushed; the bars show how much every other link moves, blue with the push, red against it. This is the real field that the integer program of [Draft 4](search/nonlinear/DRAFT-4.md) computes, not an illustration. The lattice has four directions: the first picture turns the slice that contains the push, the second walks through the fourth direction.
+
+| The push, turning | Through the fourth direction |
+|---|---|
+| ![The response of the lattice to a push on one link, turning in three dimensions](search/nonlinear/view3d/push-turning.gif) | ![The same field in nine slices of the fourth direction](search/nonlinear/view3d/push-slices.gif) |
+
+| Where typical fields sit | How the set grew, Reviews 137, 139, 140 |
+|---|---|
+| ![A large transparent ball, a cloud of points near its middle and a small ball that holds the centre of the cloud](search/nonlinear/view3d/safe-set.gif) | ![Three balls with the radii 1/1100, 1/307 and 1/173](search/nonlinear/view3d/growth.png) |
+
+Left: the large ball is the allowed size of one link, 1/173; the cloud has the spread that Review 140 allows, one eighth of the radius in each direction; the small ball is where its centre can be by Draft 4. It is drawn from the bounds, not from a simulation. Right: the three reviews allow different background angles (1/43, 1/480, 1/360).
+
+**To turn it yourself:** download [view3d/index.html](search/nonlinear/view3d/index.html) and open it in any browser. It is one file and needs no installation.
+
+**Status:** Draft 4 is a draft. [DRAFT-4.md](search/nonlinear/DRAFT-4.md) says what has been read and checked. It concerns one blocking step at weak coupling for a measure cut off at the set; the continuum problem is open.
+
 ## Source lineage
 - [GitRAM 2](https://github.com/JesseBrown1980/Gitram-2/tree/cab6c9c56c201f55533eef9041a4266cec36cb98) — imported source snapshot, including HEB-C, Hilbra, HTTP-0, HBI/HBP and 20-slot planning.
 - [QNN](https://github.com/JesseBrown1980/GGUF-files-operating-as-trained-quantum-neural-network-models/tree/2d720c8e3ca7c31420e5eac670db122747e5026e) — exact virtual qutrit branches, GGUF codec and sparse address interfaces.

@@ -17,3 +17,9 @@ Second program (`own/`, no shared code; takes only the witness):
     own/run_own.sh 3000 4 TABLES OUT_1 OUT_2                  # witnesses are deleted after use; the stored result is own/sums/
     python3 -I -B own/own_average.py TABLES own/sums          # output: own/EXPECTED-own_average.txt
     python3 -B own/compare.py responses/c3.txt own/sums/c3.txt
+
+## In 3D
+
+![The response of the lattice to a push on one link, turning](../view3d/push-turning.gif)
+
+The field `w₀` for a link of kind `c3`, from `response 3000 3 c3`. Interactive page: [view3d/index.html](../view3d/index.html) (download and open in a browser). More pictures are in the [README of the branch](../../../README.md).
