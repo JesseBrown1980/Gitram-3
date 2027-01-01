@@ -126,9 +126,9 @@ def certificates(x_from, x_to, centres, targets, weight):
 
 
 def show(v, k=6):
-    u = T // 10 ** k
-    v = -(-v // u)
-    return "%d.%0*d" % (v // 10 ** k, k, v % 10 ** k)
+    ten = int("1" + "0" * k)
+    v = -(-v * ten // T)
+    return "%d.%s" % (v // ten, str(v % ten).zfill(k))
 
 
 origin, far = (0, 0, 0, 0), (3, 0, 0, 0)
