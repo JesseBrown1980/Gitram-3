@@ -120,6 +120,7 @@ Let `a = m_0(f)`. Let `A` be the event that all inner groups lie in `K`, and `ε
 
 Floating point, not evidence:
 * [weights.py](decay/exploration/weights.py): the flat linear problem on a torus with 3 blocks per direction, all fields. Smallest eigenvalue without weights 0.753; with weights that fall by 1/25 per block 0.752 (the proof keeps 0.126); it becomes negative between 0.7 and 1 per block. So a length of about 1.5 blocks is possible for this kind of proof, and 25 is far from the truth.
+* [forget.py](decay/exploration/forget.py): how the mean of the links follows a frozen boundary, flat lattice, 12 blocks along one axis: the largest mean falls by a factor of 4 to 12 per block (0.42, 0.036, 0.0041, 0.0008, 0.0002 at the distances 1 to 5); the proof gives 0.96 per block.
 * [curvature.py](decay/exploration/curvature.py): second derivatives of the action in the coordinates `(b,x,v)` on SU(2) fields at the walls of `K`, in random and soft directions: equal to those of the flat lattice to four digits; at walls 3000 times wider still within five per cent.
 
 ## 7. What is missing for decay at all distances
