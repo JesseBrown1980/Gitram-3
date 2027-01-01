@@ -24,6 +24,17 @@ def region(x_from, x_to):
     return site, [(p, a) for p in site for a in range(4) if shift(p, a) in have]
 
 
+def no_first_order_shift():
+    """the sum of the visits times b over the links of one block is a sum over sites of (function) times (divergence of b): the function, found by adding up from one corner, fits every link"""
+    for low in (-1, 2):
+        height = {}
+        for p in product(range(3), repeat=4):
+            q = (low + p[0],) + tuple(t - 1 for t in p[1:])
+            before = [(shift(q, a, -1), a) for a in range(4) if p[a]]
+            height[q] = height[before[0][0]] - VISITS.get(before[0], 0) if before else 0
+            halt(all(height[t] - height[q] == VISITS.get((t, a), 0) for t, a in before), "the visits are no gradient")
+
+
 def solve(matrix, right):
     """x with matrix x = right, nearly; symmetric positive matrix; entries over F.  Elimination with rounding; nothing is assumed about the error"""
     n = len(matrix)
@@ -68,6 +79,7 @@ for z in product((-1, 0, 1), repeat=4):
             key = " ".join(sorted(names))
             PATHS[key] = PATHS.get(key, 0) + 1
 halt(sum(PATHS.values()) == 46656, "paths")
+no_first_order_shift()
 
 
 def certificates(x_from, x_to, centres, targets, weight):
@@ -213,18 +225,20 @@ def check(nu, nw, link, square):
             b.update(improve(group))
     lift = sum(w * times(sum(b[k] for k in key.split()), sum(b[k] for k in key.split())) for key, w in PATHS.items()) // (2 * 46656) + 1
     lift = lift * 10004 // 10000 + 1
+    halt(nw <= nu and nu >= 360, "order of the angles")
+    bend = sum(w * times(sum(U[k] for k in key.split()), sum(b[k] for k in key.split() if k[0] == "i")) for key, w in PATHS.items()) // 46656 + 1
+    bend = bend * 10004 // 10000 + 1
     zi, zc, ai, ac = max(b[k] for k in inside), max(b[k] for k in across) + lift, max(b[k] for k in inside), max(b[k] for k in across)
     squares = du + dw + max(second([ai] * 4), second([ai, ac] * 2) + 2 * lift, second([ac] * 4) + 4 * lift)
     print("background 1/%d field 1/%d: start %s, links %s and %s of %s, squares %s of %s, lift %s" % (nu, nw, show(start), show(zi), show(zc), show(T // link), show(squares), show(T // square), show(lift, 7)))
     halt(max(zi, zc) * link <= T and squares * square <= T and 145 * max(zi, ac) <= T, "not inside")
-    return zi, zc
+    return zi, zc, bend
 
 
 check(20000, 1300, 173, 205)
-check(20000, 7400, 820, 205)
-zi, zc = check(60000, 60000, 820, 205)
-mean_inside = sum(w * (len(key.split()) - 1) for key, w in PATHS.items())                       # internal links on a path, both blocks
-part = zi * mean_inside * 10004 // (2 * 46656 * 10000) + 1
-halt(3200 * part <= T and 1700 * (zc + 2 * part) <= T, "not inside K")
-print("K: %s and %s" % (show(part), show(zc + 2 * part)))
+for case, (inner_wall, shift_wall, outer_wall) in (((20000, 7400, 820, 205), (3000, 100000, 837)), ((22000, 22000, 820, 205), (820, 3200, 1700))):
+    zi, zc, bend = check(*case)
+    print("product set: %s of 1/%d, %s of 1/%d, %s of 1/%d" % (show(zi), inner_wall, show(bend, 9), shift_wall, show(zc + 2 * bend), outer_wall))
+    halt(inner_wall * zi <= T and shift_wall * bend <= T and outer_wall * (zc + 2 * bend) <= T, "not inside the product set")
+    halt(820 * (T // outer_wall + 2 * (T // shift_wall) + 3) <= T and inner_wall >= 820, "product set too large")
 print("ACCEPTED")

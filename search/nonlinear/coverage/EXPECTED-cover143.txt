@@ -1,8 +1,9 @@
 links inside a block: sum |G| <= 1.500001 1.500001 1.500001 1.500000 ; remainders <= 0.000000001
 links between blocks: sum |G| <= 3.000000 4.000001 5.000001 6.000001 ; remainders <= 0.000000001
 generator of a block: sum |K| j/2 <= 4.751191 ; sum |K| <= 5.365477
-background 1/20000, field 1/1300: first bound of a link 0.028563; links of z at most 0.001247 inside, 0.005698 between blocks (allowed 0.005781); squares 0.001398 (allowed 0.004879); lift 0.0000927
-background 1/20000, field 1/7400: first bound of a link 0.006405; links of z at most 0.000280 inside, 0.001190 between blocks (allowed 0.001220); squares 0.000213 (allowed 0.004879); lift 0.0000045
-background 1/60000, field 1/60000: first bound of a link 0.001151; links of z at most 0.000051 inside, 0.000205 between blocks (allowed 0.001220); squares 0.000035 (allowed 0.004879); lift 0.0000002
-for K: |c_fB| <= 0.000172 allowed 0.000313 ; |x| <= 0.000548 allowed 0.000589
+background 1/20000, field 1/1300: generator 0.004057; first bound of a link 0.020953; links of z at most 0.001247 inside, 0.005698 between blocks (allowed 0.005781); squares 0.001398 (allowed 0.004879); lift 0.0000927
+background 1/20000, field 1/7400: generator 0.000889; first bound of a link 0.004656; links of z at most 0.000280 inside, 0.001190 between blocks (allowed 0.001220); squares 0.000213 (allowed 0.004879); lift 0.0000045
+  product set: internal links 1/3000, |c_fB| 0.000001744 of 1/100000, |x| 0.001193 of 1/837
+background 1/22000, field 1/22000: generator 0.000435; first bound of a link 0.002281; links of z at most 0.000137 inside, 0.000580 between blocks (allowed 0.001220); squares 0.000098 (allowed 0.004879); lift 0.0000011
+  product set: internal links 1/820, |c_fB| 0.000000778 of 1/3200, |x| 0.000582 of 1/1700
 PASS

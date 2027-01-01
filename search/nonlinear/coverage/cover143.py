@@ -66,6 +66,25 @@ def path_mean():
 MEAN, PATHS = path_mean()
 
 
+def potential():
+    """the mean over the paths, restricted to the internal links of one block, is the gradient of a function on the sites: checked on all 216 links, in both blocks.
+    So it vanishes on every field without divergence inside the block"""
+    for c in ((0, 0, 0, 0), (3, 0, 0, 0)):
+        f, todo, links = {c: 0}, [c], block(c)
+        have = set(links)
+        while todo:
+            x = todo.pop()
+            for a in AX:
+                for y, e, s in ((move(x, a), (x, a), -1), (move(x, a, -1), (move(x, a, -1), a), 1)):
+                    if e in have and y not in f:
+                        f[y] = f[x] + s * MEAN.get(e, 0)
+                        todo.append(y)
+        need(len(f) == 81 and all(MEAN.get((x, a), 0) == f[x] - f[move(x, a)] for x, a in links), "the mean is a gradient")
+
+
+potential()
+
+
 def certificate(links, centres, target, mean):
     """whole numbers g on the squares and v on the sites with  target - mean = curl^T g + grad v + remainder;  returns sum |g| and sum |remainder|, over ONE, rounded up"""
     at = {e: i for i, e in enumerate(links)}
@@ -222,8 +241,9 @@ def cover(nu, nw):
     ui, wi = [frame(j, du) for j in range(4)], [frame(j, dw) for j in range(4)]
     uc, wc = [start(k, du) for k in range(4)], [start(k, dw) for k in range(4)]
     # the slice of a block: a generator eta with |eta| <= rho exists if K applied to the bound of b - B eta stays below rho
-    rho = x(KJ, q(2) // 2, 2 * (du + dw))
+    need(nw <= nu and nu >= 360, "the background is at least as flat as the field, and flatter than 1/360")
     first = x(KJ, q(1001, 1000), du + dw)
+    rho = first
     for _ in range(60):
         err = pairs([ui[3] // 2 + 1, rho, wi[3], rho, ui[3] // 2 + 1])
         ok = -((-first * ONE) // (ONE - 18 * x(dw, dw))) + x(KF, err)
@@ -272,19 +292,24 @@ def cover(nu, nw):
     link_in, link_cr = max(b_in), max(b_cr) + y
     sq = lambda v: du + dw + pairs(v)
     square = max(sq([max(b_in)] * 4), sq([max(b_in)] * 2 + [max(b_cr)] * 2) + 2 * y, sq([max(b_cr)] * 4) + 4 * y)
-    return first_bound, link_in, link_cr, square, y, max(b_cr)
+    # the part of the shift of the crossing links that comes from one block: to first order it vanishes (potential); the turn of the path costs at most the sum of the |u|
+    turn = 0
+    for (n, k), w in PATHS.items():
+        turn += w * x(sum(a * b for a, b in zip(n, ui)) + uc[k], sum(a * b for a, b in zip(n, b_in)))
+    part = x(LAMBDA_INV, -(-turn // W))
+    return first_bound, link_in, link_cr, square, y, max(b_cr), part, rho
 
 
-SET = [  # background, field, link bound, square bound; the last row also for the set K of Draft 5
-    (20000, 1300, 173, 205), (20000, 7400, 820, 205), (60000, 60000, 820, 205)]
-for nu, nw, rl, rs in SET:
-    f, li, lc, s, y, a = cover(nu, nw)
-    print("background 1/%d, field 1/%d: first bound of a link %s; links of z at most %s inside, %s between blocks (allowed %s); squares %s (allowed %s); lift %s" % (
-        nu, nw, text(f), text(li), text(lc), text(ONE // rl), text(s), text(ONE // rs), text(y, 7)))
+SET = [  # background, field, link bound, square bound; then walls of a product set of Theorem C of Draft 5, as denominators: internal links, |c_fB|, |x_l|; 0: not asked
+    (20000, 1300, 173, 205, 0, 0, 0), (20000, 7400, 820, 205, 3000, 100000, 837), (22000, 22000, 820, 205, 820, 3200, 1700)]
+for nu, nw, rl, rs, wi, wc, wx in SET:
+    f, li, lc, s, y, a, c, rho = cover(nu, nw)
+    print("background 1/%d, field 1/%d: generator %s; first bound of a link %s; links of z at most %s inside, %s between blocks (allowed %s); squares %s (allowed %s); lift %s" % (
+        nu, nw, text(rho), text(f), text(li), text(lc), text(ONE // rl), text(s), text(ONE // rs), text(y, 7)))
     need(max(li, lc) * rl <= ONE and s * rs <= ONE, "inside the set")
     need(145 * max(a, li) <= ONE, "the lift is unique where links are at most 1/145")
-one_side = -(-sum(w * sum(n) * ONE for (n, _), w in PATHS.items()) // (2 * W))
-shift = x(LAMBDA_INV, one_side, li)
-print("for K: |c_fB| <=", text(shift), "allowed", text(ONE // 3200), "; |x| <=", text(lc + 2 * shift), "allowed", text(ONE // 1700))
-need(shift * 3200 <= ONE and (lc + 2 * shift) * 1700 <= ONE, "inside K")
+    if wi:
+        print("  product set: internal links 1/%d, |c_fB| %s of 1/%d, |x| %s of 1/%d" % (wi, text(c, 9), wc, text(lc + 2 * c), wx))
+        need(li * wi <= ONE and c * wc <= ONE and (lc + 2 * c) * wx <= ONE, "inside the product set")
+        need(820 * (wc + 2 * wx) <= wx * wc and wi >= 820, "links of the product set at most 1/820")
 print("PASS")
