@@ -1,0 +1,8 @@
+on a block: sum |b|^2 <= (100/199) sum curl^2, sum n|b|^2 <= (5/4) sum curl^2; on two blocks: sum |x|^2 <= (27/10) sum between + (51/100) sum inside: proved by elimination
+single links: inside 0.000539, between 0.002245; shift 0.000050; turn along a path <= 0.007735; at most 10 internal links on a path
+repair: the weights cost 0.424063 of the action, one half is saved; largest angle on the way 0.000401
+action of one bad square >= 6.377*10^-8; added by the coarse field and the averages <= 9.253*10^-9
+squares of the repaired field <= 0.000696, allowed 0.000770
+per bad block: beta times action >= 7.365*10^10; Jacobian <= 1.805*10^10, densities <= 3.075*10^8, the block itself <= 2.406*10^7
+so for beta >= 9^19 each bad block costs a factor of at most e^(-beta/(3*10^7)); at 9^19 the exponent is 5.527*10^10
+PASS

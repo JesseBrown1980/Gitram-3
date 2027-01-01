@@ -1,0 +1,11 @@
+three quadratic inequalities hold
+largest internal link                                      5.386*10^-4
+largest crossing link                                      2.242*10^-3
+share of the action that the weights cost                  4.238*10^-1
+largest angle on the way                                   4.007*10^-4
+action of one bad square, at least                         6.377*10^-8
+action added by the coarse field and the averages          9.253*10^-9
+largest square of the repaired field                       6.926*10^-4
+Jacobian                                                   1.805*10^10
+exponent of one bad block, at least                        5.525*10^10
+ACCEPTED
