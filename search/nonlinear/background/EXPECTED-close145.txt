@@ -1,0 +1,9 @@
+coarse squares <= 1/2500: fine squares inside 0.997 0.926 0.943, at faces 1.500 1.559 1.635, at corners 2.192 2.906 3.634 times this; the largest is at most 1/687
+  links inside 0.542 0.614 0.731 0.856, between 0.950 1.798 2.568 3.238 times this; shift 0.010; parts of k2: way 0.126, sine 0.001, logarithm 0.282, shift 0.255, frames 0.021, remainder 0.023, slice 0.029
+coarse squares <= 1/10000: fine squares inside 0.596 0.605 0.621, at faces 1.055 1.092 1.124, at corners 1.642 2.304 2.971 times this; the largest is at most 1/3365
+  links inside 0.313 0.407 0.497 0.590, between 0.667 1.336 1.920 2.426 times this; shift 0.002; parts of k2: way 0.018, sine 0.001, logarithm 0.037, shift 0.036, frames 0.004, remainder 0.016, slice 0.024
+coarse squares <= 1/60000: fine squares inside 0.542 0.561 0.577, at faces 0.994 1.028 1.055, at corners 1.569 2.223 2.883 times this; the largest is at most 1/20818
+  links inside 0.282 0.379 0.465 0.554, between 0.629 1.273 1.832 2.316 times this; shift 0.001; parts of k2: way 0.003, sine 0.001, logarithm 0.006, shift 0.006, frames 0.001, remainder 0.015, slice 0.024
+coarse squares <= 1/300000000: fine squares inside 0.532 0.554 0.570, at faces 0.984 1.017 1.043, at corners 1.556 2.209 2.867 times this; the largest is at most 1/104667616
+  links inside 0.276 0.374 0.460 0.547, between 0.622 1.262 1.817 2.296 times this; shift 0.001; parts of k2: way 0.001, sine 0.001, logarithm 0.001, shift 0.001, frames 0.001, remainder 0.015, slice 0.024
+PASS
