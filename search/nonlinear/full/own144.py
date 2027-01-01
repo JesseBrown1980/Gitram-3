@@ -339,9 +339,11 @@ JACOBI, ALL_B, ALL_F = JACOBI + tail, ALL_B + tail, ALL_F + tail
 # ------------------------------------------------------------------ the sum
 zero = rough + mul(fr(405, 100), eta)
 act = (delta - 1) * (delta - 1) // (2 * T) * 999999 // 10 ** 6
-extra = mul(grow, 54 * ALL_B, fr(3, 4), mul(zero, zero)) + 864 * mul(fr(11, 2), zero, zero) + mul(21 * mul(COST, back, back), mul(grow, 216 * ALL_B), mul(mul(longest_side, 2 * eta), mul(longest_side, 2 * eta)) + 1)
+near_bad = near_one * mul(fr(11, 2), zero, zero)
+extra = mul(grow, 54 * ALL_B, fr(3, 4), mul(zero, zero)) + near_bad + mul(21 * mul(COST, back, back), mul(grow, 216 * ALL_B), mul(mul(longest_side, 2 * eta), mul(longest_side, 2 * eta)) + 1)
 line("action of one bad square, at least", act, low=True)
 line("action added by the coarse field and the averages", extra)
+line("of this at squares that touch a bad block", near_bad)
 halt(4 * extra <= act, "a quarter")
 high = mul(delta, delta) + 2 * (mul(fr(3, 4), zero, zero) + mul(angle_half, n_top) + mul(corner, four, four))
 worst = max(sqrt_up(mul(near1, high)), mul(rate, four + 4 * e_f) + zero) + fr(1, 10 ** 7)
@@ -354,7 +356,10 @@ halt(dens_b <= 13 * T and 10 * dens_f <= T, "densities")
 line("Jacobian", JACOBI)
 ln_small = 4 * fr(2302585093, 10 ** 9) + NINES * fr(2197224578, 10 ** 9)      # ln(10^4 beta)
 own_block = 137 * 3 * T + 408 * (ln_small + 3 * T) + 8 * (28 * 3 * T + 78 * (ln_small + 2 * T) + 3 * ln_small + 3 * LOG_ETA * T + 3 * T) + T
-rest = beta * (act - extra) - JACOBI - 13 * ALL_B - ALL_F // 10 - own_block
+change = 13 * ALL_B + ALL_F // 10
+line("change of the densities", change)
+line("the bad block itself", own_block)
+rest = beta * (act - extra) - JACOBI - change - own_block
 halt(rest > 0 and rest * PRICE >= beta * T, "the price of a bad block")
 line("exponent of one bad block, at least", rest, low=True)
 print("ACCEPTED")

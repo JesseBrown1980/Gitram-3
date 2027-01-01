@@ -1,0 +1,36 @@
+full144.py accepts, output as stored
+own144.py accepts, output as stored
+nine numbers of both programs equal to one part in a hundred
+full144.py  bad squares from a larger angle                    refused
+full144.py  weights that fall too fast                         refused
+full144.py  weights that fall too slowly for this coupling     refused
+full144.py  smaller coupling constant beta                     refused
+full144.py  coarse field too rough                             refused
+full144.py  sum of b^2 below its true value                    refused
+full144.py  weighted sum of b^2 below its true value           refused
+full144.py  face inequality below its true value               refused
+full144.py  sign in the curl                                   refused
+full144.py  lowest eigenvalue of the gradient                  refused
+full144.py  curvature of the action left out                   a number leaves the other program
+full144.py  corner squares left out                            a number leaves the other program
+full144.py  weights of neighbours taken as equal               a number leaves the other program
+full144.py  Jacobian of the blocks left out                    a number leaves the other program
+full144.py  more corner squares than there are                 refused
+own144.py   bad squares from a larger angle                    refused
+own144.py   weights that fall too fast                         refused
+own144.py   smaller coupling constant beta                     refused
+own144.py   sum of b^2 below its true value                    refused
+own144.py   face inequality below its true value               refused
+own144.py   sign in the curl                                   refused
+own144.py   steps back and forth not cancelled                 a number leaves the other program
+own144.py   squares that touch a block miscounted              refused
+own144.py   constant of the crossing links                     a number leaves the other program
+own144.py   corner squares left out                            a number leaves the other program
+own144.py   Jacobian of the faces left out                     a number leaves the other program
+own144.py   blocks counted on one side only                    refused
+own144.py   exponential with half the exponent                 refused
+failures 0
+
+real	2m52.950s
+user	2m52.428s
+sys	0m0.374s

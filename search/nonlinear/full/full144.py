@@ -123,16 +123,17 @@ def region(last):
 
 
 def positive(m):
-    """is the symmetric matrix m (whole numbers over F) positive?  Elimination with rounding; the sum of the rounding errors, at most 2 per step and entry, is taken from the diagonal first"""
+    """is the symmetric matrix m (whole numbers over F) positive?  Elimination with rounding.  One step changes an entry by at most |s|/F + 1 too much, s an entry of the pivot row, so all steps together change the matrix by at most n * n * (largest |s|/F + 1) in norm.  That is taken from the diagonal first; the largest |s| is checked"""
     n = len(m)
     m = [[t for t in r] for r in m]
     for i in range(n):
-        m[i][i] -= 4 * n * n
+        m[i][i] -= 400 * n * n
     for k in range(n):
         p = m[k][k]
         if p <= 0:
             return False
         row = [(j, t) for j, t in enumerate(m[k][k + 1:], k + 1) if t]
+        need(all(abs(t) < 399 * F for j, t in row), "rounding errors")
         for i, t in row:
             c = t * F // p
             r = m[i]
@@ -257,7 +258,7 @@ print("single links: inside %s, between %s; shift %s; turn along a path <= %s; a
 # ---------------------------------------------------------------- section 5
 rc, rf = exp(r) - U, exp(r // 2 + 1) - U                              # relative differences of the weights at a corner and at one face
 cc = x(q(3, 2), rc, rc)
-cf = max(x(q(3, 2), rf, rf), x(q(55, 100), r, r))
+cf = max(x(q(3, 2), rf, rf), x(q(55, 100), r, r))                     # the second number belongs to face squares that touch a bad block, and it is the larger one
 need(cc >= cf and 21 * cc >= x(q(44, 10), r, r) and x(q(21, 20), cc) >= x(q(11, 10), r, r), "corner")
 far = exp(2 * r)                                                      # weights of a square and of a square that bounds it
 extra = x(21 * 27 * U, KP, KP, MEAN2)
@@ -300,8 +301,9 @@ c1 = coth(1)
 SUM1 = x(c1, c1, c1, c1)                                              # sum over the blocks of e^(-distance/RATE)
 e0 = dC + x(q(405, 100), eta)                                         # corner squares with z = 0
 t_low = (U // BENT) * (U // BENT) // (2 * U) * 999999 // 10 ** 6      # lower bound of 1 - cos(1/BENT)
-ADD = x(exp(r), 54 * SUM1, q(3, 4), e0, e0) + x(864 * U, q(11, 2), e0, e0) + x(x(KK, SIG, SIG, 21 * U), x(216 * SUM1, exp(r)), x(lam, 2 * eta), x(lam, 2 * eta))
-print("action of one bad square >= %s; added by the coarse field and the averages <= %s" % (power(t_low, True), power(ADD)))
+NEAR = x(864 * U, q(11, 2), e0, e0)                                   # the squares that touch a bad block
+ADD = x(exp(r), 54 * SUM1, q(3, 4), e0, e0) + NEAR + x(x(KK, SIG, SIG, 21 * U), x(216 * SUM1, exp(r)), x(lam, 2 * eta), x(lam, 2 * eta))
+print("action of one bad square >= %s; added by the coarse field and the averages <= %s, of this at squares that touch a bad block %s" % (power(t_low, True), power(ADD), power(NEAR)))
 need(4 * ADD <= t_low, "a quarter of the action of one bad square")
 
 # ---------------------------------------------------------------- the largest square of the repaired field

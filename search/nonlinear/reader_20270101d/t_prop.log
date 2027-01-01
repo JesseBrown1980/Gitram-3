@@ -1,0 +1,12 @@
+|Y| 1 tiny fields: largest increase of the action / allowed (t prime of this torus): start 0.001843922865270446 after ascent 0.0234
+    random : smallest (saved)/(sum u_p s_p): start 1.0744 after ascent 1.0310 (proof: 0.076)  largest square of W prime 0.000074 (<=0.00070)
+    near the bad block : smallest (saved)/(sum u_p s_p): start 1.0548 after ascent 1.0295 (proof: 0.076)  largest square of W prime 0.000049 (<=0.00070)
+    smooth, three colours : smallest (saved)/(sum u_p s_p): start 1.0743 after ascent 1.0303 (proof: 0.076)  largest square of W prime 0.000049 (<=0.00070)
+|Y| 3 tiny fields: largest increase of the action / allowed (t prime of this torus): start 0.002834576135792599 after ascent 0.0129
+    random : smallest (saved)/(sum u_p s_p): start 1.0549 after ascent 1.0294 (proof: 0.076)  largest square of W prime 0.000063 (<=0.00070)
+    near the bad block : smallest (saved)/(sum u_p s_p): start 1.0435 after ascent 1.0284 (proof: 0.076)  largest square of W prime 0.000047 (<=0.00070)
+    smooth, three colours : smallest (saved)/(sum u_p s_p): start 1.0551 after ascent 1.0287 (proof: 0.076)  largest square of W prime 0.000044 (<=0.00070)
+
+real	7m19.891s
+user	11m20.152s
+sys	0m49.957s

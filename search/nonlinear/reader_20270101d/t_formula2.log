@@ -1,0 +1,16 @@
+Y 1 inside (np.int64(7), np.int64(0), np.int64(2), np.int64(0), np.int64(0)) start -0.0000 largest left side / right side of (2) after ascent: -0.0000
+   largest over all good squares for this field -0.0000
+Y 1 face (np.int64(2), np.int64(8), np.int64(2), np.int64(7), np.int64(4)) start -45.1851 largest left side / right side of (2) after ascent: 0.0122
+   largest over all good squares for this field 0.0122
+Y 1 corner (np.int64(4), np.int64(1), np.int64(8), np.int64(2), np.int64(5)) start -34.6251 largest left side / right side of (2) after ascent: 0.0049
+   largest over all good squares for this field 0.0049
+Y 2 inside (np.int64(4), np.int64(4), np.int64(3), np.int64(1), np.int64(0)) start -0.0000 largest left side / right side of (2) after ascent: -0.0000
+   largest over all good squares for this field -0.0000
+Y 2 face (np.int64(7), np.int64(3), np.int64(1), np.int64(8), np.int64(4)) start -1.2231 largest left side / right side of (2) after ascent: 0.0384
+   largest over all good squares for this field 0.0384
+Y 2 corner (np.int64(8), np.int64(2), np.int64(2), np.int64(4), np.int64(0)) start -16.9086 largest left side / right side of (2) after ascent: 0.0068
+   largest over all good squares for this field 0.0068
+
+real	6m4.474s
+user	9m37.584s
+sys	0m24.669s

@@ -1,0 +1,15 @@
+full144.py  first derivative of the shift set to 0               moves a number
+full144.py  largest e_f set to 0                                 moves a number
+full144.py  face squares that touch Y: constant of (2) only      moves a number
+full144.py  second derivative of the shift, inside               moves a number
+full144.py  second derivative of the shift at corners            moves a number
+full144.py  factor 1.05 and 1.001                                moves a number
+full144.py  weights: e^r in place of e^2r                        moves a number
+full144.py  cost of the smallest eta left out                    NOT NOTICED by the comparison (output differs from the stored one)
+full144.py  densities left out                                   NOT NOTICED by the comparison (output differs from the stored one)
+full144.py  corner squares at Y with the coarse field left out   NOT NOTICED by the comparison
+own144.py   second derivative in the largest angle               moves a number
+own144.py   e^r set to 1                                         refused
+own144.py   densities left out                                   NOT NOTICED by the comparison (output differs from the stored one)
+own144.py   cost of the smallest eta left out                    NOT NOTICED by the comparison (output differs from the stored one)
+own144.py   four faces of a block, not eight                     moves a number
