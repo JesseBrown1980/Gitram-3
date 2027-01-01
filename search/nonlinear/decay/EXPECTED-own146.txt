@@ -1,0 +1,21 @@
+price of a bad block:
+  largest internal link                                      1.501*10^-5
+  largest crossing link                                      6.008*10^-5
+  share of the action that the weights cost                  4.110*10^-1
+  largest angle on the way                                   1.004*10^-5
+  action of one bad square, at least                         4.999*10^-11
+  action added by the coarse field and the averages          2.854*10^-12
+  of this at squares that touch a bad block                  5.145*10^-17
+  largest square of the repaired field                       1.990*10^-5
+  Jacobian                                                   4.712*10^9
+  change of the densities                                    8.385*10^7
+  the bad block itself                                       2.407*10^7
+  exponent of one bad block, at least                        4.160*10^10
+links near good blocks 1.501*10^-5 6.008*10^-5, walls of K 1.600*10^-5 6.300*10^-5
+cut: 17513546559552 squares, e^(-1499/25) <= 2.500*10^-26
+lost: bending 0.1946 0.0471; weights 0.2122 0.1376; turning 0.0005 0.0003; left 0.5829 0.8051
+floor 0.1272
+upper bound 25.7219
+frozen block 4.840*10^-8 beta + 10^4
+exponent of a bad block 4.160*10^10
+ACCEPTED
