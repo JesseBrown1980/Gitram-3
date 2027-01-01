@@ -2,7 +2,8 @@
    usage: sums145 name FILE        (FILE from witness145)
    The witness is a scalar field w on the links of a box of blocks, and numbers lambda on faces, both in units 2^-32.  Everything printed is computed from these whole numbers; the remainder of
        curl^T curl w = e - d(flow) + G^T lambda + rest
-   is exact.  Kinds of links 0..7 = i0..i3, c0..c3; kinds of squares 0..8 = s0..s2, f0..f2, k0..k2.  Units of all sums 2^-32, rounded up. */
+   is exact.  Squares are read from one fixed corner, which is not invariant under reflections; so WAY, TURNW and TURNB are given for all 16 orientations: bit a says that the corner is at the upper end in the direction a.
+   Kinds of links 0..7 = i0..i3, c0..c3; kinds of squares 0..8 = s0..s2, f0..f2, k0..k2.  Units of all sums 2^-32, rounded up. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -65,7 +66,7 @@ int main(int argc,char**argv){
     for(int it=0;it<40000;it++){ int ch=0; for(int x0=lo[0];x0<=hi[0];x0++)for(int x1=lo[1];x1<=hi[1];x1++)for(int x2=lo[2];x2<=hi[2];x2++)for(int x3=lo[3];x3<=hi[3];x3++){ int x[4]={x0,x1,x2,x3}; if(!rem3(x0)&&!rem3(x1)&&!rem3(x2)&&!rem3(x3)) continue; i64 s=site(x); i128 t=in[s]; int d=0;
         for(int a=0;a<4;a++){ if(rem3(x[a])<1){ t+=fl[s+str[a]]; d++; } if(rem3(x[a])>-1){ t+=fl[s-str[a]]; d++; } }
         i64 v=(i64)(t>=0?(t+d/2)/d:-((-t+d/2)/d)); if(v!=fl[s]){ fl[s]=v; ch=1; } } if(!ch) break; }
-    { SITES{ HERE for(int a=0;a<4;a++) if(rem3(c[a])<1&&i_[a]+1<n_[a]&&(fl[s]||fl[s+str[a]])) g[4*s+a]+=(fl[s]-fl[s+str[a]])/4096; } }
+    { SITES{ HERE for(int a=0;a<4;a++) if(rem3(c[a])<1&&i_[a]+1<n_[a]&&(fl[s]||fl[s+str[a]])) g[4*s+a]+=(fl[s]>>12)-(fl[s+str[a]]>>12); } }
     free(fl); free(in); }
   /* remainder */
   i128 RES[8]={0}; { i128*z=malloc(16*4*V); for(i64 l=0;l<4*V;l++) z[l]=(i128)g[l]*DEN;
@@ -80,21 +81,25 @@ int main(int argc,char**argv){
       if(!ce) DIV[0]+=iabs(d); }
     for(i64 l=0;l<4*V;l++) SUM[0]+=iabs(fs[l]); free(fs); }
   /* squares */
-  i128 CURL[9]={0},OWN[9][8]={{0}},PAIR[8][8]={{0}},EDGE[8]={0},TURNW[9]={0},TURNB[8]={0},WW[8]={0}; i128 GROUP[1]={0},DEFECT[1]={0}; i64*gr=calloc(6*V,8); int b0[4]; for(int a=0;a<4;a++) b0[a]=block(p0[a]);
+  static i128 OWN[16][9][8],TURNW[16][9],TURNB[16][8]; i128 CURL[9]={0},PAIR[8][8]={{0}},EDGE[8]={0},WW[8]={0}; i128 GROUP[1]={0},DEFECT[1]={0}; i64*gr=calloc(6*V,8); int b0[4],home[16][4]; for(int a=0;a<4;a++) b0[a]=block(p0[a]);
+  for(int o=0;o<16;o++) for(int a=0;a<4;a++) home[o][a]=block(p0[a]+((o>>a&1)&&(a==0||(a==1&&!link))));             /* block of the corner of the observed square, or of the source of the observed link */
   { SITES{ HERE for(int a=0;a<4;a++) WW[link_kind(c,a)]+=iabs(w[4*s+a]);
       for(int k=0;k<6;k++){ int a=PA[k],b=PB[k]; if(i_[a]+1>=n_[a]||i_[b]+1>=n_[b]) continue;
         int xa[4],xb[4]; memcpy(xa,c,sizeof xa); memcpy(xb,c,sizeof xb); xa[a]++; xb[b]++;
         i64 W[4]={iabs(w[4*s+a]),iabs(w[4*(s+str[a])+b]),iabs(w[4*(s+str[b])+a]),iabs(w[4*s+b])}; i64 f=F[6*s+k],af=iabs(f); if(!(W[0]|W[1]|W[2]|W[3])) continue;
         int K[4]={link_kind(c,a),link_kind(xa,b),link_kind(xb,a),link_kind(c,b)},q=square_kind(c,a,b);
         CURL[q]+=af;
-        /* twice the way from the base corner to the middle of each link: itself, or the link before it twice and itself */
-        OWN[q][K[0]]+=W[0]; OWN[q][K[1]]+=W[1]; OWN[q][K[0]]+=2*W[1]; OWN[q][K[2]]+=W[2]; OWN[q][K[3]]+=2*W[2]; OWN[q][K[3]]+=W[3];
+        for(int o=0;o<16;o++){ int sa=o>>a&1,sb=o>>b&1;
+          int na=sb?2:0,fa_=sb?0:2,nb=sa?1:3,fb=sa?3:1;                  /* links along a and b: at the corner, and opposite */
+          /* twice the way from the corner to the middle of each link: itself, or the link before it twice and itself */
+          OWN[o][q][K[na]]+=W[na]; OWN[o][q][K[nb]]+=W[nb]; OWN[o][q][K[fb]]+=W[fb]; OWN[o][q][K[na]]+=2*W[fb]; OWN[o][q][K[fa_]]+=W[fa_]; OWN[o][q][K[nb]]+=2*W[fa_];
+          /* an opposite link is turned by the link before it, if this crosses a face: twice the turn = sum of the transverse distances of its block from home */
+          int y[4]; memcpy(y,c,sizeof y); y[a]+=sa; y[b]+=sb; i64 ta=0,tb=0;
+          if(K[na]>3) for(int m=0;m<4;m++) if(m!=a) ta+=iabs(block(y[m])-home[o][m]);
+          if(K[nb]>3) for(int m=0;m<4;m++) if(m!=b) tb+=iabs(block(y[m])-home[o][m]);
+          TURNW[o][q]+=ta*W[fb]+tb*W[fa_]; TURNB[o][K[fb]]+=ta*af; TURNB[o][K[fa_]]+=tb*af; }
         for(int u=0;u<4;u++) for(int v=u+1;v<4;v++) PAIR[K[u]<K[v]?K[u]:K[v]][K[u]<K[v]?K[v]:K[u]]+=af;
         if(q>=6) for(int u=0;u<4;u++) EDGE[K[u]]+=af;
-        /* link 1 is turned by link 0 and link 2 by link 3, if these cross a face: twice the turn = sum of the transverse distances of the block from the base block */
-        i64 ta=0,tb=0; if(K[0]>3) for(int m=0;m<4;m++) if(m!=a) ta+=iabs(block(c[m])-b0[m]);
-        if(K[3]>3) for(int m=0;m<4;m++) if(m!=b) tb+=iabs(block(c[m])-b0[m]);
-        TURNW[q]+=ta*W[1]+tb*W[2]; TURNB[K[1]]+=ta*af; TURNB[K[2]]+=tb*af;
         if(q>=6){ int x[4]; for(int m=0;m<4;m++) x[m]=3*block(c[m]); i64 h=site(x); if(h<0) die("coarse square"); gr[6*h+k]+=f; } } } }
   if(ty=='k'){ int x[4]; for(int m=0;m<4;m++) x[m]=3*b0[m]; i64 h=6*site(x); for(i64 l=0;l<6*V;l++){ GROUP[0]+=iabs(gr[l]); DEFECT[0]+=iabs(gr[l]-(l==h?ONE:0)); } } else for(i64 l=0;l<6*V;l++) GROUP[0]+=iabs(gr[l]);
   /* paths: sum over links, faces and paths through the link of |w| times the number of links of each kind on the path */
@@ -105,7 +110,7 @@ int main(int argc,char**argv){
       for(int k=0;k<8;k++) WORD[k]+=su*t[k]; }
   for(int k=0;k<8;k++) WORD[k]=up(WORD[k],DEN);
   printf("NAME %s\n",nm); row("LINKS",WW,8); row("REST",RES,8); row("DIVERGENCE",DIV,1); row("FACESUM",SUM,1); row("CURL",CURL,9); row("GROUP",GROUP,1); if(ty=='k') row("DEFECT",DEFECT,1);
-  for(int q=0;q<9;q++){ char b[12]; snprintf(b,12,"WAY %d",q); row(b,OWN[q],8); }
+  for(int o=0;o<16;o++) for(int q=0;q<9;q++){ char b[16]; snprintf(b,16,"WAY %d %d",o,q); row(b,OWN[o][q],8); }
   for(int u=0;u<8;u++){ char b[12]; snprintf(b,12,"PAIR %d",u); row(b,PAIR[u],8); }
-  row("EDGE",EDGE,8); row("TURNW",TURNW,9); row("TURNB",TURNB,8); row("WORD",WORD,8); printf("END\n");
+  row("EDGE",EDGE,8); row("WORD",WORD,8); for(int o=0;o<16;o++){ char b[16]; snprintf(b,16,"TURNW %d",o); row(b,TURNW[o],9); snprintf(b,16,"TURNB %d",o); row(b,TURNB[o],8); } printf("END\n");
   return 0; }

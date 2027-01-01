@@ -1,0 +1,34 @@
+sums of the two chains equal
+close145.py accepts, output as stored
+own145.py accepts, output as stored
+tables as stored, 72 closing numbers of both chains equal up to 0.01
+sums145.c    sign in the curl                              a row leaves the other chain
+sums145.c    way around the square too short               a row leaves the other chain
+sums145.c    turn from the wrong distance                  a row leaves the other chain
+sums145.c    sign of the multipliers                       a row leaves the other chain
+sums145.c    no cancellation in a coarse square            a row leaves the other chain
+sums145.c    steps back and forth not cancelled            refused
+own145.c     one link forgotten on the way                 a row leaves the other chain
+own145.c     flow inside the blocks left out               a row leaves the other chain
+own145.c     sign of the force                             a row leaves the other chain
+own145.c     the defect itself left out                    a row leaves the other chain
+close145.py  coarse field too rough                        refused
+close145.py  angle above the stated one                    refused
+close145.py  constant of the logarithm                     a number leaves the other chain
+close145.py  force on a face left out                      a number leaves the other chain
+close145.py  shifts at a corner left out                   a number leaves the other chain
+close145.py  turn of the velocities left out               a number leaves the other chain
+close145.py  remainder of the witness left out             a number leaves the other chain
+own145.py    coarse field too rough                        refused
+own145.py    constant of the logarithm                     a number leaves the other chain
+own145.py    corner force on a face left out               a number leaves the other chain
+own145.py    source left out                               a number leaves the other chain
+own145.py    remainder of the witness left out             a number leaves the other chain
+table        GROUP of k2 doubled                           refused
+table        DEFECT of k2 doubled                          refused
+table        WAY 8 of k2 doubled                           refused
+table        PAIR 7 of k2 doubled                          refused
+table        EDGE of k2 doubled                            a number leaves the other chain
+table        WORD of k2 doubled                            refused
+witness      one number changed by 16777216/2^32           larger remainder in both chains
+damaged copies 29 failures 0

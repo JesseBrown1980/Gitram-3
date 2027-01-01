@@ -2,7 +2,7 @@
 """Replay of Draft 8: makes the seventeen witnesses, runs both chains from the sources, compares them with the stored outputs and with each other, and tries damaged copies.
 Chain 1: witness145.c, sums145.c, close145.py.  Chain 2: the same witnesses, own145.c, own145.py.  A witness is only a list of whole numbers; each chain computes its exact remainder.
 A damaged copy has to be refused, or a number has to leave the other chain: rows of the sums by more than one part in a million (the remainder by more than one in a thousand), closing numbers by more than 0.01.
-usage: python3 -B test_background.py [--write] [--witnesses DIRECTORY]      (about six minutes on two processors; an existing directory of witnesses is used again)"""
+usage: python3 -B test_background.py [--write] [--witnesses DIRECTORY]      (about ten minutes on two processors; an existing directory of witnesses is used again)"""
 import os
 import subprocess
 import sys
@@ -15,12 +15,15 @@ NAMES = "s0 s1 s2 f0 f1 f2 k0 k1 k2 i0 i1 i2 i3 c0 c1 c2 c3".split()
 LAST = {"close145.py": "PASS", "own145.py": "ACCEPTED"}
 C_BAD = [  # program, old, new, what; tried on the witnesses k2 and c3
     ("sums145.c", "+w[4*(s+str[a])+b]-w[4*(s+str[b])+a]-w[4*s+b]; } } }", "+w[4*(s+str[a])+b]-w[4*(s+str[b])+a]+w[4*s+b]; } } }", "sign in the curl"),
-    ("sums145.c", "OWN[q][K[3]]+=2*W[2];", "OWN[q][K[3]]+=W[2];", "way around the square too short"),
+    ("sums145.c", "OWN[o][q][K[nb]]+=2*W[fa_];", "OWN[o][q][K[nb]]+=W[fa_];", "way around the square too short"),
     ("sums145.c", "if(m!=a) ta+=", "if(m==a) ta+=", "turn from the wrong distance"),
+    ("sums145.c", "int sa=o>>a&1,sb=o>>b&1;", "int sa=0,sb=0;", "mirror images forgotten"),
+    ("sums145.c", "home[o][a]=block(p0[a]+", "home[o][a]=block(p0[a]+0*", "corner of the observed square not moved"),
     ("sums145.c", "-=(i128)v*lam[f]; }", "+=(i128)v*lam[f]; }", "sign of the multipliers"),
     ("sums145.c", "gr[6*h+k]+=f;", "gr[6*h+k]+=af;", "no cancellation in a coarse square"),
     ("sums145.c", "s[n-1]==-m) n--;", "s[n-1]==m) n--;", "steps back and forth not cancelled"),
-    ("own145.c", "if(role==2) WAY[ks][kd[3]]+=2*ab(v);", "", "one link forgotten on the way"),
+    ("own145.c", "WAY[corner][ks][kv]+=2*ab(v);", "WAY[corner][ks][kv]+=ab(v);", "one link passed only once on the way"),
+    ("own145.c", "if((corner>>b&1)==side) continue;", "if(side==0) continue;", "mirror images forgotten"),
     ("own145.c", "if(mine<4) force+=pot[s]-pot[s+step[a]];", "", "flow inside the blocks left out"),
     ("own145.c", "int sign=role<2?1:-1;", "int sign=1;", "sign of the force"),
     ("own145.c", "DEFECT+=ab(g-(here?ONE:0));", "DEFECT+=ab(g);", "the defect itself left out"),
@@ -31,16 +34,18 @@ P_BAD = [
     ("close145.py", "C = q(11, 10)", "C = q(1, 10)", "constant of the logarithm"),
     ("close145.py", "force = 54 * max(angle[6:]) + 108 * x(bc + bi, max(angle[3:6]))", "force = 54 * 0", "force on a face left out"),
     ("close145.py", "+ 4 * s] * 3\n", "] * 3\n", "shifts at a corner left out"),
-    ("close145.py", "sum(x(angle[k], dot(t[\"WAY\", k], b)) for k in range(9)),", "0,", "turn of the velocities left out"),
+    ("close145.py", "sum(x(angle[k], dot(t[\"WAY\", o, k], b)) for k in range(9)),", "0,", "turn of the velocities left out"),
+    ("close145.py", "for o in range(16)]", "for o in range(1)]", "one corner only, no mirror images"),
     ("close145.py", "dot(t[\"REST\"], sig),", "0,", "remainder of the witness left out"),
     ("own145.py", "((2500, 680),", "((2380, 1),", "coarse field too rough"),
-    ("own145.py", "quadratic += 11 * sum(t[\"pairs\"]", "quadratic += 1 * sum(t[\"pairs\"]", "constant of the logarithm"),
+    ("own145.py", "quadratic = 11 * sum(t[\"pairs\"]", "quadratic = 1 * sum(t[\"pairs\"]", "constant of the logarithm"),
     ("own145.py", "push = 54 * max(size[6:])", "push = 0 * max(size[6:])", "corner force on a face left out"),
     ("own145.py", "up(t[\"GROUP\"][0] * N, Q) + common", "common", "source left out"),
     ("own145.py", "common += up(inside(t[\"REST\"], link), Q)", "", "remainder of the witness left out"),
+    ("own145.py", "zip(t[\"ways\"], t[\"turns\"]):", "zip(t[\"ways\"][:1], t[\"turns\"]):", "one corner only, no mirror images"),
 ]
 # rows of the witness k2, factor 2 for the largest entry.  CURL, TURNW and TURNB enter only small terms: doubling one of their numbers moves no closing number by 0.01; they are protected by the comparison of the two tables
-T_BAD = ["GROUP", "DEFECT", "WAY 8", "PAIR 7", "EDGE", "WORD"]
+T_BAD = ["GROUP", "DEFECT", "WAY 5 8", "PAIR 7", "EDGE", "WORD"]
 
 
 def call(*a):
@@ -64,7 +69,7 @@ def same(a, b):
 
 
 def numbers(name, out):
-    """the 72 closing numbers, in thousandths: nine squares, eight links and the shift, for four coarse angles"""
+    """the 90 closing numbers, in thousandths: nine squares, eight links and the shift, for five coarse angles"""
     got = []
     lines = out.split("\n")
     if name == "own145.py":
@@ -80,7 +85,7 @@ def numbers(name, out):
 
 
 def close(a, b):
-    return len(a) == len(b) == 72 and all(abs(s - t) <= 10 for s, t in zip(a, b))
+    return len(a) == len(b) == 90 and all(abs(s - t) <= 10 for s, t in zip(a, b))
 
 
 def main():
@@ -126,7 +131,7 @@ def main():
         good = {k: numbers(k, v) for k, v in out.items()}
         ok = ok and close(good["close145.py"], good["own145.py"])
         failures += not ok
-        print("tables as stored, 72 closing numbers of both chains equal up to 0.01" if ok else "tables or closing numbers DIFFERENT")
+        print("tables as stored, 90 closing numbers of both chains equal up to 0.01" if ok else "tables or closing numbers DIFFERENT")
 
         def c_bad(item):
             i, (name, old, new, what) = item

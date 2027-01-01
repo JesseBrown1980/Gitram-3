@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The background exists, second closing program, derived again from the text of Draft 8.  Whole numbers only, no code of close145.py.
 All bounds are kept as multiples of the coarse angle d = 1/D, over N = 10^15; products of two lengths get the factor 1/D.  So one run serves every coarse angle up to 1/D.
+The lattice is reflected to bring a square to the place of its witness; the corner from which squares are read goes along, so sixteen sums are compared and the largest counts.
 usage: python3 -I -B own145.py TABLES          (TABLES: the outputs of own145, one after the other)"""
 import sys
 from itertools import permutations, product
@@ -36,9 +37,12 @@ def load(name):
                     key += "+"
                 table[key] = []
         halt(name not in out and "END" in table, "table " + name)
-        ways, pairs = [v for k, v in table.items() if k.startswith("WAY")], [v for k, v in table.items() if k.startswith("PAIR")]
-        halt([v[0] for v in ways] == list(range(9)) and [v[0] for v in pairs] == list(range(8)), "rows of " + name)
-        table["ways"], table["pairs"] = [v[1:] for v in ways], [v[1:] for v in pairs]
+        take = lambda word: [v for k, v in table.items() if k.startswith(word)]
+        ways, pairs, tw, tb = take("WAY"), take("PAIR"), take("TURNW"), take("TURNB")
+        halt([v[:2] for v in ways] == [[c, k] for c in range(16) for k in range(9)] and [v[0] for v in pairs] == list(range(8)), "rows of " + name)
+        halt([v[0] for v in tw] == [v[0] for v in tb] == list(range(16)), "turns of " + name)
+        table["ways"], table["pairs"] = [[v[2:] for v in ways[9 * c:9 * c + 9]] for c in range(16)], [v[1:] for v in pairs]
+        table["turns"] = [(a[1:], b[1:]) for a, b in zip(tw, tb)]
         out[name] = table
     halt(list(out) == ORDER, "names")
     return out
@@ -114,13 +118,17 @@ def image(D, square, corner, link):
     for name in ORDER:
         t = DATA[name]
         inside = lambda row, v: sum(a * b for a, b in zip(row, v))
-        quadratic = sum(size[k] * inside(t["ways"][k], full) for k in range(9)) * 10
-        quadratic += 11 * sum(t["pairs"][i][k] * full[i] * full[k] for i in range(8) for k in range(8))
+        quadratic = 11 * sum(t["pairs"][i][k] * full[i] * full[k] for i in range(8) for k in range(8))
         quadratic += 11 * N * inside(t["EDGE"], full)
         common = up(quadratic, 10 * N * D * Q) + up(4 * shift * sum(t["CURL"][6:]), Q)
         common += up(sum(a * b * b * b for a, b in zip(t["CURL"], size)), 6 * N * N * D * D * Q)
         common += up(up(inside(t["WORD"], full) * N * D, N * D - longest) * push, N * D * Q)
-        common += up(1005 * (inside(t["TURNW"], [up(1001 * v, 1000) for v in size]) + inside(t["TURNB"], link)), 1000 * D * Q)
+        worst = 0
+        for way, (w, f) in zip(t["ways"], t["turns"]):
+            carried = sum(v * inside(row, full) for v, row in zip(size, way))
+            turned = 1005 * (inside(w, [up(1001 * v, 1000) for v in size]) + inside(f, link))
+            worst = max(worst, up(carried, N * D * Q) + up(turned, 1000 * D * Q))
+        common += worst
         common += up(inside(t["REST"], link), Q)
         common += up(30 * max(size + square) * (6 * t["DIVERGENCE"][0] + t["FACESUM"][0]), Q)
         result[name] = up(t["GROUP"][0] * N, Q) + common
@@ -150,6 +158,6 @@ def bound(D, goal):
 
 if __name__ == "__main__":
     DATA = load(sys.argv[1])
-    for D, goal in ((2500, 680), (10000, 3000), (60000, 20000), (300000000, 100000000)):
+    for D, goal in ((2500, 680), (10000, 3000), (60000, 20000), (64000, 22000), (300000000, 100000000)):
         bound(D, goal)
     print("ACCEPTED")

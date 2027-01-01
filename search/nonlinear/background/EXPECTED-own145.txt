@@ -1,5 +1,6 @@
-coarse angle <= 1/2500: squares 0.997 0.926 0.943 1.500 1.559 1.635 2.192 2.906 3.634; links 0.542 0.614 0.731 0.856 0.950 1.798 2.568 3.238; shift 0.010 (multiples of the coarse angle); largest square <= 1/687
-coarse angle <= 1/10000: squares 0.596 0.605 0.621 1.055 1.092 1.124 1.642 2.304 2.971; links 0.313 0.407 0.497 0.590 0.667 1.336 1.920 2.426; shift 0.002 (multiples of the coarse angle); largest square <= 1/3365
-coarse angle <= 1/60000: squares 0.542 0.561 0.577 0.994 1.028 1.055 1.569 2.223 2.883; links 0.282 0.379 0.465 0.554 0.629 1.273 1.832 2.316; shift 0.001 (multiples of the coarse angle); largest square <= 1/20818
-coarse angle <= 1/300000000: squares 0.532 0.554 0.570 0.984 1.017 1.043 1.556 2.209 2.867; links 0.276 0.374 0.460 0.547 0.622 1.262 1.817 2.296; shift 0.001 (multiples of the coarse angle); largest square <= 1/104667616
+coarse angle <= 1/2500: squares 1.009 0.940 0.962 1.513 1.580 1.667 2.204 2.921 3.657; links 0.548 0.620 0.740 0.869 0.956 1.807 2.587 3.269; shift 0.010 (multiples of the coarse angle); largest square <= 1/683
+coarse angle <= 1/10000: squares 0.597 0.606 0.623 1.056 1.093 1.128 1.642 2.304 2.973; links 0.313 0.407 0.498 0.591 0.667 1.336 1.921 2.429; shift 0.002 (multiples of the coarse angle); largest square <= 1/3364
+coarse angle <= 1/60000: squares 0.542 0.562 0.578 0.995 1.028 1.056 1.569 2.223 2.883; links 0.282 0.379 0.466 0.554 0.629 1.273 1.832 2.316; shift 0.001 (multiples of the coarse angle); largest square <= 1/20817
+coarse angle <= 1/64000: squares 0.541 0.561 0.577 0.994 1.028 1.055 1.568 2.222 2.882; links 0.281 0.378 0.465 0.553 0.628 1.272 1.831 2.315; shift 0.001 (multiples of the coarse angle); largest square <= 1/22212
+coarse angle <= 1/300000000: squares 0.532 0.554 0.570 0.984 1.017 1.043 1.556 2.209 2.867; links 0.276 0.374 0.460 0.547 0.622 1.262 1.817 2.296; shift 0.001 (multiples of the coarse angle); largest square <= 1/104667614
 ACCEPTED

@@ -1,6 +1,7 @@
 /* Draft 8, second program for the sums over a witness, derived again from the text.  Whole numbers only; no code of sums145.c.
    usage: own145 name FILE
    Everything is done link by link: for each link of the box its six squares are looked up one after the other, and for the paths of a face all orders are walked through for every face.
+   The corner from which squares are read may be any of 16 (one end for each axis); a link is near the corner or opposite to it, and only an opposite link is reached over another one and turned.
    Output: the same quantities as sums145, in the same units 2^-32, rounded up. */
 #include <stdint.h>
 #include <stdio.h>
@@ -64,7 +65,7 @@ int main(int argc,char**argv){
   for(int m=0;m<46656;m++) for(int i=0;i<WAYS[m].n;i++) visit[PLACE(WAYS[m].x[i][0],WAYS[m].x[i][1],WAYS[m].x[i][2],WAYS[m].x[i][3],WAYS[m].a[i])]+=WAYS[m].s[i];
   Y*mult=calloc(4*total,16); for(Z k=0;k<faces;k++) if(la[k]){ int mu=(int)fc[6*k+4]; for(int x0=-1;x0<5;x0++)for(int x1=-1;x1<2;x1++)for(int x2=-1;x2<2;x2++)for(int x3=-1;x3<2;x3++)for(int a=0;a<4;a++){ Z v=visit[PLACE(x0,x1,x2,x3,a)]; if(!v) continue;
       int c[4]={x0,x1,x2,x3}; int h=c[0]; c[0]=c[mu]; c[mu]=h; P p; for(int b=0;b<4;b++) p.x[b]=c[b]+3*(int)fc[6*k+b]; if(!inside(p)) stop("window"); mult[4*at(p)+(a==0?mu:a==mu?0:a)]+=(Y)v*la[k]; } }
-  Y LINKS[8]={0},REST[8]={0},DIV=0,FACE=0,CURL[9]={0},WAY[9][8]={{0}},PAIR[8][8]={{0}},EDGE[8]={0},TURNW[9]={0},TURNB[8]={0},WORD[8]={0},GROUP=0,DEFECT=0;
+  Y LINKS[8]={0},REST[8]={0},DIV=0,FACE=0,CURL[9]={0},PAIR[8][8]={{0}},EDGE[8]={0},WORD[8]={0},GROUP=0,DEFECT=0; static Y WAY[16][9][8],TURNW[16][9],TURNB[16][8];
   for(Z s=0;s<total;s++){ P p=from(s);
     for(int a=0;a<4;a++){ Y force=0; int mine=kind1(p,a); Z v=w[4*s+a]; LINKS[mine]+=ab(v); if(!inside(to(p,a,1))){ if(v||mult[4*s+a]) stop("rim"); continue; }
       for(int b=0;b<4;b++) if(b!=a) for(int side=0;side<2;side++){ P q=side?to(p,b,-1):p; int c=a<b?a:b,d=a<b?b:a; Z k=curl(q,c,d);
@@ -73,10 +74,12 @@ int main(int argc,char**argv){
         int ks=kind2(q,c,d); P other[4]={q,to(q,c,1),to(q,d,1),q}; int axis[4]={c,d,c,d}; int kd[4]; for(int i=0;i<4;i++) kd[i]=kind1(other[i],axis[i]);
         Z big=ab(k); if(kd[role]!=mine) stop("role");
         CURL[ks]+=big;                                                 /* every square is met four times */
-        WAY[ks][mine]+=ab(v); if(role==1) WAY[ks][kd[0]]+=2*ab(v); if(role==2) WAY[ks][kd[3]]+=2*ab(v);
+        for(int corner=0;corner<16;corner++){ WAY[corner][ks][mine]+=ab(v); if((corner>>b&1)==side) continue;       /* near the corner: read directly */
+          P via=to(q,a,corner>>a&1); int kv=kind1(via,b); WAY[corner][ks][kv]+=2*ab(v);                              /* reached over the link along b at the corner */
+          if(kv>3){ Z t=0; for(int i=0;i<4;i++) if(i!=b){ int start=o.x[i]+((corner>>i&1)&&(i==0||(i==1&&!is_link))); t+=ab(which(via.x[i])-which(start)); } TURNW[corner][ks]+=(Y)t*ab(v); TURNB[corner][mine]+=(Y)t*big; } }
         for(int i=0;i<4;i++) if(i!=role) PAIR[mine<kd[i]?mine:kd[i]][mine<kd[i]?kd[i]:mine]+=big;      /* every pair twice */
         if(ks>5) EDGE[mine]+=big;
-        int via=role==1?c:role==2?d:-1; if(via>=0&&kind1(q,via)>3){ Z t=0; for(int i=0;i<4;i++) if(i!=via) t+=ab(which(q.x[i])-home[i]); TURNW[ks]+=(Y)t*ab(v); TURNB[mine]+=(Y)t*big; } }
+ }
       if(is_link&&a==0&&s==at(o)) force-=ONE;
       if(mine<4) force+=pot[s]-pot[s+step[a]];
       Y r=force*46656-mult[4*s+a]; if(r<0) r=-r; REST[mine]+=(r+46655)/46656; }
@@ -94,6 +97,6 @@ int main(int argc,char**argv){
         if(any) for(int i=0;i<6*27*4;i++) if(mag[i]) for(int k=0;k<8;k++) sum[k]+=(Y)mag[i]*tally[8*i+k]; }
     for(int k=0;k<8;k++) WORD[k]=(sum[k]+46655)/46656; }
   printf("NAME %s\n",name); say("LINKS",LINKS,8,1); say("REST",REST,8,1); say("DIVERGENCE",&DIV,1,1); say("FACESUM",&FACE,1,1); say("CURL",CURL,9,4); say("GROUP",&GROUP,1,1); if(name[0]=='k') say("DEFECT",&DEFECT,1,1);
-  char t[16]; for(int q=0;q<9;q++){ snprintf(t,16,"WAY %d",q); say(t,WAY[q],8,1); } for(int q=0;q<8;q++){ snprintf(t,16,"PAIR %d",q); say(t,PAIR[q],8,2); }
-  say("EDGE",EDGE,8,1); say("TURNW",TURNW,9,1); say("TURNB",TURNB,8,1); say("WORD",WORD,8,1); puts("END");
+  char t[16]; for(int c=0;c<16;c++) for(int q=0;q<9;q++){ snprintf(t,16,"WAY %d %d",c,q); say(t,WAY[c][q],8,1); } for(int q=0;q<8;q++){ snprintf(t,16,"PAIR %d",q); say(t,PAIR[q],8,2); }
+  say("EDGE",EDGE,8,1); say("WORD",WORD,8,1); for(int c=0;c<16;c++){ snprintf(t,16,"TURNW %d",c); say(t,TURNW[c],9,1); snprintf(t,16,"TURNB %d",c); say(t,TURNB[c],8,1); } puts("END");
   return 0; }

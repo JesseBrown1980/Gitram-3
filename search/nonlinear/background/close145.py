@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The background exists, first closing program of Draft 8: the twenty inequalities of section 5, from the sums over the seventeen witnesses.  Whole numbers only.
+A square is read from one fixed corner; seen from the position of the witness this may be any of 16 corners (one end for each axis).  Every bound is the largest of the sixteen.
 usage: python3 -I -B close145.py TABLES          (TABLES: the outputs of sums145, one after the other)"""
 import sys
 from itertools import permutations, product
@@ -29,7 +30,9 @@ def read(path):
             need(not now, "one witness twice")
         elif w[0] == "END":
             now["END"] = ()
-        elif w[0] in ("WAY", "PAIR"):
+        elif w[0] == "WAY":
+            now["WAY", int(w[1]), int(w[2])] = tuple(map(int, w[3:]))
+        elif w[0] in ("PAIR", "TURNW", "TURNB"):
             now[w[0], int(w[1])] = tuple(map(int, w[2:]))
         else:
             now[w[0]] = tuple(map(int, w[1:]))
@@ -122,12 +125,15 @@ def step(d, rho, phi, sig):
     out, defect = [], []
     for name in SQUARES + LINKS:
         t = TABLE[name]
+        corner = [(sum(x(angle[k], dot(t["WAY", o, k], b)) for k in range(9)),             # the velocities are turned on the way around the square
+                   x(turn, dot(t["TURNW", o], bent) + dot(t["TURNB", o], sig))) for o in range(16)]     # the coarse field turns the frames
+        way, frames = max(corner, key=sum)
         rest = [
-            sum(x(angle[k], dot(t["WAY", k], b)) for k in range(9)),                       # the velocities are turned on the way around the square
+            way,
             sum(-(-t["CURL"][k] * x(angle[k], angle[k], angle[k]) // (6 * S)) for k in range(9)),   # sine against angle
             x(C, sum(x(b[i], dot(t["PAIR", i], b)) for i in range(8))) + x(C, d, dot(t["EDGE"], b)) - (-4 * s * sum(t["CURL"][6:]) // S),   # the logarithm of the square
             x(over(dot(t["WORD"], b), T - most), force),                                   # the shift moves with the test field
-            x(turn, dot(t["TURNW"], bent) + dot(t["TURNB"], sig)),                         # the coarse field turns the frames
+            frames,
             dot(t["REST"], sig),                                                           # remainder of the witness
             30 * x(size, -(-(6 * t["DIVERGENCE"][0] + t["FACESUM"][0]) * T // S)),         # the witness is put into the slice
         ]
@@ -167,7 +173,7 @@ def solve(inverse):
 
 if __name__ == "__main__":
     TABLE = read(sys.argv[1])
-    for inverse, goal in ((2500, 680), (10000, 3000), (60000, 20000), (300000000, 100000000)):
+    for inverse, goal in ((2500, 680), (10000, 3000), (60000, 20000), (64000, 22000), (300000000, 100000000)):
         worst, d, link = solve(inverse)
         need(worst * goal <= T, "the angle of the theorem")
     print("PASS")
