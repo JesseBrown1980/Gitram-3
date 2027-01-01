@@ -18,7 +18,7 @@ Left: the large ball is the allowed size of one link, 1/173; the cloud has the s
 
 **To turn it yourself:** download [view3d/index.html](search/nonlinear/view3d/index.html) and open it in any browser. It is one file and needs no installation.
 
-**Status:** Draft 4 is a draft. [DRAFT-4.md](search/nonlinear/DRAFT-4.md) says what has been read and checked. It concerns one blocking step at weak coupling for a measure cut off at the set; the continuum problem is open.
+**Status:** Draft 4 was read by a second AI, which found its theorem correct as stated; there is no human or outside review. [DRAFT-4.md](search/nonlinear/DRAFT-4.md) says what has been read and checked. It concerns one blocking step at weak coupling for a measure cut off at the set; the continuum problem is open.
 
 ## Source lineage
 - [GitRAM 2](https://github.com/JesseBrown1980/Gitram-2/tree/cab6c9c56c201f55533eef9041a4266cec36cb98) — imported source snapshot, including HEB-C, Hilbra, HTTP-0, HBI/HBP and 20-slot planning.

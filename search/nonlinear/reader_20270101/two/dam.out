@@ -1,0 +1,23 @@
+undamaged k2 chains differ: None
+undamaged c3 chains differ: None
+replay response141.c k2 'sn[4]={1,1,-1,-1}' | row changes | chains: noticed at PARTS first | sum test of average141 ok
+replay response141.c k2 'acc[fz[m]]-=la*kq[m];' | row changes | chains: NOT NOTICED | sum test of average141 ok
+replay response141.c k2 'if(j<i) KS[e[i]][e[j]]+=' | row changes | chains: noticed at PARTS first | sum test of average141 ok
+replay response141.c k2 'z[fl[f][e_]]-=(i128)G0[e_]*lam[f];' | row changes | chains: noticed at RESIDUAL | sum test of average141 ok
+replay response141.c k2 'A[C[bo[i]]]+=(i128)th*iabs(cu);' | row changes | chains: NOT NOTICED | sum test of average141 REFUSES
+replay response141.c c3 'A[(int)lc[l]]+=z; pg+=z;' | row changes | chains: noticed at A 2 | sum test of average141 REFUSES
+replay response141.c c3 'A[(int)lc[l]]+=(i128)z<<HS;' | row changes | chains: noticed at A 1 | sum test of average141 REFUSES
+replay response141.c k2 '+(i128)4*th*km*sw;' | row changes | chains: noticed at PARTS second | sum test of average141 ok
+replay response141.c k2 'aw2[fl[f][crl[k]]]+=vf[f];' | row changes | chains: noticed at NORM2 | sum test of average141 ok
+replay sums141.c k2 'SG[4]={1,1,-1,-1}' | row changes | chains: noticed at PARTS first | 
+replay sums141.c k2 'acc[pos[g][e]]-=(Y)la' | row changes | chains: NOT NOTICED | 
+replay sums141.c k2 'order[a][b]+=(j<i?1:-1)' | row changes | chains: noticed at PARTS first | 
+replay sums141.c k2 '+w[4*(s+st[a])+b]-w[4*s+b]' | row changes | chains: noticed at RESIDUAL | 
+replay sums141.c k2 'curved[c]+=(Y)th*ab(cu);' | row changes | chains: noticed at PARTS curvature | 
+replay sums141.c c3 'A[(int)kl[l]]+=t; flowcost+=t;' | row changes | chains: noticed at A 2 | 
+own    sums141.c c3 'TR[c][d]+=(Y)P->wt*sum*P->c[c]*P->c[d];' | row changes | chains: NOT NOTICED | 
+own    sums141.c c3 'C1[cu<cv?cu:cv][cu<cv?cv:cu]+=bf;' | row changes | chains: NOT NOTICED | 
+own    response141.c c3 'T2[v_][cp]+=Wb[boT[i]];' | row changes | chains: NOT NOTICED | sum test of average141 ok
+own    response141.c c3 'E1s[c]+=Ys+updiv(y0,DEN);' | row changes | chains: NOT NOTICED | sum test of average141 ok
+own    response141.c c3 'SW[cp]+=Wb[0]+Wb[1]+Wb[2]+Wb[3];' | row changes | chains: NOT NOTICED | sum test of average141 ok
+own    response141.c c3 '*1001*2*B*B)<<HS' | row changes | chains: noticed at PARTS first | sum test of average141 ok

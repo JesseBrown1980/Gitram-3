@@ -1,6 +1,6 @@
 # Average of links and squares: programs of [DRAFT-4](../DRAFT-4.md)
 
-Draft, read by nobody else so far; nothing in the main repository depends on it.
+Draft, read and repaired on 1 January 2027; the repaired programs are `tests/review141/` of the main repository. These are the earlier versions; see the status line of the draft.
 
     gcc -O2 -o response response.c
     ./run_all.sh 3000 4 OUT                                  # about 12 minutes on two cores; the stored result is responses/

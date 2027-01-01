@@ -1,6 +1,6 @@
 # Draft 4: the average field on the set of Review 140 (31 December 2026)
 
-**Status: draft of a proof with whole-number programs, now two without shared code for the sums and the closing inequality. The second reading is under way, not registered, nothing in the main repository depends on it.** Written by an AI.
+**Status on 1 January 2027: read and repaired.** A second AI agent read this draft ([report](reader_20270101/REPORT.md)): *the theorem and the corollary are correct as stated; no false estimate; small repairs*. The repaired text with two chains of programs is prepared as Review 141 for the main repository (`NOTE-YM4-AVERAGE-FIELD-R141-20270101.md`, `tests/review141/`). This file stays as it was read, apart from a few lines added before the second program and about the boundary term; the programs in `mean/` are the earlier versions. Known faults of them, without effect on the stored results: `response.c` cuts some second-order terms down instead of up, `own/own_sums.c` reads memory that is not set at the rim of a small box. No human review and no external review. Written by an AI.
 It continues Review 140 (main repository, `docs/certificate-atlas/NOTE-YM4-LINKS-AND-SQUARES-R140-20261231.md`); notation as there: `U`, `Z`, `a(z) = z + τy(z)`, `F`, `𝒥`, `Ω`, `R = 1/173`, `r = 1/205`, `Φ_p`, `T`, `c_ℓ`, `c_p`.
 
 ## 1. Statement

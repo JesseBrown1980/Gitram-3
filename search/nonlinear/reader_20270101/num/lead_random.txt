@@ -1,0 +1,15 @@
+random largest angle 1/480.0
+gradient of S - mu g 8.456776945386935e-18 |mu| 0.05970384365580171
+log J(0) parts [5765.650784438561, -2.1355039316427475e-05, 0.0]
+D^3F[z,z,w]: formula -842.561822, differences -845.782383
+second derivative built 308 s
+covariance 600 s
+c of one link, true at z=0, by class [0.0945, 0.0917, 0.0883, 0.0841, 0.1804, 0.2091, 0.2406, 0.2766]
+root of the constant of the force on a face, true at z=0: 5.246088219826401
+first batch 633 s
+cubic part beta |E z_l| by class [6e-05, 5e-05, 5e-05, 2e-05, 0.00029, 0.00045, 0.00049, 0.00043]
+density part beta |E z_l| by class [0.00016, 6e-05, 3e-05, 4e-05, 7e-05, 5e-05, 4e-05, 4e-05]
+sum beta |E z_l| by class [0.00012, 7e-05, 7e-05, 5e-05, 0.00027, 0.00048, 0.00052, 0.00046]
+beta |E Phi_p| by class [0.00019, 0.00016, 0.00015, 0.00045, 0.00046, 0.00044, 0.00082, 0.00077, 0.0007]
+gradient of log J on links: internal 0.0008988858948087183 crossing 9.563091440576078e-05
+time 1183
