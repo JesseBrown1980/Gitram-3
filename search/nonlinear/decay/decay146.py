@@ -172,14 +172,15 @@ reach = exp_minus((CUT - 1) * T // RATE)
 speed = bc + x(over(K0, T - K0), K0)                                  # velocity of a crossing link
 need(speed >= li, "crossing links are the longer ones")
 one = x(d1, 4 * speed) + 8 * x(speed, speed)                          # change of one good square per unit of the weight
-shell = 4 * 8 * (CUT + 4) ** 3 * 486                                  # squares near the cut, for one bad block: at most 8 n^3 blocks at distance n; the owner is at one of the distances CUT-1 to CUT+2
+# squares near the cut, for one bad block: the owner is at one of the distances CUT-1 to CUT+2; at the distance n there are 8 n (n^2 + 2) / 3 blocks
+shell = 486 * sum(8 * n * (n * n + 2) // 3 for n in range(CUT - 1, CUT + 3))
 cutcost = x(shell * reach, x(q(101, 100), one))
 t_low = T // BENT * (T // BENT) // (2 * T) * 999999 // 10 ** 6
 need(10 ** 6 * cutcost <= t_low, "the cut costs less than a millionth of a bad square")
 NEAR = (4 * CUT + 1) ** 4                                             # blocks within 2 CUT
 # e * NEAR * q <= 1/2 with q = e^(-beta/SHARE): ln(2 e NEAR) <= (number of digits of 2 e NEAR) * 2.303
 need(23026 * len(str(6 * NEAR)) <= 10000 * (beta // SHARE), "clusters")
-print("the cut at distance %d costs %s for each bad block; clusters: at most (3*%d)^(k-1) of k blocks through one block" % (CUT, power(cutcost), NEAR))
+print("the cut at distance %d: %d squares, costs %s for each bad block; clusters: at most (3*%d)^(k-1) of k blocks through one block" % (CUT, shell, power(cutcost), NEAR))
 
 # ---------------------------------------------------------------- 3. curvature with weights
 SQ_IN, SQ_SIDE, SQ_FACE, SQ_BLOCK = q(100, 199), q(5, 4), q(27, 10), q(51, 100)     # Review 144, section 4
@@ -212,14 +213,17 @@ turned = x(99 * 9 * T, bc, bc)                                        # the velo
 r_in, r_be = 24 * x(turned, SQ_IN + 8 * A2), 24 * x(turned, A1)
 have = q(99, 100) - x(th_k, th_k)                                     # 0.99 cos
 left_in, left_be = have - n_in - w_in - r_in, have - n_be - w_be - r_be
-print("curvature: lost by bending %s and %s, by the weights %s and %s, by turning %s and %s; left %s and %s of the curl inside and between" % tuple(map(text, (n_in, n_be, w_in, w_be, r_in, r_be, left_in, left_be))))
+print("curvature: lost by bending %s and %s, by the weights %s and %s; left %s and %s of the curl inside and between; by turning %s and %s" % tuple(list(map(text, (n_in, n_be, w_in, w_be, left_in, left_be))) + [power(r_in), power(r_be)]))
 # sum |b'|^2 + sum |x'|^2 <= (SQ_IN + 8 SQ_BLOCK) inside + SQ_FACE between
 floor = min(left_in * T // (SQ_IN + 8 * SQ_BLOCK), left_be * T // SQ_FACE)
 print("floor: %s of beta on every link; used %s" % (text(floor), text(q(*FLOOR))))
 need(floor * 100 >= 101 * q(*FLOOR), "floor, with one part in a hundred for the densities")
 need(beta // 1000 >= 10 ** 12, "the densities are bounded by 10^12")
-# directions v: the Gaussian weight gives 1/tau^2 >= 10^8 beta; the action takes at most (24 + 162 sin) * 2800 beta and the same for the terms |v'|^2 along the paths
-need(x((24 + 1) * 2800 * T, 2 * T) + 200 * 101 * T <= 10 ** 7 * T, "directions v")
+# directions v: the Gaussian weight gives 1/tau^2 >= 10^8 beta, of which a quarter is used; the action takes 24 times the squared velocities and sin times the terms |v'|^2 along the paths, both once more with the weights
+split = x(27 * 101 * T, over(T, T - K0), over(T, T - K0))
+along = x(T + sh_c, 24 * split + x(54 * th_k + 108 * th_f, 101 * T + split))
+need(along <= 10 ** 7 * T and 4 * 10 ** 7 <= 3 * 10 ** 8, "directions v")
+print("directions v: the action takes at most %s of beta" % power(along))
 top = x(24 * T + x(54 * th_k + 108 * th_f, 2 * LOAD), x(part, q(21, 20) + 9 * extra)) + q(1, 10)
 print("upper bound of the curvature: %s of beta on every link" % text(top))
 need(top <= TIMES * q(*FLOOR), "ratio of the curvatures")

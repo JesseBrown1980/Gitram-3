@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs the two programs of Draft 9, compares them with the stored outputs and with each other, and tries damaged copies.
 Both programs take the price of a bad block from the two programs of Draft 7 (Review 144), with other constants.  The curvature with weights is the same formula in both; squares, paths, sinh and the cut are computed with different methods.
-A damaged copy has to be refused, or one of the eleven common numbers has to leave the value of the other program by more than three parts in a hundred.
+A damaged copy has to be refused, or one of the eighteen common numbers has to leave the value of the other program by more than three parts in a hundred.
 usage: python3 -B test_decay.py [--write]"""
 import subprocess
 import sys
@@ -30,6 +30,15 @@ BAD = [
     ("own146.py", "term = mul(term, 2 * s, 2 * s)", "term = mul(term, s, s)", "sinh of half the angle"),
     ("own146.py", "push = mul(54 * bend[4] + 108 * bend[2],", "push = mul(54 * bend[2],", "force on the shifts too small"),
     ("own146.py", "out.append(len(corners))", "out.append(min(2, len(corners)))", "corner squares taken for face squares"),
+    ("decay146.py", "shell = 486 * sum(", "shell = 0 * sum(", "squares at the cut not counted (reader)"),
+    ("own146.py", "near = sum(count[STOP - 1:STOP + 3]) * 486", "near = 0", "squares at the cut not counted (reader)"),
+    ("decay146.py", "216 * x(li, li) + 108 * x(lc, lc)", "216 * x(li, li) + 27 * x(lc, lc)", "one face for a frozen block (reader)"),
+    ("own146.py", "216 * mul(inner, inner) + 108 * mul(outer, outer)", "216 * mul(inner, inner) + 27 * mul(outer, outer)", "one face for a frozen block (reader)"),
+    ("decay146.py", "NEAR = (4 * CUT + 1) ** 4 ", "NEAR = 1 ", "clusters not counted (reader)"),
+    ("decay146.py", "split = x(27 * 101 * T,", "split = x(0 * T,", "directions v left out (reader)"),
+    ("own146.py", "moved = 27 * 101 *", "moved = 101 *", "one link instead of 27 (after the reader)"),
+    ("decay146.py", "turned = x(99 * 9 * T, bc, bc)", "turned = x(0 * T, bc, bc)", "turning left out (reader)"),
+    ("decay146.py", "print(\"K: internal links <= %s, x <= %s, v <= %s; turn along a path <= %s;", "K0 //= 2\nprint(\"K: internal links <= %s, x <= %s, v <= %s; turn along a path <= %s;", "shorter paths"),
     ("own146.py", "+ 8 * mul(c, Q_INSIDE)", "+ 1 * mul(c, Q_INSIDE)", "one face for each block"),
 ]
 
@@ -50,14 +59,16 @@ def value(t):
 
 
 def common(out):
-    """links near good blocks (2); lost by bending (2) and weights (2); left (2); floor; upper bound; exponent"""
+    """turn along a path; links near good blocks (2); lost by bending (2) and weights (2); left (2); turning (2); floor; upper bound; exponent; squares at the cut; blocks that a cluster can reach at once; directions v; one frozen block"""
     rows = out.split("\n")
     first = lambda *keys: [t for t in rows if any(t.startswith(k) for k in keys)][0]
     dotted = lambda t: [v for v in t.replace(",", " ").replace(";", " ").split() if "." in v and v[0].isdigit()]
     near = dotted(first("links near good blocks", "K: internal"))
-    near = near[:2] if out.startswith("price of a bad block:\n") else near[-2:]
-    lost = dotted(first("lost:", "curvature:"))
-    return [value(v) for v in near + lost[:4] + lost[6:8] + dotted(first("floor"))[:1] + dotted(first("upper bound"))[:1] + dotted(first("exponent of a bad block"))[:1]]
+    near = near[-1:] + near[:2] if out.startswith("price of a bad block:\n") else near[3:4] + near[-2:]
+    whole = lambda t: max(int(v) for v in t.replace("*", " ").replace(")", " ").split() if v.isdigit())
+    cut = first("the cut", "cut:")
+    squares, blocks = (int(cut.split(": ")[1].split()[0]), whole(cut.split("clusters")[1])) if cut.startswith("the cut") else (int(cut.split()[1]), whole(first("blocks within")))
+    return [value(v) for v in near + dotted(first("lost:", "curvature:"))[:8] + dotted(first("floor"))[:1] + dotted(first("upper bound"))[:1] + dotted(first("exponent of a bad block"))[:1]] + [squares, blocks] + [value(dotted(first("directions v"))[0]), value(dotted(first("one frozen", "frozen"))[0])]
 
 
 failures, seen = 0, {}
@@ -71,9 +82,9 @@ for name, word in GOOD.items():
     seen[name] = common(out) if ok else []
     print(name, "accepts, output as stored" if ok else "FAILS")
 a, b = seen["decay146.py"], seen["own146.py"]
-close = lambda p, q: len(p) == len(q) == 11 and all(100 * abs(s - t) <= 3 * max(s, t) for s, t in zip(p, q))
+close = lambda p, q: len(p) == len(q) == 18 and all(100 * abs(s - t) <= 3 * max(s, t) for s, t in zip(p, q))
 failures += not close(a, b)
-print("eleven numbers of both programs", "equal to three parts in a hundred" if close(a, b) else "DIFFERENT %s %s" % (a, b))
+print("eighteen numbers of both programs", "equal to three parts in a hundred" if close(a, b) else "DIFFERENT %s %s" % (a, b))
 with tempfile.TemporaryDirectory() as tmp:
     for i, (name, old, new, what) in enumerate(BAD):
         text = (HERE / name).read_text()

@@ -156,7 +156,7 @@ for _ in range(8):
     way = a_cr + 10 * a_in
     a_in, a_cr = mul(fr(1500001, 10 ** 6), small), mul(fr(6000001, 10 ** 6), max(small, large)) + mul(fr(101, 100), smear) + mul(fr(11, 20), way, way) + mul(way, way, way) // 6 + 1
 halt(a_in <= inner and a_cr + SHIFT <= outer, "good blocks are not in K")
-print("links near good blocks %s %s, walls of K %s %s" % (sci(a_in), sci(a_cr), sci(inner), sci(outer)))
+print("links near good blocks %s %s, walls of K %s %s; turn along a path %s" % (sci(a_in), sci(a_cr), sci(inner), sci(outer), sci(path)))
 
 # ------------------------------------------------------------------ the cut and the clusters, by counting distances
 ratio = div(path, N - path)
@@ -182,6 +182,7 @@ act = (bad - 1) * (bad - 1) // (2 * N) * 999999 // 10 ** 6
 halt(10 ** 6 * cut <= act * 1000, "cut")
 print("cut: %d squares, e^(-%d/%d) <= %s" % (near, STOP - 1, LENGTH, sci(far)))
 many = 6 * (4 * STOP + 1) ** 4
+print("blocks within twice this distance: fewer than %d" % (many // 6))
 bits = 0
 while many >> bits:
     bits += 1
@@ -218,9 +219,16 @@ tilt = mul(99 * 9 * N, link, link)
 turn = spend({1: tilt, 2: tilt, 4: tilt}, {2: 0, 4: 0})
 have = fr(99, 100) - mul(bound[4], bound[4]) - 1
 left = [have - a - b - c for a, b, c in zip(sine, weight, turn)]
-print("lost: bending %s %s; weights %s %s; turning %s %s; left %s %s" % tuple([dec(v) for v in sine + weight + turn] + [dec(v, True) for v in left]))
+print("lost: bending %s %s; weights %s %s; left %s %s; turning %s %s" % tuple([dec(v) for v in sine + weight] + [dec(v, True) for v in left] + [sci(v) for v in turn]))
 floor = min(left[0] * N // (IN + 8 * FACE_IN), left[1] * N // FACE)
 halt(1000 * floor >= 101 * N, "floor 1/10 and one part in a hundred")
+halt(beta >= 10 ** 15, "densities")                                   # their second derivatives are below 10^12 (section 4); a thousandth of beta is set aside
+# directions v': one face moves 27 links; a square of a sum is at most 1.01 a^2 + 101 b^2
+moved = 27 * 101 * div(N, N - path) * div(N, N - path) // N + 1
+kink = sum(k * mul(bound[t], 101 * N + moved) for k, t in ((54, 4), (108, 2)))
+needs = mul(24 * moved + kink, N + SINH[4])
+halt(needs <= 10 ** 7 * N, "directions v'")
+print("directions v': %s of beta" % sci(needs))
 print("floor %s" % dec(floor, True))
 high = mul(24 * N + mul(54 * bound[4] + 108 * bound[2], LOAD_IN + LOAD_CR), mul(fr(101, 100), fr(105, 100) + 9 * mix))
 halt(10 * high <= 299 * N, "upper bound 30")

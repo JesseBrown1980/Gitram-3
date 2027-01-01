@@ -1,0 +1,28 @@
+decay146.py accepts, output as stored
+own146.py accepts, output as stored
+eleven numbers of both programs equal to three parts in a hundred
+decay146.py  bad squares from a larger angle               refused
+decay146.py  decay in 20 blocks                            refused
+decay146.py  smaller coupling constant beta                refused
+decay146.py  coarse field too rough                        refused
+decay146.py  the repair cut too early                      refused
+decay146.py  K smaller than the good fields                refused
+decay146.py  upper bound of the curvature too small        refused
+decay146.py  corner squares left out                       a number leaves the other program
+decay146.py  force on the shifts left out                  a number leaves the other program
+decay146.py  weights at a corner too small                 a number leaves the other program
+decay146.py  angles on K too small                         a number leaves the other program
+own146.py    bad squares from a larger angle               refused
+own146.py    decay in 20 blocks                            refused
+own146.py    smaller coupling constant beta                refused
+own146.py    the repair cut too early                      refused
+own146.py    K smaller than the good fields                refused
+own146.py    sinh of half the angle                        a number leaves the other program
+own146.py    force on the shifts too small                 a number leaves the other program
+own146.py    corner squares taken for face squares         refused
+own146.py    one face for each block                       a number leaves the other program
+damaged copies 20 failures 0
+
+real	6m24.650s
+user	4m8.852s
+sys	0m0.644s

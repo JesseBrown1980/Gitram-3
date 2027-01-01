@@ -1,0 +1,11 @@
+decay146.py  squares at the cut left out                        NOT NOTICED
+own146.py    squares at the cut left out                        NOT NOTICED
+decay146.py  splitting of v' and e_f left out (between)         NOT NOTICED
+decay146.py  one face instead of four in the frozen block       NOT NOTICED
+own146.py    one face instead of four in the frozen block       NOT NOTICED
+decay146.py  turning left out                                   NOT NOTICED
+decay146.py  densities not checked                              NOT NOTICED
+decay146.py  directions v not checked                           NOT NOTICED
+decay146.py  clusters not counted                               NOT NOTICED
+own146.py    four faces of a block instead of eight             a number leaves
+own146.py    paths of one direction only                        a number leaves

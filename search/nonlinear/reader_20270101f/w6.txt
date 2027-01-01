@@ -1,0 +1,3 @@
+unweighted 0.5854
+one block            mu=0.04: 0.5836 mu=0.50: 0.2231 mu=0.60: 0.0451
+every second block   mu=0.04: 0.5852 mu=0.50: 0.5356 mu=0.60: 0.5114
