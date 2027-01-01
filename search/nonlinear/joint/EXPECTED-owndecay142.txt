@@ -1,5 +1,5 @@
 cap 0.001269 angles 0.007660 0.007857 multiplier 0.435066 allowed 0.744341 change 0.284438
 change of slice 10.1431 X; generator at the faces 36.9556 X; gradient 0.315336 0.041184 ; second-order losses 0.011268
 injective: contraction 0.155101 ; density 215.80 form 0.036647 0.001435 against 0.006386
-floors at links 1/820: 3800/10^4 and 230/10^4; rate 1/100: loss at most 1/2: yes; at most 48/100: no; one component: 2.632 and 44.423
+floors at links 1/820: 3800/10^4 and 230/10^4; rate 1/100: loss at most 1/2: yes; at most 0.4834: yes; at most 0.4830: no; one component: 2.632 and 44.423
 DECAY ACCEPTED

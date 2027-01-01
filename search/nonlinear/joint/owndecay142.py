@@ -126,9 +126,9 @@ for i in range(324):
     for j in range(i):
         loss_[i][j] = loss_[j][i] = max(loss_[i][j], loss_[j][i])
 sure(psd(FINE // 2, loss_, FINE), "one half minus the loss is not positive")
-SHARP = psd(48 * FINE // 100, loss_, FINE)
+sure(psd(4834 * FINE // 10 ** 4, loss_, FINE) and not psd(4830 * FINE // 10 ** 4, loss_, FINE), "bracket of the loss")
 gradient = share(FINE, weak_out) + share(sum(times(inv, inv, times(fixed(c, WHOLE), fixed(c, WHOLE))) for e, c in visits.items() if e not in cross), weak_in)
-print("floors at links 1/%d: %d/10^4 and %d/10^4; rate 1/%d: loss at most 1/2: yes; at most 48/100: %s; one component: %s and %s" % (LINK, FI, FC, STEPS, "yes" if SHARP else "no", text(share(FINE, weak_in), 3), text(gradient, 3)))
+print("floors at links 1/%d: %d/10^4 and %d/10^4; rate 1/%d: loss at most 1/2: yes; at most 0.4834: yes; at most 0.4830: no; one component: %s and %s" % (LINK, FI, FC, STEPS, text(share(FINE, weak_in), 3), text(gradient, 3)))
 print("DECAY ACCEPTED")
 '''
 text_ = SOURCE.decode()

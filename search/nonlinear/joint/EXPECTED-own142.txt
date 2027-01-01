@@ -1,3 +1,4 @@
+density at a wall at 4/5: link 1.178e-1 square 6.944e-2
 averages as parts of the bounds: i0 1.4161e-2 i1 1.2754e-2 i2 1.4752e-2 i3 1.8336e-2 c0 2.4488e-2 c1 3.6750e-2 c2 5.0928e-2 c3 6.5215e-2 s0 2.6667e-2 s1 2.3792e-2 s2 2.5263e-2 f0 3.4893e-2 f1 3.5855e-2 f2 3.8204e-2 k0 4.3304e-2 k1 4.4865e-2 k2 4.7277e-2
 beyond 4/5: link 1.025e-6 square 3.331e-7 block 6.758e-5
 beyond 17/20: link 8.541e-8 square 2.558e-8 block 5.346e-6

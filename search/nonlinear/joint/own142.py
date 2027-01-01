@@ -132,6 +132,7 @@ def wall_density(part, scale):
 
 BETA = 4782969
 halt(10 ** 4 * wall_density(15, 173) <= 1200 * E and 10 ** 4 * wall_density(20, 205) <= 700 * E, "density at the walls")
+print("density at a wall at 4/5: link %s square %s" % (text(wall_density(15, 173)), text(wall_density(20, 205))))
 part = averages(BETA, 1200, 700, 15, 20)
 print("averages as parts of the bounds:", " ".join("%s %s" % (k, text(v, 4)) for k, v in zip(KINDS, part)))
 scales = [173] * 8 + [205] * 9
@@ -211,6 +212,11 @@ links_in = [gap2(IW, part[j], root(CONST["i%d" % j])) for j in range(4)]
 worst_x = [gap2(XW, a, r) for a, r in zip(part_x, root_x)]
 worst_c = gap2(CW, part_c, root_c)
 ends = [max(chance(gap2(IW, part[j], root(CONST["i%d" % j]), 95)) for j in range(4)) * 20 * IW, 3 * max(chance(gap2(XW, a, r, 95)) for a, r in zip(part_x, root_x)) * 20 * XW, 8 * chance(gap2(CW, part_c, root_c, 95)) * 20 * CW]
+# the walls of Omega itself, links and all squares: eight deviations at 9^7 are 8 * 27 at 9^10; averages at most 1/1000 of the bound; value taken at one half
+halt(27 * 27 * BETA == HIGH, "scale")
+half = E // 2 - E // 1000 - 1
+for scale in (173, 205):
+    halt(10 ** 4 * 3 * scale * chance(((8 * 27 * half) ** 2 << 20) // (E * E)) <= E, "density at the walls of Omega")
 halt(2 * 10 ** 4 * sum(ends) <= E, "density at the walls of K")          # a link lies in eight windows, its weights there add up to less than 8/(1-Lambda) - 1
 total = sum(number("i%d" % j) * chance(links_in[j]) + number("c%d" % j) * chance(worst_x[j]) for j in range(4)) + 8 * chance(worst_c)
 print("9^10: largest average %s of 1/173; deviations to the walls of K: %d and %d; leaving K in one block: %s" % (text(max(part[:8])), isqrt(min(worst_x) >> 20), isqrt(worst_c >> 20), text(total)))
