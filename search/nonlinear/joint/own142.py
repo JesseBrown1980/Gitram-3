@@ -110,10 +110,12 @@ def chance(distance2):
 
 def text(v, digits=3):
     k = 0
-    while v * 10 ** k < E:
+    while v < E:
+        v *= 10
         k += 1
-    d = -((-v * 10 ** (k + digits)) // E)
-    return "%d.%0*d" % (d // 10 ** digits, digits, d % 10 ** digits) + ("e-%d" % k if k else "")
+    ten = int("1" + "0" * digits)
+    d = -((-v * ten) // E)
+    return "%d.%0*d" % (d // ten, digits, d % ten) + ("e-%d" % k if k else "")
 
 
 def distance2(wall_p, wall_q, scale, average, constant, beta):

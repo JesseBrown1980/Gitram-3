@@ -60,10 +60,11 @@ def tail(t2):
 def show(v, digits=3):
     """a positive number over U in the form d.ddde-k, rounded up"""
     k = 0
-    while v * 10 ** k < U:
+    while v < U:
+        v *= 10
         k += 1
     ten = int("1" + "0" * digits)
-    d = -((-v * 10 ** k * ten) // U)
+    d = -((-v * ten) // U)
     return str(d // ten) + "." + str(d % ten).zfill(digits) + ("e-" + str(k) if k else "")
 
 
