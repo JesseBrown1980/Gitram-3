@@ -1,0 +1,20 @@
+background 1/3000, box 4; force on a face: root 30.22080
+i0 0.01403 0.00561
+i1 0.01262 0.00472
+i2 0.01460 0.00539
+i3 0.01814 0.00649
+c0 0.02427 0.00919
+c1 0.03639 0.01326
+c2 0.05042 0.01782
+c3 0.06456 0.02225
+s0 0.02641 0.01098
+s1 0.02354 0.00896
+s2 0.02500 0.00922
+f0 0.03453 0.01285
+f1 0.03547 0.01309
+f2 0.03780 0.01397
+k0 0.04292 0.02005
+k1 0.04446 0.02063
+k2 0.04685 0.02146
+terms of c3 in units 1/beta: feedback 1040; cubic 206; cubic, loop 1; cubic, paths 1; force 85; force, rotation 51; force, second order 6; lift 134; lift, observed 43; lift, curved 55; two lifts 73; cubic with a lift 15; cubic with the second lift 56; fourth order 10; density 13; edge 1
+ACCEPTED

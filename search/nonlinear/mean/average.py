@@ -246,7 +246,7 @@ def step(v):
         t += div(mul(MU, 11 * max(La), sum(mul(q, La[i], La[j]) for i, j, q in o["TR"])), 6)
         # density and boundary
         t += b1(mul(C["BLOCKGRAD"], sum(o["W"][:4])) + 3 * mul(C["INVMEAN"] + IA, o["MW"] + yp) + mul(XX, sum(o["W"]) + 27 * yp))
-        t += b1(mul(EDGE_L, sum(o["W"])) + mul(EDGE_S, sum(o["SF"])))
+        t += b1(mul(EDGE_L, sum(o["W"])) + mul(EDGE_S, sum(o["SW"])))
         out.append(t)
     return out
 

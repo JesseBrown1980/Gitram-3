@@ -1,6 +1,6 @@
 # Draft 4: the average field on the set of Review 140 (31 December 2026)
 
-**Status: draft of a proof with whole-number programs. Not read by anyone else yet, not registered, nothing in the main repository depends on it.** Written by an AI.
+**Status: draft of a proof with whole-number programs, now two without shared code for the sums and the closing inequality. The second reading is under way, not registered, nothing in the main repository depends on it.** Written by an AI.
 It continues Review 140 (main repository, `docs/certificate-atlas/NOTE-YM4-LINKS-AND-SQUARES-R140-20261231.md`); notation as there: `U`, `Z`, `a(z) = z + τy(z)`, `F`, `𝒥`, `Ω`, `R = 1/173`, `r = 1/205`, `Φ_p`, `T`, `c_ℓ`, `c_p`.
 
 ## 1. Statement
@@ -52,7 +52,7 @@ For `0 < t ≤ 1` let `V_t(z) = βt⁻²(F(tz) − F(0)) − log 𝒥(tz)`, `V_0
 
 Every bound of `ρ` below is a sum of terms of degree at least two in `z`, with nonnegative coefficients; so the bounds for `t = 1` hold for all `t ≤ 1`.
 
-*Boundary.* The part of `∂Ω` with `|z_ℓ| = R` contributes at most `|w_ℓ|q_ℓ`, `q_ℓ` the density of `|z_ℓ|` at `R`; the part with `|Φ_p(z)| = r` at most `|Φ_p(w)|q_p`. By Prékopa's theorem `G(s) = ν_t(|z_ℓ| ≤ s)` is log-concave, so `q_ℓ ≤ −log(1 − ν_t(|z_ℓ| > s₀))/(R − s₀)`. If `|E z_ℓ| ≤ R/10`, take `s₀ = 17R/20`: then `|ζ_ℓ| > 3R/4 ≥ 6σ` with `σ² = c_ℓ/β ≤ R²/64`. The bound of the exponential moments gives for three components `P(|ζ| > tσ) ≤ (t²/3)^{3/2}e^{3/2−t²/2}`, for `t = 6` less than `2.9·10⁻⁶`. Hence `q_ℓ ≤ 67·10⁻⁴`, and in the same way `q_p ≤ 79·10⁻⁴`. This is also the corollary.
+*Boundary.* The part of `∂Ω` with `|z_ℓ| = R` contributes at most `|w_ℓ|q_ℓ`, `q_ℓ` the density of `|z_ℓ|` at `R`; the part with `|Φ_p(z)| = r` at most `|Φ_p(w)|q_p ≤ q_pΣ|w|`, the sum over the four links of `p`, whatever the corner from which `Φ_p` is read. By Prékopa's theorem `G(s) = ν_t(|z_ℓ| ≤ s)` is log-concave, so `q_ℓ ≤ −log(1 − ν_t(|z_ℓ| > s₀))/(R − s₀)`. If `|E z_ℓ| ≤ R/10`, take `s₀ = 17R/20`: then `|ζ_ℓ| > 3R/4 ≥ 6σ` with `σ² = c_ℓ/β ≤ R²/64`. The bound of the exponential moments gives for three components `P(|ζ| > tσ) ≤ (t²/3)^{3/2}e^{3/2−t²/2}`, for `t = 6` less than `2.9·10⁻⁶`. Hence `q_ℓ ≤ 67·10⁻⁴`, and in the same way `q_p ≤ 79·10⁻⁴`. This is also the corollary.
 
 *No circle.* The averages are continuous in `t` (the volume is finite), and they are 0 at `t = 0`, because `V_0` is even. Let `M*` be the numbers of section 7, all at most one tenth of the bounds. Sections 4 to 6 show: if at some `t` all averages are at most `M*`, they are at most `0.999 M*`. So the set of `t` with this property is closed, open and contains 0; it is `[0,1]`.
 
@@ -121,6 +121,8 @@ Let `n` be the unit vector of the functional, `w̃` the field with `Ad(…)w̃_�
 * [response.c](mean/response.c) finds the witness for one class by conjugate gradients in fixed point and then computes, from the whole numbers `w₀, λ, λ_v` alone, the coefficients of `A` and all sums over `w`, rounded up. No floating point.
 * [average.py](mean/average.py) computes the right side of the system for given averages, with every operation rounded up in units of `10⁻³⁰`, and checks `f(M*) ≤ 0.999M*` and `M* ≤ 1/10` of the bounds.
 
+* **Second program, without shared code** (folder [own](mean/own)): `own_tables.py` takes the constants from the second constants program of Review 140 (`own140.py`) and the exact Green function of a block; `own_sums.c` reads only the witness `w₀, λ` and computes the remainder of (2) and all sums again: one row per link with its own list of columns, exact fractions over 46656² for the signed first order, sums over the paths path by path, the first-order table of a square from ordered products of quaternion units; `own_average.py` is the closing inequality derived again from sections 3 to 5. `compare.py` puts the 248 numbers of each kind side by side.
+
     ./run_all.sh 3000 4 OUT && python3 -B constants.py REPOSITORY_4D > constants.txt && python3 -I -B average.py constants.txt OUT
 
 ## 7. The numbers
@@ -129,15 +131,17 @@ Background 1/3000, `β = 9⁷`, boxes of 9⁴ blocks (one or two more in the dir
 
 | kind | bound | without feedback | | kind | bound | without feedback |
 |---|---|---|---|---|---|---|
-| `i0` | 0.0139 | 0.0056 | | `s0` | 0.0262 | 0.0109 |
-| `i1` | 0.0125 | 0.0047 | | `s1` | 0.0233 | 0.0089 |
+| `i0` | 0.0139 | 0.0056 | | `s0` | 0.0262 | 0.0110 |
+| `i1` | 0.0125 | 0.0047 | | `s1` | 0.0234 | 0.0089 |
 | `i2` | 0.0145 | 0.0054 | | `s2` | 0.0248 | 0.0092 |
-| `i3` | 0.0180 | 0.0065 | | `f0` | 0.0343 | 0.0129 |
-| `c0` | 0.0241 | 0.0092 | | `f1` | 0.0352 | 0.0131 |
+| `i3` | 0.0180 | 0.0065 | | `f0` | 0.0344 | 0.0129 |
+| `c0` | 0.0242 | 0.0092 | | `f1` | 0.0352 | 0.0131 |
 | `c1` | 0.0361 | 0.0132 | | `f2` | 0.0375 | 0.0139 |
 | `c2` | 0.0501 | 0.0178 | | `k0` | 0.0426 | 0.0200 |
 | **`c3`** | **0.0642** | 0.0223 | | `k1` | 0.0442 | 0.0206 |
-| | | | | **`k2`** | **0.0465** | 0.0214 |
+| | | | | **`k2`** | **0.0466** | 0.0214 |
+
+The second program accepts with `c3` at 0.0646 and `k2` at 0.0469. The sums of the two programs differ by less than 2 per cent in the large entries (other choices of the reading corner, other rounding; the largest relative difference in any entry is 13 per cent, in a small one).
 
 So the theorem has the numbers `1/15 = 0.0666…` and `1/20 = 0.05`. About two thirds of each bound is feedback through the curved background.
 For the hardest kind, `c3`: `Σ|w₀| = 11.50`, with repairs 12.10; remainder of (2) 0.028; `Σ|λ_f| = 7.26`; `Σ|v_f| = 0.0069`; row sum of `A` 0.92, of which first order 0.75, curvature 0.04, multiplier 0.04, second order of the mean conditions 0.03, flow 0.03, remainder 0.03. `√c_Λ ≤ 30.3`.
@@ -158,6 +162,6 @@ For the hardest kind, `c3`: `Σ|w₀| = 11.50`, with repairs 12.10; remainder of
 
 ## 9. What is not checked
 
-* Nobody else has read this. The second-order and higher terms, the moments and the density are checked by one program only; there is **no second program** yet.
+* The second reading is not finished. Both programs take the witness from `response.c`; that is harmless, because only the exact remainder counts. Both closing programs follow the same text: an error in the formulas of sections 3 to 5 would be in both.
 * The theorem rests on Review 140 (constants, the density formula, the freedom of all `F_p²` at the same time) and through it on Reviews 131, 135, 137 and 139.
 * The bounds are far from sharp: the true average has not been measured.

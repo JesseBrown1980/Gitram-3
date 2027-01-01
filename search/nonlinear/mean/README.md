@@ -9,3 +9,11 @@ Draft, read by nobody else so far; nothing in the main repository depends on it.
     python3 -B test_average.py constants.txt responses       # 12 damaged versions are refused
 
 `response.c`, `constants.py` and `average.py` use whole numbers only. `unit.py`, `endtoend.py`, `words.py` are floating-point tests, and `exploration/` holds the floating-point search; neither is evidence.
+
+Second program (`own/`, no shared code; takes only the witness):
+
+    gcc -O2 -o own/own_sums own/own_sums.c
+    python3 -B own/own_tables.py PATH_OF_THE_4D_REPOSITORY TABLES
+    own/run_own.sh 3000 4 TABLES OUT_1 OUT_2                  # witnesses are deleted after use; the stored result is own/sums/
+    python3 -I -B own/own_average.py TABLES own/sums          # output: own/EXPECTED-own_average.txt
+    python3 -B own/compare.py responses/c3.txt own/sums/c3.txt
