@@ -1,8 +1,8 @@
-# Draft 10: correlations of the full measure of one blocking step decay exponentially at every distance (1 January 2027; section 6 withdrawn on 2 January)
+# Draft 10: over a nearly flat coarse field, for β ≥ 9²³, correlations of the full measure of one blocking step decay exponentially at every distance, and far coarse links are coupled only exponentially weakly in the blocked action (second version, 2 January 2027)
 
-> **2 January 2027: the proof of Corollary L in section 6 is wrong and is withdrawn. Corollary L is not proved.** Jesse Brown's other AI found a counterexample to its first step ([reading](outside_20270102/YM4-Drafts9-10-independent-reading.md), [check](outside_20270102/ym4_draft10_face_check.py)); I have confirmed it with a separate exact calculation ([rotation.py](gas/exploration/rotation.py)). Theorem K, sections 2 to 5, does not use section 6.
-
-**Status of Theorem K: written; the targeted reading of 2 January found no contradiction in it; a full second reading is under way.** Written by an AI. Two whole-number programs (`gas/`) agree. **No second reading, no human review, no external review.** Until a second reader has derived it again, treat it as a claim.
+**Status: written proof, read by a second AI agent of the same kind, repaired.** Written by AIs. The reader derived sections 3 to 5 before it opened the programs ([report](reader_20270102a/REPORT.md)): *Theorem K is correct as stated*.
+**The first version had a wrong proof of Corollary L.** Jesse Brown's other AI found a counterexample to its first step and supplied another proof ([reading](outside_20270102/YM4-Drafts9-10-independent-reading.md), [check](outside_20270102/ym4_draft10_face_check.py)). The reader went through that proof step by step: *correct, with a much better constant*. It is now section 6; the wrong one is described in section 9.
+It then read this second version again: *no remaining gap in Theorem K or in the inequality of Corollary L*; its last remarks, all about wording, are carried out. Two whole-number programs (`gas/`) agree. **No human review, no external review.**
 It closes the gap that [Draft 9](DRAFT-9.md) names in its section 7. It uses section 4 of Draft 9 (curvature on the set `K`, decay on `K` with a frozen boundary), which a second AI has read and found correct, and the repair of Review 144. It uses neither a stationary background nor Draft 8. The reader of Draft 9, who did not know this text, proposed the same first step: describe the environment of the small fields by the set `K`, not by angles, and freeze everything within the distance 2.
 
 ## 1. Statements
@@ -19,13 +19,17 @@ Setting and notation of Draft 9: one blocking step, SU(2), four dimensions, bloc
 
 (`e^{−β/(4·10¹¹)}` is below `e^{−2·10¹⁰}`, so for every `n` that one can write down the bracket is 110000.)
 
-**Corollary L (the blocked action is local). NOT PROVED; the proof in section 6 is wrong.** Let `A(C) = −log 𝒵(C)` be the action of the coarse field after one step. For two faces `f`, `f'` whose pairs of blocks have the distance `d ≥ 3`, and unit vectors `w`, `w'`, let `∂`, `∂'` be the derivatives along `C_f → e^{sw}C_f`, `C_{f'} → e^{sw'}C_{f'}`. Then, in every volume, `|∂∂'A(C)| ≤ 3.2·10⁹ β² e^{−d/25}`.
+**Corollary L (far coarse links are coupled weakly).** Let `A(C) = −log 𝒵(C)` be the action of the coarse field after one step. Let `f`, `f'` be two faces whose pairs of blocks are disjoint and have the distance `d`, `w`, `w'` unit vectors, and `C^{s,s'}` the field `C` with `C_f`, `C_{f'}` replaced by `e^{sw}C_f`, `e^{s'w'}C_{f'}`. If all `C^{σ,σ'}` with `σ` between 0 and `s` and `σ'` between 0 and `s'` satisfy the hypotheses, then in every volume
+
+    |A(C^{s,s'}) − A(C^{s,0}) − A(C^{0,s'}) + A(C)| ≤ 2500 β² |s s'| e^{−d/25}.
+
+So the mixed second derivative of the blocked action in two far coarse links, wherever it exists, is at most `2500 β² e^{−d/25}`.
 
 **Against Draft 9.** There the decay stopped at the level `e^{−10¹⁰}`, and the bound began to say something only from about 1100 blocks on. Here it does not stop; the factor `√β` and the growth with the distance are gone, so it says something from 291 blocks on, for every `β`; `n` has practically no effect. The price: `β ≥ 9²³` instead of `9²²`, and `C` flatter by a factor 2.5.
 
 **What this is not.**
 * *Not the mass gap.* It is the decay of the fluctuations of the fine field when the block averages are given, in **one** step. In one step one expects it: the averages take away the long waves. The long correlations of the theory sit in `C`.
-* It is not shown that the blocked action is local, nor that it has the form that a next step needs. There is no second step here.
+* Corollary L bounds the coupling of two far coarse links at a nearly flat `C`. It is not shown that the blocked action has the form that a next step needs, and there is no second step here. The bound says something only from about `25·log(2500β)` on: compared with the natural size `β` of a second derivative that is beyond 1460 blocks.
 * `β ≥ 9²³ ≈ 9·10²¹`, and `C` has to be flat **everywhere**. At this `β` a typical size is `β^{−1/2} = 1.1·10⁻¹¹`; in a large volume some squares of a typical coarse field are larger than `4·10⁻¹¹`. Nothing is said about such fields.
 * The averages are smeared with `κ`, not exact.
 * The length of 25 blocks is what the proof gives. Measured is a fall by a factor of 4 to 12 **per block** (Draft 9, section 6).
@@ -43,24 +47,25 @@ A gas with weights this small cannot build up correlations. Instead of a cluster
 
 **Coordinates.** As in Draft 9: around the comparison field (1 inside the blocks, `C_f` between them) a *group* is the internal field `b_B` of a block (divergence 0, gauge transformation `h_B` split off, 1 at the centre) or the pair `(x_f, v_f)` of a face. `K` is the product of `|b_ℓ| ≤ 1.6·10⁻⁵`, `|x_ℓ| ≤ 6.3·10⁻⁵`, `|v_f| ≤ 100τ`. A block is *in K* if its internal links are, up to such a gauge transformation, `e^b` with `b` in this set; then `b` and `h_B` are unique.
 On `K` the angles are at most `2.6·10⁻⁴`.
+A face between two blocks in `K` is *in K* if its 27 links, in the gauges of the two blocks, are `e^{x+s}C_f` with `(x, v)` in this set and `s = s_f` the small shift that belongs to them (Review 144). For all other values of the links, also wild ones for which `x_f` has no meaning, the face is *not* in `K`.
 
-**Defects.** A block is a *defect* if it is not in `K`, or if it and a neighbour are in `K` but the face between them has `x_f` outside `K`; then the neighbour is a defect too. `Y(W)` is the set of defects. So: **the blocks that are no defects, and the faces between two of them, have their groups in `K`.** This is a product condition; "all squares are small" is none. (`|v_f| ≤ 100τ` holds always.)
-By Review 143 (numbers of Draft 9): if all squares inside a block have angles at most `10⁻⁵`, it is in `K`; if all squares inside two neighbours and between them have, the face is in `K`. So to every defect belongs a *bent* square, above `10⁻⁵`, inside it, or inside or between the two blocks of a face with `x_f` outside `K`. One bent square is used by at most nine defects: if it lies inside `B`, by `B` and its eight neighbours; if it lies between two blocks, by these two. **So there are at least `|Y|/9` bent squares, each touching a defect.**
+**Defects.** A block is a *defect* if it is not in `K`, or if it and a neighbour are in `K` but the face between them is not; then the neighbour is a defect too. `Y(W)` is the set of defects. So: **the blocks that are no defects, and the faces between two of them, have their groups in `K`.** This is a product condition; "all squares are small" is none. (`|v_f| ≤ 100τ` holds always.)
+By Review 143 (numbers of Draft 9): if all squares inside a block have angles at most `10⁻⁵`, it is in `K`; if all squares inside two neighbours and between them have, the face is in `K`. So to every defect belongs a *bent* square, above `10⁻⁵`, inside it, or inside or between the two blocks of a face that is not in `K`. One bent square is used by at most nine defects: if it lies inside `B`, by `B` and its eight neighbours; if it lies between two blocks, by these two. **So there are at least `|Y|/9` bent squares, each touching a defect.**
 
-**Clusters.** Join two defects if their distance is at most 3000. The connected components `γ` of `Y` are the clusters. Two clusters have a distance above 3000 (*separated*). A cluster of `k` blocks has a diameter of at most `3000(k−1)`. Let `γ̄` be the set of all groups that touch a block within the distance 2 of `γ`, and `γ̂ = (γ, ω)` the cluster with the values `ω` of the field on `γ̄` (defects: the links themselves; the rest: coordinates in `K`). The measures `dω` are the finite reference measures (Haar measure; `db`, `dx`, Haar measure of `e^v`).
-Every term of the action and of the density belongs to the groups around one coarse square, to a face with its two blocks, or to one group. If such a term contains a group outside `γ̄`, one of its blocks has a distance of at least 3 from `γ`, so all its blocks have a distance of at least 1. Hence: **the groups outside `γ̄` see only the part of `γ̄` that lies in `K`.** Call its values the *rim* `ξ(γ̂)`.
+**Clusters.** Join two defects if their distance is at most 3000. The connected components `γ` of `Y` are the clusters. Two clusters have a distance above 3000 (*separated*). A cluster of `k` blocks has a diameter of at most `3000(k−1)`. Let `γ̄` be the set of all groups that touch a block within the distance 2 of `γ`, and `γ̂ = (γ, ω)` the cluster with the values `ω` of the field on `γ̄`. Between blocks that are no defects `ω` are coordinates in `K`. For a defect `ω` are the links themselves. For a face between a defect and another block `ω` are its links after the gauge transformation `h` of the other block, if that is no defect, has been taken off on its side. This does not change Haar measure, and all terms are invariant, so the `h` drop out. The measures `dω` are the finite reference measures (Haar measure; `db`, `dx`, Haar measure of `e^v`).
+Every term of the action and of the density belongs to the groups around one coarse square, to a face with its two blocks, or to one group. If such a term contains a group outside `γ̄`, one of its blocks has a distance of at least 3 from `γ`, so all its blocks have a distance of at least 1. (The links of a face contain the shift `s_f`, which depends on both blocks. A face between the distances 2 and 3 has frozen coordinates, but its links still depend on a free block. So a term is sorted by all its groups, the blocks of its faces included, and not by its links.) Hence: **the groups outside `γ̄` see only the part of `γ̄` that lies in `K`.** Call its values the *rim* `ξ(γ̂)`.
 
 So for a set `Γ` of separated clusters with values the density of `μ` is
 
     w(Γ) = Π_{γ̂∈Γ} a(γ̂) · Z(Γ),      Z(Γ) = ∫_{K, groups outside Γ̄} e^{−V(·, rims of Γ)},                  (1)
 
-`a(γ̂) ≥ 0` the terms that lie in `γ̄` and the condition that the defects in `γ̄` are exactly `γ`; `V` is that of Draft 9, with all terms that contain a group outside. `Z(Γ) > 0`. Given `Γ`, the other groups have the measure `m_Γ ∝ e^{−V}` on their part of `K`: exactly the situation of Draft 9, section 4, "decay on `K` with a frozen boundary". Only `Γ` with all `a > 0` occur.
-Put `λ(γ̂|Γ) = w(Γ∪γ̂)/w(Γ)` if `γ` is separated from `Γ`, and 0 else.
+`a(γ̂) ≥ 0` the terms that lie in `γ̄` and the condition that the defects in `γ̄` are exactly `γ`, which concerns only frozen values; `V` is that of Draft 9, with all terms that contain a group outside. `Z(Γ) > 0`. Given `Γ`, the other groups have the measure `m_Γ ∝ e^{−V}` on their part of `K`: exactly the situation of Draft 9, section 4, "decay on `K` with a frozen boundary". Only `Γ` with all `a > 0` occur.
+Put `λ(γ̂|Γ) = w(Γ∪γ̂)/w(Γ)` if `γ` is separated from `Γ`, and 0 else; it is 0 also where `a(γ̂) = 0`, for every `Γ`.
 
 **Lemma 1 (one more cluster).** `∫λ(γ̂|Γ) dω ≤ q^{|γ|}`, `q = e^{−β/(3·10¹¹)}`, for every `Γ`.
 
 *Proof.* The left side is the weight of all fields with the clusters `Γ∪{γ}`, the values on `Γ̄` fixed, divided by the weight of all fields with the clusters `Γ` and the same values. Apply the repair of Review 144, sections 3 and 5, to `γ`, with the weights `u = e^{−dist/28}` cut off to 0 beyond the distance 1500. It multiplies the groups near `γ` by `1−u`, so they stay in `K`; on `γ` and its faces it puts small fields, which lie in `K`. It does not reach `Γ̄`. So the repaired field has the clusters `Γ`, with the same values.
-*What changes against Review 144.* (i) The squares outside `γ` are only known to be below `2.6·10⁻⁴`, and the links to lie in `K`. Both enter the cost of the weights; it is 0.442 of the action, where 0.5 is saved. (ii) The squares that touch `γ` lose their whole action, and there are at least `|γ|/9` bent ones. (iii) The squares near the cut: each changes its action by at most `u(2.6·10⁻⁴·4λ + 8λ²)`, `λ` the largest velocity of a link, and at most `5.3·10¹³|γ|` squares are near the cut; that is less than `10⁻⁵` of the gain. (iv) The Gaussian `κ`: as in Draft 9, section 3.
+*What changes against Review 144.* (i) The squares outside `γ` are only known to be below `2.6·10⁻⁴`, and the links to lie in `K`. Both enter the cost of the weights; it is 0.442 of the action, where 0.5 is saved. (This uses, as Review 144 does, that in a face square the two crossing links carry the same second derivative of the shift in opposite directions, so that it cancels up to a factor of about `10⁻³`. Without this the cost would be above 0.5. The reader's own sum with it is 0.410.) (ii) The squares that touch `γ` lose their whole action, and there are at least `|γ|/9` bent ones. (iii) The squares near the cut: each changes its action by at most `u(2.6·10⁻⁴·4λ + 8λ²)`, `λ` the largest velocity of a link, and at most `1.76·10¹³|γ|` squares are near the cut (the reader's exact count is `2.9·10¹²`); that is less than `10⁻⁵` of the gain. (iv) The Gaussian `κ`: as in Draft 9, section 3.
 Per defect, at `β = 9²³`: gain `4.21·10¹⁰`, Jacobian `7.4·10⁹`, densities and the block itself `1.5·10⁸`; left is `3.45·10¹⁰ > β/(3·10¹¹)`, and more for larger `β`. ∎
 
 (So a given `γ` is a cluster with probability at most `q^{|γ|}`, and a given block is a defect with probability at most `2q`, in every volume.)
@@ -79,7 +84,7 @@ Its logarithm is the integral of `∂_s∂_t log G(ξ_s,ζ_t)` over the unit squ
 
     |Φ(Γ∪γ̂) − Φ(Γ)| ≤ 604 (β|γ|)^{1/2} e^{−dist(γ,D_f)/24}.
 
-*Proof.* If `γ̄` contains no group of `D_f`: `Φ(Γ∪γ̂)` is the mean of `f` under the small-field measure with the rim `ξ`, and `Φ(Γ)` an average of such means over rims `ξ̃ ∈ K`. By the argument of Draft 9, (3) (the conditional expectation of `f` has a gradient of at most 300, on groups within the distance 2 of `D_f`) they differ by at most `300²|ξ−ξ̃|_*e^{−(dist−7)/24}`. Otherwise `dist ≤ 2` and the left side is at most 2. ∎
+*Proof.* If `dist(γ,D_f) ≤ 7`, the left side is at most 2 and the right side is far larger. Let the distance be at least 8; then no term of `V` with a group of the rim contains a group of `D_f`. `Φ(Γ∪γ̂)` is the mean of `f` under the small-field measure with the rim `ξ`, and `Φ(Γ)` an average of such means over rims `ξ̃ ∈ K`. By the argument of Draft 9, (3) (the conditional expectation of `f` has a gradient of at most 300, on groups within the distance 2 of `D_f`) they differ by at most `300²|ξ−ξ̃|_*e^{−(dist−7)/24}`. ∎
 
 ## 4. A covariance inequality for gases
 
@@ -110,7 +115,7 @@ Let `sup|f| = sup|g| = 1`. Then `|Cov| ≤ 1`, so for `d ≤ 290` there is nothi
 
 *First term.* Given `Γ`, the free groups have the measure `m_Γ`. Let `F` be the conditional expectation of `f` given all groups on which it does not depend, `G` the same for `g`. `F` depends on groups within the distance 2 of `D_f`, so `Cov(f,g) = Cov(F,g) = Cov(F,G)`. Both gradients are at most 300 (Draft 9, proof of (3)). So this covariance is at most `300²e^{−(d−4)/24} ≤ 1.07·10⁵e^{−d/24}`, for every `Γ`.
 
-*Second term.* Lemma 4 with `W_γ = e^{|γ|}e^{−dist(γ,D_f)/25}`, `c = 604√β` (Lemma 3), `ρ_γ = q^{|γ|}` (Lemma 1). For `A`: if `γ'` is not separated from `γ`, `A_{γγ'} ≤ q^{|γ'|}`. If it is, both `λ` have integrals of at most `q^{|γ'|}` and a quotient within `e^{±ε}`, `ε` from Lemma 2, so `A_{γγ'} ≤ q^{|γ'|}ε`.
+*Second term.* Lemma 4 with `W_γ = e^{|γ|}e^{−dist(γ,D_f)/25}`, `c = 604√β` (Lemma 3), `ρ_γ = q^{|γ|}` (Lemma 1). For `A`: if `γ'` is not separated from `γ`, `A_{γγ'} ≤ q^{|γ'|}`. If it is, both `λ` have integrals of at most `q^{|γ'|}` and a quotient within `e^{±ε}`, `ε` from Lemma 2. For two positive numbers with such a quotient `|u−v| ≤ (u+v)tanh(ε/2) ≤ ε(u+v)/2`, for every `ε`, also a large one. So `A_{γγ'} ≤ q^{|γ'|}ε`.
 *Counting.* A block has at most `N₀ = 6001⁴` blocks within the distance 3000, so at most `(eN₀)^{k−1}` clusters of `k` blocks contain a given block, and `Σ_{γ∋B}(qe^a)^{|γ|} ≤ 2qe^a` as long as `eN₀qe^a ≤ ½`. Also `dist(γ,D_f) ≤ dist(γ,γ') + 3000|γ'| + dist(γ',D_f)`, and `k ≤ e^k`, `k² ≤ e^k`. So
 
     Σ_{γ' not separated} q^{|γ'|}W_γ' ≤ W_γ · N₀ e^{120}·2qe^{121},
@@ -122,29 +127,73 @@ Let `sup|f| = sup|g| = 1`. Then `|Cov| ≤ 1`, so for `d ≤ 290` there is nothi
 
 `f` and `g` may be exchanged, so `n_g` can be replaced by the smaller number. ∎
 
-## 6. Withdrawn: the proof of Corollary L
+## 6. Proof of Corollary L
 
-> **The second sentence below is false.** A path of the average runs through the source block first: its product is `A_P W_ℓ B_P`, and `A_P e^{sw}W_ℓ B_P = e^{s·Ad(A_P)w}A_P W_ℓ B_P`. The rotation comes out conjugated by `A_P`, differently for different paths. *Counterexample:* start from links 1 and apply the gauge transformation that is the unit quaternion `i` on the 27 source sites of the face and 1 elsewhere. All squares and all averages are still 1, but for `w = j` every path now turns by `e^{−sj}` and not by `e^{sj}`. So the mistake does not need large angles. The integer programs could not see it: they check the numbers of the last sentence only.
-> A replacement is proposed in part III of the reading. It extends Theorem K to a changed weight at two faces and is not verified.
-> The text is kept as it was:
+By Jesse Brown's other AI; the choice of the cutoff `χ` and with it the constant are the reader's. Changed here: the smoothing width `ε` stays fixed in the estimate, so that no derivative has to be taken through the jump of `κ`; and the density in step 3 is computed in closed form.
 
-Multiply the 27 links of the face `f` from the left by `e^{sw}`. This keeps Haar measure and multiplies `V̂_f` by `e^{sw}`, so `κ(log(V̂_fC_f⁻¹))`, which depends only on the length, is the same for `(e^{sw}W, e^{sw}C)` and `(W, C)`. So in `𝒵(C)` the change of `C_f` can be moved into the action: `𝒵(C^s) = ∫e^{−βS(W^s)}Πκ`. The same for `f'`. No square contains links of both faces for `d ≥ 3`, so `∂∂'A = −β²Cov_μ(∂S, ∂'S)`.
-`∂S` is a function of the links in the 54 corner squares and the 54 face squares at `f`; the first contain one moved link, the second two, so `|∂S| ≤ 162`. These squares lie in 14 blocks, all within the distance 1 of the two blocks of `f`. Theorem K with `d−2` gives `162²·110014·e^{2/25} ≤ 3.2·10⁹`. ∎
+**Why not by a rotation of the crossing links.** A path of the average runs through the source block first. Its product is `A_PW_ℓB_P`, and turning `W_ℓ` turns it by `Ad(A_P)w`, differently for every path. Section 9 has the counterexample.
+
+**1. One axial link.** Let `a` be the product of the three links on the straight line from centre to centre of the face `f`. Given all other links it is Haar distributed on `S³`. Only the three offsets without transverse part use the crossing link on this line, and all three paths are then `a`. So
+
+    V_f = z + r a,     r = 1/27,     |z| ≤ 1 − r,     H = V_f/|V_f|,
+
+`z` independent of `a`. The six squares at this link lie in the two blocks of `f`. No other average contains it.
+
+**2. A velocity that turns the whole mean.** Let `h = a·V_f` (scalar product in `R⁴`). Where `h > 0`, put `X(a) = r⁻¹(wV_f − (a·wV_f/h)V_f)`. Then `X ⟂ a`, and the derivative of `H` along `X` is `wH`, because the second term is parallel to `V_f` and `wV_f ⟂ V_f`. From `h² + (a·wV_f)² ≤ |V_f|² ≤ 1` follows `|X| ≤ 27/h`.
+Let `0 ≤ χ ≤ 1` be the product of a factor in `h` that rises from 0 at 0.99 to 1 at 0.995, and six factors in `s_p = 1 − Re W_p`, one for each of the six squares, that fall from 1 at `4·10⁻⁸` to 0 at `10⁻⁷`; each is `3t² − 2t³` of a linear function `t`. Put `Y = χX`.
+*If `f` and both its blocks are in `K`, then `χ = 1`:* the angles are at most `2.6·10⁻⁴`, so `s_p ≤ 3.4·10⁻⁸`, and all paths are within `2.3·10⁻⁴` of `C_f`. **So `χ ≠ 1` only if a block of `f` is a defect.**
+Let `k = κ(log(HC_f⁻¹))`, a decreasing function of the distance `θ` of `H` and `C_f`, and `k_ε ≤ k` its product with a continuously differentiable decreasing function of `θ` that is 1 up to `100τ−ε` and 0 from `100τ` on. Write a dot for the derivative along `C_f → e^{sw}C_f` at `s = 0`. Turning `H` and `C_f` together changes nothing, so `χk̇_ε = −Yk_ε`. Partial integration on the sphere of `a` gives
+
+    ∫ χ k̇_ε e^{−βS} da = ∫ F k_ε e^{−βS} da,      F = div Y − βYS.
+
+On the support of `Y` each of the six squares has `sin θ_p ≤ (2·10⁻⁷)^{1/2}`, so `|YS| ≤ 6·(27/0.99)·4.48·10⁻⁴ ≤ 0.0734`. `div Y` is a fixed number below `2·10⁶`. So `|F| ≤ 0.074β`.
+
+**3. The edge.** `∫|k̇_ε| da ≤ 10τ⁻⁴` for every `z` and every `ε ≤ 10τ`.
+*Proof.* `|k̇_ε| ≤ |k_ε'(θ)|`. Inside, `|κ'| ≤ sup κ/τ` and `sup κ ≤ 2τ⁻³`. At the edge the cutoff adds at most `κ(100τ−ε) ≤ sup κ·e^{−4000}` times the largest density of `θ` near `100τ ≤ 10⁻¹²`. This density is below 1: write `a = xC_f + (1−x²)^{1/2}ω`, `ω ∈ S²`, `y = (1−x²)^{1/2}`, `b = z∥ + rx`, `ϱ = |z_⊥|`, `u = tan θ`. `x` has the density `(2/π)y`, and the component of `ω` along `z_⊥` is uniform on `[−1,1]`. So the density in `u` is
+
+    ∫ (ub²/πϱr) 1{b > 0, |ϱ − ry| < ub < ϱ + ry} dx.
+
+If `ϱ ≥ r/4`, it is at most `8u/πr² < 1900u`. If `ϱ < r/4`, then `y < 0.26` on the set, `dx = y dy/|x|` with `|x| > 0.96`, `y ≤ 2max(u,ϱ)/r`, and the set of these `y` has the length at most `2.01·min(u,ϱ)/r` for each sign of `x`; so it is at most `5.4·10⁴u²`. For `ϱ = 0` the same holds in the limit. ∎
+
+**4. Theorem K for a changed weight.** Replace `κ` at the two faces `f`, `f'` by
+
+    π_f = k + (1−χ)|k̇_ε|,
+
+and keep it at all other faces. Call the normalized measure `ν`. **Theorem K holds for `ν`, with the same constants.** For:
+* If `f` and its blocks are in `K`, `π_f = k`. If a block of `f` is a defect, `f`, its blocks and the six squares lie in `γ̄` for its cluster `γ`. So `π_f` belongs to `a(γ̂)`; neither `V` nor another cluster sees it. Support and gauge invariance are the same.
+* *Lemma 1.* From above: after the comparison of the actions nothing but the kernels depends on the links inside. Integrate the axial link of `f` first: by step 3 it gives at most `sup κ + 10τ⁻⁴` instead of `sup κ`, for all values of the other links, and no other kernel contains it. For `f'` the same with its own axial link. From below `π_f ≥ k`, and the repaired fields lie in `K`. Since `sup κ ≥ τ⁻³`, the exponent loses at most `log(1+10/τ) ≤ 10⁶ + 3` for each of the two faces, in every volume and for every `γ`. Lemma 1 leaves `3.45·10¹⁰`, and `2.96·10¹⁰` is needed.
+* Lemmas 2, 3 and 4 concern the free groups and `q`. In the quotients of Lemma 2 the `a` cancel.
+
+**5. The mixed difference.** On the support of `π_f` put `B = k_ε/π_f` and `D = (Fk_ε + (1−χ)k̇_ε)/π_f`, and the same with a dash for `f'`. Then `0 ≤ B ≤ 1`, `|D| ≤ 0.074β`, and both are functions of the links in the two blocks of their face and between them. Let `𝒵_ε` be `𝒵` with `k_ε` at `f` and `f'`. By step 2, for each face with its own axial link,
+
+    𝒵_ε = N·E_ν[BB'],   ∂𝒵_ε = N·E_ν[DB'],   ∂'𝒵_ε = N·E_ν[BD'],   ∂∂'𝒵_ε = N·E_ν[DD'],
+    −∂∂'log 𝒵_ε = −(E_ν[DD']E_ν[BB'] − E_ν[DB']E_ν[BD'])/E_ν[BB']².
+
+If all four expectations were products, the numerator would vanish. By step 4 each differs from the product by at most the two suprema times `110002e^{−d/25}` (`n = 2`). So the numerator is at most `4·(0.074β)²·110002e^{−d/25}`. `BB' = 1` unless one of the four blocks is a defect, which has probability at most `8q` for every `ε`, or none is and `θ` lies in one of the two shells of width `ε`. In the second case `π_f = k`, so this weight is at most `ε` times a number that depends on the volume, divided by `𝒵`, and `𝒵` is continuous and positive on the closed rectangle of the fields `C^{σ,σ'}`. So for small `ε` `E_ν[BB'] ≥ 0.999` on the whole rectangle (`ν` belongs to the field at hand), and there `|∂∂'log 𝒵_ε| ≤ 2500β²e^{−d/25}`. Integrate over `s` and `s'`, then let `ε → 0`: `𝒵_ε → 𝒵`. (How small `ε` has to be may depend on the volume; the bound does not.) ∎
 
 ## 7. Programs and tests
 
-[gas147.py](gas/gas147.py) and [own147.py](gas/own147.py). Each takes the curvature on `K` from its own program of Draft 9 and the price of a defect from its own program of Review 144, with other constants, and computes the cut, Lemmas 2 and 3 and the inequalities of section 5 with its own means (closed sums and decimal logarithms; distance by distance and binary logarithms). Eight common numbers agree to three parts in a hundred. [test_gas.py](gas/test_gas.py) tries 22 damaged copies: 20 are refused, two move a number away from the other program.
-*What the second program is worth:* it checks arithmetic. That the inequalities are the right ones is a matter of sections 3 to 5 and needs a reader.
+[gas147.py](gas/gas147.py) and [own147.py](gas/own147.py). Each takes the curvature on `K` from its own program of Draft 9 and the price of a defect from its own program of Review 144, with other constants, and computes the cut, Lemmas 2 and 3, the inequalities of section 5 and the numbers of section 6 with its own means (closed sums and decimal logarithms; distance by distance and binary logarithms). Sixteen common numbers agree to three parts in a hundred. [test_gas.py](gas/test_gas.py) tries 35 damaged copies, among them the eight of the reader that the first version did not notice: 22 are refused, 13 move a number away from the other program.
+*What the second program is worth:* it checks arithmetic. That the inequalities are the right ones is a matter of sections 3 to 6. In the first version both programs passed although section 6 was wrong.
 The numbers in section 5 have enormous room: the needed exponents are below 300, and `q` gives more than `10¹⁰`. All of the `β` goes into Lemma 1.
 
 Floating point, not evidence: [toy_gas.py](gas/exploration/toy_gas.py) takes small random gases with exclusion and interactions of two and three clusters, sums them exactly and compares the covariance with the bound of Lemma 4 (with the exact `ρ`, `A` and the solution of `U = ‖DΦ‖ + AU` in place of `2cW`): 770 gases, the largest quotient is 0.84.
 
-## 8. What a reader should try to break
+## 8. What is left
 
-1. Section 3: is `w(Γ)` really a product times `Z(Γ)`? Do the free groups see only the rims? The gauge transformations of the blocks next to a defect.
-2. Defects against bent squares: the factor nine, and that the squares counted in Lemma 1 (ii) all touch `γ`.
-3. Lemma 1: does the repaired field have exactly the clusters `Γ`? The cost of the weights with the squares of `K` in place of good squares.
-4. Lemma 2: that the weights of `ξ̃` do not depend on `ζ`; the use of Draft 9, (2), with several frozen pieces.
-5. Lemma 4: the sorting of `LF(Γ∪γ̂) − LF(Γ)`; `Γ` with `w = 0`; the limit `t → ∞`.
-6. Section 5: the triangle inequalities with diameters; a torus smaller than 3000 blocks; observables that overlap clusters.
-7. Corollary L: the change of variables; face squares; derivatives under the integral.
+* The reader did not check Reviews 131 to 141, Review 142 outside section 7, the densities of Review 144, and the proofs of the theorems of Brascamp–Lieb and of Bubeck, Eldan and Lehec. The statements about the SU(2) integral were not tested numerically, only their parts and a model with 8 spins.
+* All of the size of `β` goes into Lemma 1, into the Jacobian of the repair.
+* Coarse fields with a few larger squares. Higher derivatives of the blocked action. The second step.
+
+## 9. The readings
+
+| Finding | Repair |
+|---|---|
+| **The first proof of Corollary L was wrong** (the owner's other AI). It turned all 27 crossing links of a face by `e^{sw}` and claimed that the average turns by `e^{sw}`. *Counterexample on a flat field:* apply to the field 1 the gauge transformation that is the unit quaternion `i` on the 27 source sites of the face and 1 elsewhere. All squares and averages stay 1, but for `w = j` the average then turns by `e^{−sj}`. Confirmed by the author ([rotation.py](gas/exploration/rotation.py)) and by the reader | section 6, with the proof of the other AI |
+| Section 3: when is a face outside `K`; what are the coordinates of a face next to a defect; the outer edge of the frozen zone (both readings) | written out |
+| Lemma 3: the argument did not cover the distances 3 and 4 | the trivial bound up to the distance 7 |
+| `A_{γγ'} ≤ q^{|γ'|}ε` was true but not for the reason given | the line with `tanh` |
+| Lemma 1 uses a cancellation that the text did not name | named |
+| The programs still checked the number of the false proof; the test did not see section 5 and the cut (eight of eleven damages of the reader) | numbers of the new section 6 in both programs; more common numbers; the damages are in the test |
+| The constant of Corollary L: `3.2·10⁹` in the first version and in the new proof as it was supplied | `2500`, by the reader's cutoff |
+| Second look of the reader: the title without hypotheses; "fields between"; uniformity in step 5; the derivative exists? | wording; the inequality is for the mixed difference and needs no derivative |

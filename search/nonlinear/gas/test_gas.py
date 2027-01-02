@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs the two programs of Draft 10, compares them with the stored outputs and with each other, and tries damaged copies.
-The curvature on K comes from the two programs of Draft 9, the price of a defect block from the two programs of Review 144, with other constants.  Interaction, influence, cut and lattice sums are computed with different methods.
-A damaged copy has to be refused, or one of the eight common numbers has to leave the value of the other program by more than three parts in a hundred.
+The curvature on K comes from the two programs of Draft 9, the price of a defect block from the two programs of Review 144, with other constants.  Interaction, influence, cut, lattice sums and the numbers of the blocked action are computed with different methods.
+A damaged copy has to be refused, or one of the sixteen common numbers has to leave the value of the other program by more than three parts in a hundred.
 usage: python3 -B test_gas.py [--write]"""
 import os
 import subprocess
@@ -35,6 +35,19 @@ BAD = [
     ("own147.py", "differ = 4 * 129 * 486", "differ = 4 * 41 * 486", "rim too thin"),
     ("own147.py", "fr(300 ** 4 * differ, 10 ** 10), rise(14)", "fr(300 ** 4 * differ, 10 ** 10), rise(20)", "influence from a larger distance"),
     ("own147.py", "fr(26, 10 ** 5), fr(16, 10 ** 6)", "fr(40, 10 ** 5), fr(16, 10 ** 6)", "larger squares on K"),
+    ("gas147.py", "diam = -(-SEP * 1000 // SLOW)", "diam = 0 * SLOW", "diameters of clusters left out (reader)"),
+    ("gas147.py", "ln(NEAR) + 3000 + diam ", "ln(1) + 3000 + diam ", "blocks near a block not counted (after the reader)"),
+    ("gas147.py", "TAIL = (2 * SLOW * FAST // (SLOW - FAST) + 1) ** 4", "TAIL = 1", "lattice sum of section 5 left out (reader)"),
+    ("gas147.py", "shell = 486 * sum(", "shell = 0 * sum(", "squares at the cut left out (reader)"),
+    ("own147.py", "across = e(120)", "across = 0", "diameters of clusters left out (reader)"),
+    ("own147.py", "near = bits(sum(count[:3001]))", "near = 0", "blocks near a block not counted (reader)"),
+    ("own147.py", "spread = bits(spread // N + 1)", "spread = 0", "lattice sum of section 5 left out (reader)"),
+    ("own147.py", "print(\"cut: %d squares, below a hundred-thousandth of the price\" % (486 *", "print(\"cut: %d squares, below a hundred-thousandth of the price\" % (0 *", "squares at the cut left out (after the reader)"),
+    ("gas147.py", "FLAT, BENDED = q(4, 10 ** 8), q(1, 10 ** 7)", "FLAT, BENDED = q(3, 10 ** 8), q(1, 10 ** 7)", "the cutoff reaches into K"),
+    ("gas147.py", "FLAT, BENDED = q(4, 10 ** 8), q(1, 10 ** 7)", "FLAT, BENDED = q(4, 10 ** 8), q(2, 10 ** 7)", "the cutoff at larger squares"),
+    ("gas147.py", "force = 6 * x(SPEED, sine)", "force = 1 * x(SPEED, sine)", "one square at the axial link instead of six"),
+    ("own147.py", "whole_ = 6 * part +", "whole_ = 3 * part +", "three squares at the axial link instead of six"),
+    ("own147.py", "constant = mul(4 * 110002 * N,", "constant = mul(2 * 110002 * N,", "two of the four errors left out"),
 ]
 
 
@@ -54,16 +67,21 @@ def value(t):
 
 
 def common(out):
-    """floor, upper bound; share of the weights, added action, Jacobian, exponent; interaction, square of the influence"""
+    """floor, upper bound; share of the weights, added action, Jacobian, exponent; interaction, square of the influence; squares at the cut; four needed exponents and what is left; force and constant of the blocked action"""
     rows = [t.strip() for t in out.split("\n")]
     first = lambda key: [t for t in rows if t.startswith(key)][0]
     number = lambda t, k=0: value([v for v in t.replace(",", " ").split() if v[0].isdigit() and ("." in v or "/" in v)][k].split("/")[0])
-    if "price of a defect block:" in rows and any(t.startswith("repair:") for t in rows):
-        seen = value(first("interaction").split("influence <= ")[1].split()[0])
-        return [number(first("floor")), number(first("upper")), number(first("repair:")), number(first("action of one bent"), 1), value(first("per defect").split("Jacobian <= ")[1].split(",")[0]), value(first("so for beta").split()[-1]),
-                value(first("interaction").split("<= ")[1].split()[0]), seen * seen // 10 ** 15]
     last = lambda key: value(first(key).split()[-1])
-    return [number(first("floor")), number(first("upper")), last("share"), last("action added"), last("Jacobian"), last("exponent"), value(first("interaction").split()[1].split("/")[0]) // 1000, value(first("interaction").split()[3].split("/")[0]) // 1000]
+    gas = [int(v) * 10 ** 9 for v in first("gas:").split("needed ")[1].replace(",", " ").replace(";", " ").split() if v.isdigit()]
+    if any(t.startswith("repair:") for t in rows):
+        seen = value(first("interaction").split("influence <= ")[1].split()[0])
+        got = [number(first("floor")), number(first("upper")), number(first("repair:")), number(first("action of one bent"), 1), value(first("per defect").split("Jacobian <= ")[1].split(",")[0]), last("so for beta"),
+               value(first("interaction").split("<= ")[1].split()[0]), seen * seen // 10 ** 15, int(first("the cut at").split(": ")[1].split()[0])]
+        end = first("blocked action").replace("constant ", "").split("<= ")[1].split(" beta, ")
+        return got + gas + [value(v) for v in end]
+    end = first("blocked action").split("force ")[1].split("/10000 beta, constant ")
+    return [number(first("floor")), number(first("upper")), last("share"), last("action added"), last("Jacobian"), last("exponent"), value(first("interaction").split()[1].split("/")[0]) // 1000, value(first("interaction").split()[3].split("/")[0]) // 1000,
+            int(first("cut:").split()[1])] + gas + [value(end[0]) // 10000, value(end[1])]
 
 
 def main():
@@ -78,9 +96,9 @@ def main():
         seen[name] = common(out) if ok else []
         print(name, "accepts, output as stored" if ok else "FAILS")
     a, b = seen["gas147.py"], seen["own147.py"]
-    close = lambda p, q: len(p) == len(q) == 8 and all(100 * abs(s - t) <= 3 * max(s, t) for s, t in zip(p, q))
+    close = lambda p, q: len(p) == len(q) == 16 and all(100 * abs(s - t) <= 3 * max(s, t) for s, t in zip(p, q))
     failures += not close(a, b)
-    print("eight common numbers", "equal up to 3 in 100" if close(a, b) else "DIFFERENT: %s %s" % (a, b), flush=True)
+    print("sixteen common numbers", "equal up to 3 in 100" if close(a, b) else "DIFFERENT: %s %s" % (a, b), flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         box = Path(tmp) / "gas"
         box.mkdir()

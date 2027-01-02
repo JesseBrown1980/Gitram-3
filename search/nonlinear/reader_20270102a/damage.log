@@ -1,0 +1,11 @@
+gas147.py | diameters of clusters left out | NOT NOTICED
+gas147.py | blocks near a block not counted | NOT NOTICED
+gas147.py | lattice sum of section 5 left out | NOT NOTICED
+gas147.py | squares at the cut left out | NOT NOTICED
+gas147.py | supports of the two gradients two blocks narrower | a number leaves
+gas147.py | |xi-xi~| <= sqrt2 |xi| instead of 2|xi| | a number leaves
+gas147.py | links near good blocks instead of the walls of K | refused
+own147.py | diameters of clusters left out | NOT NOTICED
+own147.py | blocks near a block not counted | NOT NOTICED
+own147.py | lattice sum of section 5 left out | NOT NOTICED
+own147.py | squares at the cut left out | NOT NOTICED

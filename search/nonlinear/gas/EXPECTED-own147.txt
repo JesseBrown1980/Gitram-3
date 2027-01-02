@@ -9,7 +9,8 @@ price of a defect block:
   action added by the coarse field and the averages          8.014*10^-13
   Jacobian                                                   7.406*10^9
   exponent of one bad block, at least                        3.457*10^10
-cut: below a hundred-thousandth of the price
+cut: 17513546559552 squares, below a hundred-thousandth of the price
 interaction 3428/1000, influence^2 364370757/1000
-gas, base 2: -log q >= 42601189228; needed 228, 400, 314; left 10628139960
+gas: -ln q >= 29522653657; needed 159, 278, 207, 218; left 7365308357
+blocked action: force 732/10000 beta, constant 2362
 ACCEPTED

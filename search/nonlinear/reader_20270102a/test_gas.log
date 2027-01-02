@@ -1,0 +1,26 @@
+gas147.py accepts, output as stored
+own147.py accepts, output as stored
+eight common numbers equal up to 3 in 100
+gas147.py  smaller coupling constant beta                refused
+gas147.py  coarse field too rough                        refused
+gas147.py  bent squares from a smaller angle             refused
+gas147.py  squares on K larger than stated               refused
+gas147.py  a bent square pays for more defects           refused
+gas147.py  repair too short                              refused
+gas147.py  the repair cut too early                      refused
+gas147.py  decay on K too fast                           refused
+gas147.py  no room between the two rates                 refused
+gas147.py  larger curvature                              refused
+gas147.py  nothing left for the gas                      refused
+gas147.py  rim too thin                                  a number leaves the other program
+gas147.py  constant of the theorem too small             refused
+own147.py  smaller coupling constant beta                refused
+own147.py  repair too short                              refused
+own147.py  price too high                                refused
+own147.py  the repair cut too early                      refused
+own147.py  decay on K too fast                           refused
+own147.py  a bent square pays for more defects           refused
+own147.py  rim too thin                                  a number leaves the other program
+own147.py  influence from a larger distance              refused
+own147.py  larger squares on K                           refused
+damaged copies 22 failures 0

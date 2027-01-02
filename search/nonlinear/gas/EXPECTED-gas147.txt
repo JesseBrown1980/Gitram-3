@@ -9,8 +9,9 @@ price of a defect block:
   action of one bent square, shared by nine, >= 5.555*10^-12; added by the coarse field and the averages <= 8.014*10^-13, of this at squares that touch a defect block 9.221*10^-18
   per defect block: beta times action >= 4.213*10^10; Jacobian <= 7.406*10^9, densities <= 1.260*10^8, the block itself <= 2.407*10^7
   so for beta >= 9^23 each defect block costs a factor of at most e^(-beta/(3*10^11)); at 9^23 the exponent is 3.458*10^10
-the cut at the distance 1500 costs 2.932*10^-17 for each defect block, less than a hundred-thousandth of its price
+the cut at the distance 1500: 17513546559552 squares, costs 9.704*10^-18 for each defect block, less than a hundred-thousandth of its price
 interaction of two clusters <= 3.410*10^0 beta |g||g'| e^(-distance/24); influence <= 6.021*10^2 sqrt(beta |g|) e^(-distance/24)
-gas: -ln q >= 29543127065; needed 282, 206 and 218; left 7385781766
+gas: -ln q >= 29543127065; needed 157, 277, 206, 217; left 7385781766
+blocked action: the force of the six squares <= 7.319*10^-2 beta, constant 2.362*10^3
 |Cov(f,g)| <= sup|f| sup|g| (110000 + n e^(-beta/(4*10^11))) e^(-d/25) for beta >= 9^23
 PASS
