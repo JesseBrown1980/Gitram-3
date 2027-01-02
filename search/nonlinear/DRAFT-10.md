@@ -1,6 +1,8 @@
-# Draft 10: correlations of the full measure of one blocking step decay exponentially at every distance, and the blocked action is local (1 January 2027)
+# Draft 10: correlations of the full measure of one blocking step decay exponentially at every distance (1 January 2027; section 6 withdrawn on 2 January)
 
-**Status: written, not read by anyone.** Written by an AI. Two whole-number programs (`gas/`) agree. **No second reading, no human review, no external review.** Until a second reader has derived it again, treat it as a claim.
+> **2 January 2027: the proof of Corollary L in section 6 is wrong and is withdrawn. Corollary L is not proved.** Jesse Brown's other AI found a counterexample to its first step ([reading](outside_20270102/YM4-Drafts9-10-independent-reading.md), [check](outside_20270102/ym4_draft10_face_check.py)); I have confirmed it with a separate exact calculation ([rotation.py](gas/exploration/rotation.py)). Theorem K, sections 2 to 5, does not use section 6.
+
+**Status of Theorem K: written; the targeted reading of 2 January found no contradiction in it; a full second reading is under way.** Written by an AI. Two whole-number programs (`gas/`) agree. **No second reading, no human review, no external review.** Until a second reader has derived it again, treat it as a claim.
 It closes the gap that [Draft 9](DRAFT-9.md) names in its section 7. It uses section 4 of Draft 9 (curvature on the set `K`, decay on `K` with a frozen boundary), which a second AI has read and found correct, and the repair of Review 144. It uses neither a stationary background nor Draft 8. The reader of Draft 9, who did not know this text, proposed the same first step: describe the environment of the small fields by the set `K`, not by angles, and freeze everything within the distance 2.
 
 ## 1. Statements
@@ -17,13 +19,13 @@ Setting and notation of Draft 9: one blocking step, SU(2), four dimensions, bloc
 
 (`e^{−β/(4·10¹¹)}` is below `e^{−2·10¹⁰}`, so for every `n` that one can write down the bracket is 110000.)
 
-**Corollary L (the blocked action is local).** Let `A(C) = −log 𝒵(C)` be the action of the coarse field after one step. For two faces `f`, `f'` whose pairs of blocks have the distance `d ≥ 3`, and unit vectors `w`, `w'`, let `∂`, `∂'` be the derivatives along `C_f → e^{sw}C_f`, `C_{f'} → e^{sw'}C_{f'}`. Then, in every volume, `|∂∂'A(C)| ≤ 3.2·10⁹ β² e^{−d/25}`.
+**Corollary L (the blocked action is local). NOT PROVED; the proof in section 6 is wrong.** Let `A(C) = −log 𝒵(C)` be the action of the coarse field after one step. For two faces `f`, `f'` whose pairs of blocks have the distance `d ≥ 3`, and unit vectors `w`, `w'`, let `∂`, `∂'` be the derivatives along `C_f → e^{sw}C_f`, `C_{f'} → e^{sw'}C_{f'}`. Then, in every volume, `|∂∂'A(C)| ≤ 3.2·10⁹ β² e^{−d/25}`.
 
 **Against Draft 9.** There the decay stopped at the level `e^{−10¹⁰}`, and the bound began to say something only from about 1100 blocks on. Here it does not stop; the factor `√β` and the growth with the distance are gone, so it says something from 291 blocks on, for every `β`; `n` has practically no effect. The price: `β ≥ 9²³` instead of `9²²`, and `C` flatter by a factor 2.5.
 
 **What this is not.**
 * *Not the mass gap.* It is the decay of the fluctuations of the fine field when the block averages are given, in **one** step. In one step one expects it: the averages take away the long waves. The long correlations of the theory sit in `C`.
-* Corollary L says that the blocked action couples far coarse links very weakly. It is not shown that this action has the form that a next step needs, and there is no second step here.
+* It is not shown that the blocked action is local, nor that it has the form that a next step needs. There is no second step here.
 * `β ≥ 9²³ ≈ 9·10²¹`, and `C` has to be flat **everywhere**. At this `β` a typical size is `β^{−1/2} = 1.1·10⁻¹¹`; in a large volume some squares of a typical coarse field are larger than `4·10⁻¹¹`. Nothing is said about such fields.
 * The averages are smeared with `κ`, not exact.
 * The length of 25 blocks is what the proof gives. Measured is a fall by a factor of 4 to 12 **per block** (Draft 9, section 6).
@@ -120,7 +122,11 @@ Let `sup|f| = sup|g| = 1`. Then `|Cov| ≤ 1`, so for `d ≤ 290` there is nothi
 
 `f` and `g` may be exchanged, so `n_g` can be replaced by the smaller number. ∎
 
-## 6. Proof of Corollary L
+## 6. Withdrawn: the proof of Corollary L
+
+> **The second sentence below is false.** A path of the average runs through the source block first: its product is `A_P W_ℓ B_P`, and `A_P e^{sw}W_ℓ B_P = e^{s·Ad(A_P)w}A_P W_ℓ B_P`. The rotation comes out conjugated by `A_P`, differently for different paths. *Counterexample:* start from links 1 and apply the gauge transformation that is the unit quaternion `i` on the 27 source sites of the face and 1 elsewhere. All squares and all averages are still 1, but for `w = j` every path now turns by `e^{−sj}` and not by `e^{sj}`. So the mistake does not need large angles. The integer programs could not see it: they check the numbers of the last sentence only.
+> A replacement is proposed in part III of the reading. It extends Theorem K to a changed weight at two faces and is not verified.
+> The text is kept as it was:
 
 Multiply the 27 links of the face `f` from the left by `e^{sw}`. This keeps Haar measure and multiplies `V̂_f` by `e^{sw}`, so `κ(log(V̂_fC_f⁻¹))`, which depends only on the length, is the same for `(e^{sw}W, e^{sw}C)` and `(W, C)`. So in `𝒵(C)` the change of `C_f` can be moved into the action: `𝒵(C^s) = ∫e^{−βS(W^s)}Πκ`. The same for `f'`. No square contains links of both faces for `d ≥ 3`, so `∂∂'A = −β²Cov_μ(∂S, ∂'S)`.
 `∂S` is a function of the links in the 54 corner squares and the 54 face squares at `f`; the first contain one moved link, the second two, so `|∂S| ≤ 162`. These squares lie in 14 blocks, all within the distance 1 of the two blocks of `f`. Theorem K with `d−2` gives `162²·110014·e^{2/25} ≤ 3.2·10⁹`. ∎
