@@ -222,7 +222,19 @@ left = [have - a - b - c for a, b, c in zip(sine, weight, turn)]
 print("lost: bending %s %s; weights %s %s; left %s %s; turning %s %s" % tuple([dec(v) for v in sine + weight] + [dec(v, True) for v in left] + [sci(v) for v in turn]))
 floor = min(left[0] * N // (IN + 8 * FACE_IN), left[1] * N // FACE)
 halt(1000 * floor >= 101 * N, "floor 1/10 and one part in a hundred")
-halt(beta >= 10 ** 15, "densities")                                   # their second derivatives are below 10^12 (section 4); a thousandth of beta is set aside
+# densities: second derivative of log|det| of a matrix with r rows, whose inverse, first and second derivative have the norms i, a, b: at most r (i b + i^2 a^2)
+logdet = lambda r, i, a, b: r * (mul(i, b) + mul(i, i, a, a))
+halt(45 ** 2 > 20 * 100, "inverse of the anchored gradient")           # sqrt 20 < 4.5
+start = fr(45, 10)
+inverse = div(start, N - mul(start, 5 * inner))                        # the matrix differs from its value at b = 0 by at most 5 max|b|
+block_part = logdet(648, inverse, 2 * 2 * N + N, 4 * 2 * N + fr(4, 3))  # a site is the end of at most four links, so a factor 2
+steps = (10 + 1 + 1) * N                                               # internal links, crossing link, v
+near_one = div(N, N - 5 * path)                                        # inverse of ds -> d(mean)
+quick = steps + mul(near_one, steps)
+curved = mul(near_one, quick, quick)
+face_part = 2 * logdet(3, near_one, quick, mul(quick, quick) + curved) + 27 * (2 * mul(quick - 11 * N, quick - 11 * N) + curved) + 2 * N
+halt(2 * (block_part + 8 * face_part) <= 10 ** 12 * N and beta >= 10 ** 15, "densities")
+print("densities: at most %d for a block, %d for a face" % (block_part // N + 1, face_part // N + 1))
 # directions v': one face moves 27 links; a square of a sum is at most 1.01 a^2 + 101 b^2
 moved = 27 * 101 * div(N, N - path) * div(N, N - path) // N + 1
 kink = sum(k * mul(bound[t], 101 * N + moved) for k, t in ((54, 4), (108, 2)))

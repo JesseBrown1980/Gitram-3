@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DECAY = HERE.parent.joinpath("decay", "decay146.py")
 FULL = HERE.parent.joinpath("full", "full144.py")
-SHA_DECAY = "37a129a83397e76f9a3b332f626b589b909fa400b65a449844d2bc0665683fad"
+SHA_DECAY = "b7d43d596ac45997c28d234dd082a92dbecc004adb31d330a9e3a93273dfa30a"
 SHA_FULL = "97eb76f44172facbe5caa2a8c2563cbea2ba4661ce1a964993558a68285fb349"
 T = 10 ** 30                                                          # unit, rounded up
 

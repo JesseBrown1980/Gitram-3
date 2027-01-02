@@ -1,7 +1,6 @@
 # Draft 9: given the block averages, over a nearly flat coarse field and for β ≥ 9²², correlations of the full measure of one blocking step decay exponentially, down to an extremely small level (1 January 2027)
 
-**Status: written proof, read by a second AI agent of the same kind, repaired.** Written by an AI. The reader derived sections 3, 4 and 5 before it opened the programs, recomputed the constants with its own programs and looked for counterexamples ([report](reader_20270101f/REPORT.md)): *Theorems I and J are correct as stated; no false estimate, no hidden factor of the volume; one sentence of section 7 does not follow*. The repairs are carried out (section 9) and were not read again. Two whole-number programs (`decay/`) agree. **No human review, no external review.**
-**The decay does not have to stop:** [Draft 10](DRAFT-10.md) continues it to all distances, for `β ≥ 9²³` (not read by anyone).
+**Status: written proof, read by a second AI agent of the same kind, repaired.** Written by an AI. The reader derived sections 3, 4 and 5 before it opened the programs, recomputed the constants with its own programs and looked for counterexamples ([report](reader_20270101f/REPORT.md)): *Theorems I and J are correct as stated; no false estimate, no hidden factor of the volume; one sentence of section 7 does not follow*. On 2 January another AI, used by the owner, made a targeted reading of the repaired text and ran the tests again ([reading](outside_20270102/YM4-Drafts9-10-independent-reading.md)): *no counterexample to I or J*; it asked for one more precise condition at the boundary and supplied the estimate of the densities in section 4. The repairs are carried out (section 9); those of 2 January were not read again. Two whole-number programs (`decay/`) agree. **No human review, no external review.**
 It continues Reviews 142 to 144 (Drafts 5 to 7); notation as in Review 144. It uses neither a stationary background nor [Draft 8](DRAFT-8.md).
 
 ## 1. Statements
@@ -25,7 +24,7 @@ One blocking step, SU(2), four dimensions, blocks of `3⁴` sites, a torus with 
 So **from about 1100 blocks on** (at `β = 9²²`, `n = 1`; more for larger `β` or `n`, like `12.5·log(βn)`) the bound falls by a factor `e` every **25 blocks**, until it reaches the level `e^{−10¹⁰}`; that is for distances up to about `4·10¹¹` blocks, as long as `log n ≤ 10¹⁰`. Below 1100 blocks it is weaker than the trivial bound `sup|f| sup|g|`; on a cubic torus with fewer than 544 blocks per direction it says nothing.
 
 **What this is not.**
-* *Not decay to zero.* Beyond about `4·10¹¹` blocks the bound stops falling. True exponential decay for all distances needs an expansion in the bad blocks (section 7).
+* *Not decay to zero.* Beyond about `4·10¹¹` blocks the bound stops falling. Exponential decay for all distances is not shown here; section 7 says what is missing.
 * *Not the mass gap.* It is the decay of the fluctuations of the fine field **when the block averages are given**. The blocked field itself, the next steps and the continuum are not touched. In one step this kind of decay is what one expects; the long correlations of the theory sit in `C`.
 * `β ≥ 9²² ≈ 10²¹` is enormous, and `C` has to be flat everywhere, to `10⁻¹⁰`. At `β = 9²²` a typical size is `β^{−1/2} = 3·10⁻¹¹`, so in a large volume some squares of a typical coarse field are larger. Nothing is said about such fields.
 * The averages are smeared with `κ`, not exact.
@@ -85,8 +84,13 @@ On `K` the angles are at most 6.4, 15.9 and 25.3 times `10⁻⁵` inside blocks,
 | turning | 0.001 | 0.001 |
 | **left** | **0.579** | **0.802** |
 
-(The table contains two allowances: `(a+b)² ≤ 1.01a² + 101b²` splits off the directions `v'`, and `s_f''` is counted at face squares although it cancels there.) Since `Σ|b'|² + Σ|x'|² ≤ (0.503 + 8·0.51)I + 2.7G`, at least `0.126β` is left on every link; `0.1β` is used, the rest covers `D² log J`, which is a fixed number (below `10¹²`) against `β > 9·10²⁰`. (`J` is a product over blocks and faces. For a block it is the determinant of a matrix with 648 rows, `M₀` plus a part that is analytic in `b` and of size `|b|`, `‖M₀⁻¹‖ ≤ 4.5`; its second logarithmic derivative is below `10⁶`. The reader measured 3.43 for the norm and derived `200Σ|b'|²` from it. For a face it is `Π(sin|b_ℓ|/|b_ℓ|)²` times the determinant of the `3×3` matrix `∂s/∂v`, whose derivatives are bounded by sums of products of velocities along paths with at most 11 links.) The directions `v'` enter with at most `10⁷β|v'|²` (both programs: `6.6·10⁴β|v'|²`), which is small against `1/τ² ≥ 10⁸β`.
+(The table contains two allowances: `(a+b)² ≤ 1.01a² + 101b²` splits off the directions `v'`, and `s_f''` is counted at face squares although it cancels there.) Since `Σ|b'|² + Σ|x'|² ≤ (0.503 + 8·0.51)I + 2.7G`, at least `0.126β` is left on every link; `0.1β` is used, the rest covers `D² log J`, a fixed number (see *Densities*, below `10¹²`) against `β > 9·10²⁰`. The directions `v'` enter with at most `10⁷β|v'|²` (both programs: `6.6·10⁴β|v'|²`), which is small against `1/τ² ≥ 10⁸β`.
 The upper bound: `(24·1.07 + …)β ≤ 26.1β ≤ 300·β/10`. ∎
+
+*Densities* (estimate by the owner's other AI, derived again and computed in both programs). `J` is a product over blocks and faces. For a matrix `M` with `m` rows along a unit line, `|(log|det M|)''| ≤ m(‖M⁻¹‖‖M''‖ + ‖M⁻¹‖²‖M'‖²)`.
+A block: `M` maps the gauge part `η` (0 at the centre) and the slice part `t` to the velocities `η_x − Ad(e^{b})η_y + (∫₀¹Ad(e^{sb})ds)t` of the 216 links, 648 rows. At `b = 0` the two parts are orthogonal and `‖M₀⁻¹‖ ≤ √20`. `Ad(e^{b})` has derivatives of norm at most 2 and 4, the integral 1 and 4/3, and a site is the end of at most four links; so `‖M'‖ ≤ 2·2+1`, `‖M''‖ ≤ 2·4+4/3`, and on `K` `‖M⁻¹‖ < 5`. Together at most `437400`.
+A face: up to constants `J_f = Π_ℓ j(x_ℓ+s_f)·|det H_v|/|det H_s|`, `j(y) = (sin|y|/|y|)²`, `H(s,b,x,v)` the imaginary part of the mean of the paths times `e^{−v}`; `H = 0` defines `s_f`. A path has at most ten internal links, one crossing link and `e^{−v}`, so its velocities add up to at most 12, `|s_f'| ≤ 13`, with the shift at most 25, `|s_f''| ≤ 700`. With `|∇log j| ≤ 1`, `‖D²log j‖ ≤ 2` this gives at most `6.1·10⁴`. (Haar measure for `v` adds 2.)
+A block enters eight faces, and the weights cost at most a factor 2: in all below `2·10⁶`. Measured along random unit directions at the walls of `K` ([density.py](decay/exploration/density.py), floating point): about 1.4 for a block; 0.1 for a face, 18 for directions that move only `v` or a few links.
 
 **Decay on `K` with a frozen boundary.** Fix the groups outside a set `Λ` of blocks at values in `K`, and let `m` be the measure `∝ e^{−V}` for the inner groups on their part of `K`. Review 142, section 7 ("two copies"), uses only: `K` a product of convex bodies with 0 inside, `V` smooth, and the Proposition. So for `F`, `h` with continuous second derivatives, and `φ` as above,
 
@@ -109,15 +113,15 @@ Let `𝒢` be the field outside: the links of blocks not in `Λ` and of faces be
 
     |Cov(f,g)| = |E (f̄ − a)(g − Eg)| ≤ 2 sup|g| · E|f̄ − a|.
 
-Let `a = m_0(f)`. Let `ε` be the bound `2q·n(2d+5)⁴` of Theorem I for the probability that some block within the distance `d+2` of `D_f` is bad; if `ε > 1` the theorem is trivial. The event `A'` that the outer blocks next to `Λ` and the faces between them have their groups in `K` belongs to `𝒢` and has probability at least `1−ε`. On `A'` let `A` be the event that all inner groups lie in `K` (a face at the rim of `Λ` needs the coordinates of both blocks, so `A` has a meaning only there). Except on an event of probability `ε + √ε`, `A'` holds and `P(A|𝒢) ≥ 1−√ε`. There, since `A` is a condition for each group by itself, conditioning on `A` and `𝒢` gives exactly `m_ξ` (with "all inner blocks are good" in place of `A` this would be false), and by (3),
+Let `a = m_0(f)`. Let `ε` be the bound `2q·n(2d+5)⁴` of Theorem I for the probability that some block within the distance `d+2` of `D_f` is bad; if `ε > 1` the theorem is trivial. Let `A'` be the event that **every block at the distance `d` or `d+1` from `D_f`, and every face with both blocks in these two layers**, has its group in `K`. (One layer is not enough: a coarse square can have its four blocks at the distances `d−1, d, d, d+1`; then it contains an inner face and two outer faces that reach the second layer. Two layers are enough, since every term of `V` belongs to a group, to a face with its two blocks, or to one coarse square.) `A'` belongs to `𝒢`, contains all frozen variables that enter `m_ξ`, and has probability at least `1−ε`, because it holds if all blocks within the distance `d+2` are good. On `A'` let `A` be the event that all inner groups lie in `K` (a face at the rim of `Λ` needs the coordinates of both blocks, so `A` has a meaning only there). Except on an event of probability `ε + √ε`, `A'` holds and `P(A|𝒢) ≥ 1−√ε`. There, since `A` is a condition for each group by itself, conditioning on `A` and `𝒢` gives exactly `m_ξ` (with "all inner blocks are good" in place of `A` this would be false), and by (3),
 
     |f̄ − a| ≤ sup|f| (2√ε + 300²|ξ|_* e^{−(d−4)/25}).
 
-`|ξ|²_* ≤ n(2d+5)⁴(β/(2·10⁷) + 10⁴)`: one block with its four faces has at most `4.84·10⁻⁸β` from the walls of `K` and `4·100²/4` from `v`. Together: `2·300²|ξ|_* ≤ √n(2d+5)²(41√β + 2·10⁷)` and, as `8√ε + 4ε ≤ 12√ε`, `12√ε ≤ 17√n(2d+5)²e^{−β/(6·10¹⁰)}`. ∎
+`|ξ|²_* ≤ n(2d+5)⁴(β/(2·10⁷) + 10⁴)`, which covers both layers: one block with its four faces has at most `4.84·10⁻⁸β` from the walls of `K` and `4·100²/4` from `v`. Together: `2·300²|ξ|_* ≤ √n(2d+5)²(41√β + 2·10⁷)` and, as `8√ε + 4ε ≤ 12√ε`, `12√ε ≤ 17√n(2d+5)²e^{−β/(6·10¹⁰)}`. ∎
 
 ## 6. Programs and tests
 
-[decay146.py](decay/decay146.py) and [own146.py](decay/own146.py) take the price of a bad block from the two programs of Review 144 with other constants. The curvature is the same formula in both; the kinds of squares, the paths, `sinh` and the cut are computed with different methods. Eighteen common numbers agree to three parts in a hundred. [test_decay.py](decay/test_decay.py) tries 29 damaged copies, nine of them after the reader; all are refused or move a number away from the other program. Not computed but typed in are the bounds `10¹²` and `10⁶` for the densities; the room there is a factor of more than `10⁷`.
+[decay146.py](decay/decay146.py) and [own146.py](decay/own146.py) take the price of a bad block from the two programs of Review 144 with other constants. The curvature is the same formula in both; the kinds of squares, the paths, `sinh` and the cut are computed with different methods. Eighteen common numbers agree to three parts in a hundred. [test_decay.py](decay/test_decay.py) tries 31 damaged copies, nine of them after the reader; all are refused or move a number away from the other program. The bounds of the densities are computed in both programs, for the second with slightly smaller constants (355513 and 35133).
 *What the second program is worth:* the table of section 4 is checked as arithmetic, not as a derivation. It needs a reader.
 
 Floating point, not evidence:
@@ -129,7 +133,7 @@ Floating point, not evidence:
 
 An earlier version said here: given the field on all bad blocks, the rest decays with (2) at every distance. **This does not follow** (found by the reader). "All other blocks are good" is a condition on squares, which join several groups, so the domain is no product; and next to a bad block the action need not be convex.
 The repair, found by the reader and, for Draft 10, by the author at the same time: define the environment by the set `K` and not by angles. Fix all groups outside `K` and everything within the distance 2 of them. Then the rest lives exactly on a product, all its squares have their groups in `K`, and (2) holds at every distance and in every volume.
-What remains are the correlations of the environment itself. [Draft 10](DRAFT-10.md) treats them.
+What remains are the correlations of the environment itself. They are the subject of a separate draft ([Draft 10](DRAFT-10.md)), which is being read; nothing here depends on it.
 
 ## 8. What a reader should try to break
 
@@ -154,5 +158,8 @@ What remains are the correlations of the environment itself. [Draft 10](DRAFT-10
 | `own146.py` did not check the directions `v'` and the densities | added |
 | The eigenvalue 0.753 belongs to the torus with 3 blocks | the reader's values for 4 and 6 blocks |
 | Rounding of 0.411 and 4.71·10⁹; what blocks with `u = 0` keep; two allowances not named; the title | corrected |
+| *2 January, the owner's other AI:* "the outer blocks next to `Λ`" names one layer; the squares reach a second one | `A'` stated with both layers; the count `n(2d+5)⁴` and the numbers already covered them |
+| *2 January, the same:* the bound of the densities was typed in | its estimate, derived again, in section 4 and in both programs |
+| *2 January, the same:* do not use Draft 10 | no statement here refers to it |
 
-Not checked by the reader: Reviews 131 to 141, Review 142 outside section 7, the densities of Review 144, the proofs of the cited theorems of Brascamp–Lieb and of Bubeck, Eldan and Lehec, `D² log J_f` beyond a rough estimate.
+Not checked by the first reader: Reviews 131 to 141, Review 142 outside section 7, the densities of Review 144, the proofs of the cited theorems of Brascamp–Lieb and of Bubeck, Eldan and Lehec. The second one did not check the chain of earlier reviews.

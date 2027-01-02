@@ -15,6 +15,7 @@ links near good blocks 1.501*10^-5 6.008*10^-5, walls of K 1.600*10^-5 6.300*10^
 cut: 17513546559552 squares, e^(-1499/25) <= 2.500*10^-26
 blocks within twice this distance: fewer than 1296864216024001
 lost: bending 0.1946 0.0471; weights 0.2122 0.1376; left 0.5829 0.8051; turning 4.112*10^-4 2.438*10^-4
+densities: at most 355513 for a block, 35133 for a face
 directions v': 6.578*10^4 of beta
 floor 0.1272
 upper bound 25.7219

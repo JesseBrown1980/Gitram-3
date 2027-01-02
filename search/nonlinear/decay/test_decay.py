@@ -40,6 +40,8 @@ BAD = [
     ("decay146.py", "turned = x(99 * 9 * T, bc, bc)", "turned = x(0 * T, bc, bc)", "turning left out (reader)"),
     ("decay146.py", "print(\"K: internal links <= %s, x <= %s, v <= %s; turn along a path <= %s;", "K0 //= 2\nprint(\"K: internal links <= %s, x <= %s, v <= %s; turn along a path <= %s;", "shorter paths"),
     ("own146.py", "+ 8 * mul(c, Q_INSIDE)", "+ 1 * mul(c, Q_INSIDE)", "one face for each block"),
+    ("decay146.py", "SPEED, BENDING = 25, 700", "SPEED, BENDING = 25, 600", "second derivative of the shift too small"),
+    ("own146.py", "halt(45 ** 2 > 20 * 100,", "halt(44 ** 2 > 20 * 100,", "inverse of the gradient too small"),
 ]
 
 

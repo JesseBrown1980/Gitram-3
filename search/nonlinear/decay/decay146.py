@@ -218,7 +218,13 @@ print("curvature: lost by bending %s and %s, by the weights %s and %s; left %s a
 floor = min(left_in * T // (SQ_IN + 8 * SQ_BLOCK), left_be * T // SQ_FACE)
 print("floor: %s of beta on every link; used %s" % (text(floor), text(q(*FLOOR))))
 need(floor * 100 >= 101 * q(*FLOOR), "floor, with one part in a hundred for the densities")
-need(beta // 1000 >= 10 ** 12, "the densities are bounded by 10^12")
+# densities (section 4): |(log|det M|)''| <= rows (|M^-1| |M''| + |M^-1|^2 |M'|^2) along a unit line
+PER_BLOCK = 648 * (5 * 10 + (5 * 5) ** 2)                             # |M^-1| <= 5, |M'| <= 5, |M''| <= 10
+SPEED, BENDING = 25, 700                                              # one path: 10 internal links, one crossing link, v, and the shift with |s'| <= 13; |s''|
+need(x(over(T, T - 5 * K0), 12 * T) <= 13 * T and x(over(T, T - 5 * K0), SPEED ** 2 * T) <= BENDING * T, "the shift moves too fast")
+PER_FACE = 2 * 3 * (2 * (SPEED ** 2 + BENDING) + (2 * SPEED) ** 2) + 27 * (2 * 14 ** 2 + BENDING) + 2
+need(2 * (PER_BLOCK + 8 * PER_FACE) <= 10 ** 12 <= beta // 1000, "the densities are bounded by 10^12")
+print("densities: second derivatives of the logarithms at most %d for a block and %d for a face" % (PER_BLOCK, PER_FACE))
 # directions v: the Gaussian weight gives 1/tau^2 >= 10^8 beta, of which a quarter is used; the action takes 24 times the squared velocities and sin times the terms |v'|^2 along the paths, both once more with the weights
 split = x(27 * 101 * T, over(T, T - K0), over(T, T - K0))
 along = x(T + sh_c, 24 * split + x(54 * th_k + 108 * th_f, 101 * T + split))

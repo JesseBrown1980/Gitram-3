@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 UP = Path(__file__).resolve().parent.parent
-SHA = {"own146.py": "c86835d6149f2bf356b1395a282d40effdeef567f89f463fc5657dcb92fff1e8", "own144.py": "48e7cbc71580a07586acb38c1682e20f4a544e3b3c62aef894aae512125b1535"}
+SHA = {"own146.py": "ef2b1005ff187e56f7385d03a23ffc6441ae964269af6e28dfbf0ad84882ad68", "own144.py": "48e7cbc71580a07586acb38c1682e20f4a544e3b3c62aef894aae512125b1535"}
 N = 10 ** 27
 
 

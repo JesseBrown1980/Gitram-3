@@ -8,6 +8,7 @@ K: internal links <= 1.600*10^-5, x <= 6.300*10^-5, v <= 1.000*10^-12; turn alon
 the cut at distance 1500: 17513546559552 squares, costs 5.551*10^-21 for each bad block; clusters: at most (3*1296864216024001)^(k-1) of k blocks through one block
 curvature: lost by bending 0.1946 and 0.0471, by the weights 0.2159 and 0.1401; left 0.5792 and 0.8028 of the curl inside and between; by turning 4.112*10^-4 and 2.438*10^-4
 floor: 0.1264 of beta on every link; used 0.1000
+densities: second derivatives of the logarithms at most 437400 for a block and 60386 for a face
 directions v: the action takes at most 6.578*10^4 of beta
 upper bound of the curvature: 26.0652 of beta on every link
 one frozen block: |xi|^2 <= 4.840*10^-8 beta + 10^4
